@@ -5,7 +5,7 @@ BEGIN;
 
 CREATE TABLE IF NOT EXISTS users (
     id BIGSERIAL PRIMARY KEY,
-    username VARCHAR(64) NOT NULL UNIQUE,
+    username VARCHAR(64) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     nickname VARCHAR(100) NOT NULL,
     role VARCHAR(32) NOT NULL DEFAULT 'student',
@@ -21,10 +21,11 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username ON users(username);
 
 CREATE TABLE IF NOT EXISTS knowledge_points (
     id BIGSERIAL PRIMARY KEY,
-    code VARCHAR(64) NOT NULL UNIQUE,
+    code VARCHAR(64) NOT NULL,
     subject VARCHAR(32) NOT NULL,
     chapter VARCHAR(128) NOT NULL,
     name VARCHAR(128) NOT NULL,
@@ -36,11 +37,12 @@ CREATE TABLE IF NOT EXISTS knowledge_points (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+CREATE UNIQUE INDEX IF NOT EXISTS idx_knowledge_points_code ON knowledge_points(code);
 CREATE INDEX IF NOT EXISTS idx_knowledge_points_subject ON knowledge_points(subject);
 
 CREATE TABLE IF NOT EXISTS error_tags (
     id BIGSERIAL PRIMARY KEY,
-    code VARCHAR(64) NOT NULL UNIQUE,
+    code VARCHAR(64) NOT NULL,
     name VARCHAR(64) NOT NULL,
     category VARCHAR(64) NOT NULL DEFAULT '认知理解',
     color VARCHAR(32) NOT NULL DEFAULT '#EF4444',
@@ -52,10 +54,11 @@ CREATE TABLE IF NOT EXISTS error_tags (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+CREATE UNIQUE INDEX IF NOT EXISTS idx_error_tags_code ON error_tags(code);
 
 CREATE TABLE IF NOT EXISTS exam_papers (
     id BIGSERIAL PRIMARY KEY,
-    code VARCHAR(100) NOT NULL UNIQUE,
+    code VARCHAR(100) NOT NULL,
     title VARCHAR(255) NOT NULL,
     subject VARCHAR(32) NOT NULL,
     year VARCHAR(16) NOT NULL DEFAULT '2026',
@@ -69,11 +72,12 @@ CREATE TABLE IF NOT EXISTS exam_papers (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+CREATE UNIQUE INDEX IF NOT EXISTS idx_exam_papers_code ON exam_papers(code);
 CREATE INDEX IF NOT EXISTS idx_exam_papers_subject ON exam_papers(subject);
 
 CREATE TABLE IF NOT EXISTS questions (
     id BIGSERIAL PRIMARY KEY,
-    code VARCHAR(100) NOT NULL UNIQUE,
+    code VARCHAR(100) NOT NULL,
     subject VARCHAR(32) NOT NULL,
     question_type VARCHAR(32) NOT NULL DEFAULT 'single_choice',
     stem TEXT NOT NULL,
@@ -90,6 +94,7 @@ CREATE TABLE IF NOT EXISTS questions (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+CREATE UNIQUE INDEX IF NOT EXISTS idx_questions_code ON questions(code);
 CREATE INDEX IF NOT EXISTS idx_questions_subject_type ON questions(subject, question_type);
 CREATE INDEX IF NOT EXISTS idx_questions_paper_id ON questions(paper_id);
 
@@ -145,7 +150,7 @@ CREATE TABLE IF NOT EXISTS mistake_error_tags (
 
 CREATE TABLE IF NOT EXISTS practice_sessions (
     id BIGSERIAL PRIMARY KEY,
-    session_id VARCHAR(64) NOT NULL UNIQUE,
+    session_id VARCHAR(64) NOT NULL,
     user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     mode VARCHAR(32) NOT NULL,
     subject VARCHAR(32) NOT NULL DEFAULT '',
@@ -161,6 +166,7 @@ CREATE TABLE IF NOT EXISTS practice_sessions (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+CREATE UNIQUE INDEX IF NOT EXISTS idx_practice_sessions_session_id ON practice_sessions(session_id);
 CREATE INDEX IF NOT EXISTS idx_practice_sessions_user ON practice_sessions(user_id);
 
 CREATE TABLE IF NOT EXISTS practice_attempts (

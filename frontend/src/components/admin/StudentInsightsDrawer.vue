@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { ElMessage } from 'element-plus'
-import { Promotion, Refresh } from '@element-plus/icons-vue'
+import { Promotion, Refresh, MagicStick } from '@element-plus/icons-vue'
 import type { EChartsCoreOption } from 'echarts'
 import { adminApi } from '@/api'
 import { useAuthStore } from '@/stores/auth'
 import type { StudentInsightsDTO } from '@/types/api'
 import MathText from '@/components/common/MathText.vue'
 import EChartPanel from '@/components/admin/EChartPanel.vue'
+import AdminAgentDrawer from '@/components/admin/AdminAgentDrawer.vue'
 
 const props = defineProps<{
   modelValue: boolean
@@ -24,6 +25,12 @@ const loading = ref(false)
 const sendingNote = ref(false)
 const insights = ref<StudentInsightsDTO | null>(null)
 const activeHistoryTab = ref<'mistakes' | 'attempts'>('mistakes')
+const studentAgentVisible = ref(false)
+
+function handleAgentEncouragementSent() {
+  loadInsights()
+  emit('updated')
+}
 
 const encourageForm = ref({
   author: '姐姐 黄丽',
@@ -194,15 +201,27 @@ function formatDateTime(raw?: string | null): string {
             全面掌握三科薄弱考点、高频优先攻坚队列、L0–L5 记忆留存分布，并实时下发温暖鼓励寄语
           </div>
         </div>
-        <el-button
-          circle
-          plain
-          size="small"
-          :icon="Refresh"
-          :loading="loading"
-          title="刷新该生实时学情"
-          @click="loadInsights"
-        />
+        <div class="drawer-head-actions">
+          <el-button
+            v-if="insights?.user"
+            class="student-agent-btn"
+            type="primary"
+            size="small"
+            :icon="MagicStick"
+            @click="studentAgentVisible = true"
+          >
+            🤖 AI 学情周报与伴学 Agent
+          </el-button>
+          <el-button
+            circle
+            plain
+            size="small"
+            :icon="Refresh"
+            :loading="loading"
+            title="刷新该生实时学情"
+            @click="loadInsights"
+          />
+        </div>
       </div>
     </template>
 
@@ -246,7 +265,15 @@ function formatDateTime(raw?: string | null): string {
         <section class="panel-box encourage-box">
           <div class="panel-title-row">
             <h4 class="panel-title">💌 发送伴学鼓励寄语（实时更新学生端首页横幅）</h4>
-            <span class="panel-hint">温暖正向反馈可显著降低错题挫败感</span>
+            <el-button
+              text
+              type="primary"
+              size="small"
+              :icon="MagicStick"
+              @click="studentAgentVisible = true"
+            >
+              🤖 让 AI 结合近期突破自动写并推送寄语
+            </el-button>
           </div>
 
           <div class="preset-chips">
@@ -522,6 +549,22 @@ function formatDateTime(raw?: string | null): string {
         </section>
       </template>
     </div>
+
+    <!-- Scoped Student AI Weekly Report & Companion Agent Drawer -->
+    <AdminAgentDrawer
+      v-model="studentAgentVisible"
+      :target-user="
+        insights?.user
+          ? {
+              id: insights.user.id,
+              nickname: insights.user.nickname,
+              username: insights.user.username,
+              grade: insights.user.grade,
+            }
+          : null
+      "
+      @encouragement-sent="handleAgentEncouragementSent"
+    />
   </el-drawer>
 </template>
 
@@ -532,6 +575,19 @@ function formatDateTime(raw?: string | null): string {
   justify-content: space-between;
   gap: 12px;
   width: 100%;
+}
+
+.drawer-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.student-agent-btn {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 60%, #ec4899 100%);
+  border: none;
+  font-weight: 700;
 }
 
 .drawer-title {

@@ -450,18 +450,117 @@ type StudentInsightsDTO struct {
 }
 
 type SystemSettingsDTO struct {
-	AIBaseURL           string `json:"ai_base_url"`
-	AIModel             string `json:"ai_model"`
-	AIAPIKeyMasked      string `json:"ai_api_key_masked"`
-	AIEnabled           bool   `json:"ai_enabled"`
-	MemoryIntervalsDays []int  `json:"memory_intervals_days"`
-	DailyReviewCap      int    `json:"daily_review_cap"`
-	StreakToConquer     int    `json:"streak_to_conquer"`
-	QuestionBankDir     string `json:"question_bank_dir"`
+	AIProvider          string  `json:"ai_provider"`
+	AIBaseURL           string  `json:"ai_base_url"`
+	AIModel             string  `json:"ai_model"`
+	AIAPIKeyMasked      string  `json:"ai_api_key_masked"`
+	AIEnabled           bool    `json:"ai_enabled"`
+	AIAnthropicVersion  string  `json:"ai_anthropic_version"`
+	AIAuthMode          string  `json:"ai_auth_mode"`
+	AIMaxToolSteps      int     `json:"ai_max_tool_steps"`
+	AITemperature       float64 `json:"ai_temperature"`
+	MemoryIntervalsDays []int   `json:"memory_intervals_days"`
+	DailyReviewCap      int     `json:"daily_review_cap"`
+	StreakToConquer     int     `json:"streak_to_conquer"`
+	QuestionBankDir     string  `json:"question_bank_dir"`
 }
 
 type CasbinPolicyDTO struct {
 	Role   string `json:"role"`
 	Path   string `json:"path"`
 	Method string `json:"method"`
+}
+
+type AgentToolMetaDTO struct {
+	Name        string         `json:"name"`
+	DisplayName string         `json:"display_name"`
+	Category    string         `json:"category"`
+	Scope       string         `json:"scope"`
+	IsAction    bool           `json:"is_action"`
+	Description string         `json:"description"`
+	InputSchema map[string]any `json:"input_schema"`
+}
+
+type AgentToolsOverviewDTO struct {
+	Provider           string             `json:"provider"`
+	ConfiguredProvider string             `json:"configured_provider"`
+	Model              string             `json:"model"`
+	LiveLLMConfigured  bool               `json:"live_llm_configured"`
+	MaxToolSteps       int                `json:"max_tool_steps"`
+	Tools              []AgentToolMetaDTO `json:"tools"`
+}
+
+type AgentToolCallStepDTO struct {
+	CallID        string         `json:"call_id"`
+	Step          int            `json:"step"`
+	ToolName      string         `json:"tool_name"`
+	DisplayName   string         `json:"display_name"`
+	Arguments     map[string]any `json:"arguments"`
+	DurationMs    int64          `json:"duration_ms"`
+	IsError       bool           `json:"is_error"`
+	Summary       string         `json:"summary"`
+	ResultPreview string         `json:"result_preview,omitempty"`
+}
+
+type AgentActionCardDTO struct {
+	Type          string `json:"type"`
+	Title         string `json:"title"`
+	Description   string `json:"description,omitempty"`
+	SessionID     string `json:"session_id,omitempty"`
+	Subject       string `json:"subject,omitempty"`
+	QuestionCount int    `json:"question_count,omitempty"`
+	ReasonBanner  string `json:"reason_banner,omitempty"`
+	MistakeID     uint   `json:"mistake_id,omitempty"`
+	TargetUserID  uint   `json:"target_user_id,omitempty"`
+}
+
+type AgentConversationDTO struct {
+	ID           uint   `json:"id"`
+	UserID       uint   `json:"user_id"`
+	TargetUserID uint   `json:"target_user_id"`
+	MistakeID    uint   `json:"mistake_id"`
+	Scene        string `json:"scene"`
+	Title        string `json:"title"`
+	ProviderUsed string `json:"provider_used"`
+	ModelUsed    string `json:"model_used"`
+	MessageCount int    `json:"message_count"`
+	CreatedAt    string `json:"created_at"`
+	UpdatedAt    string `json:"updated_at"`
+}
+
+type AgentMessageDTO struct {
+	ID             uint                   `json:"id"`
+	ConversationID uint                   `json:"conversation_id"`
+	Role           string                 `json:"role"`
+	Content        string                 `json:"content"`
+	ToolCalls      []AgentToolCallStepDTO `json:"tool_calls"`
+	ActionCards    []AgentActionCardDTO   `json:"action_cards"`
+	Provider       string                 `json:"provider"`
+	Model          string                 `json:"model"`
+	LatencyMs      int64                  `json:"latency_ms"`
+	CreatedAt      string                 `json:"created_at"`
+}
+
+type AgentRunRequestDTO struct {
+	SessionID    uint   `json:"session_id"`
+	Scene        string `json:"scene"`
+	Prompt       string `json:"prompt"`
+	MistakeID    uint   `json:"mistake_id"`
+	TargetUserID uint   `json:"target_user_id"`
+}
+
+type AgentRunResponseDTO struct {
+	Session AgentConversationDTO `json:"session"`
+	Message AgentMessageDTO      `json:"message"`
+}
+
+type AIConnectionTestResultDTO struct {
+	OK               bool   `json:"ok"`
+	Provider         string `json:"provider"`
+	EndpointURL      string `json:"endpoint_url"`
+	ModelEcho        string `json:"model_echo"`
+	ToolCallVerified bool   `json:"tool_call_verified"`
+	LatencyMs        int64  `json:"latency_ms"`
+	ReplyPreview     string `json:"reply_preview"`
+	ErrorDetail      string `json:"error_detail,omitempty"`
 }

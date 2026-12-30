@@ -156,16 +156,48 @@ type PracticeAttempt struct {
 }
 
 type SystemSetting struct {
-	ID                  uint   `gorm:"primaryKey"`
-	AIBaseURL           string `gorm:"column:ai_base_url;size:255;not null;default:'https://api.openai.com/v1'"`
-	AIModel             string `gorm:"column:ai_model;size:128;not null;default:'gpt-4o-mini'"`
-	AIAPIKey            string `gorm:"column:ai_api_key;size:512;not null;default:''"`
-	AIEnabled           bool   `gorm:"column:ai_enabled;not null;default:true"`
-	MemoryIntervalsJSON string `gorm:"column:memory_intervals_json;size:255;not null;default:'[0,1,3,7,15,30]'"`
-	DailyReviewCap      int    `gorm:"not null;default:15"`
-	StreakToConquer     int    `gorm:"not null;default:2"`
-	QuestionBankDir     string `gorm:"size:512;not null;default:''"`
+	ID                  uint      `gorm:"primaryKey"`
+	AIProvider          string    `gorm:"column:ai_provider;size:32;not null;default:'openai'"`
+	AIBaseURL           string    `gorm:"column:ai_base_url;size:255;not null;default:'https://api.openai.com/v1'"`
+	AIModel             string    `gorm:"column:ai_model;size:128;not null;default:'gpt-4o-mini'"`
+	AIAPIKey            string    `gorm:"column:ai_api_key;size:512;not null;default:''"`
+	AIEnabled           bool      `gorm:"column:ai_enabled;not null;default:true"`
+	AIAnthropicVersion  string    `gorm:"column:ai_anthropic_version;size:32;not null;default:'2023-06-01'"`
+	AIAuthMode          string    `gorm:"column:ai_auth_mode;size:32;not null;default:'auto'"`
+	AIMaxToolSteps      int       `gorm:"column:ai_max_tool_steps;not null;default:6"`
+	AITemperature       float64   `gorm:"column:ai_temperature;not null;default:0.3"`
+	MemoryIntervalsJSON string    `gorm:"column:memory_intervals_json;size:255;not null;default:'[0,1,3,7,15,30]'"`
+	DailyReviewCap      int       `gorm:"not null;default:15"`
+	StreakToConquer     int       `gorm:"not null;default:2"`
+	QuestionBankDir     string    `gorm:"size:512;not null;default:''"`
 	UpdatedAt           time.Time
+}
+
+type AgentConversation struct {
+	ID           uint      `gorm:"primaryKey"`
+	UserID       uint      `gorm:"index;not null"`
+	TargetUserID uint      `gorm:"index;not null;default:0"`
+	MistakeID    uint      `gorm:"index;not null;default:0"`
+	Scene        string    `gorm:"size:64;index;not null;default:'coach_chat'"`
+	Title        string    `gorm:"size:255;not null;default:''"`
+	ProviderUsed string    `gorm:"size:32;not null;default:'builtin'"`
+	ModelUsed    string    `gorm:"size:128;not null;default:''"`
+	MessageCount int       `gorm:"not null;default:0"`
+	CreatedAt    time.Time
+	UpdatedAt    time.Time `gorm:"index"`
+}
+
+type AgentMessage struct {
+	ID              uint      `gorm:"primaryKey"`
+	ConversationID  uint      `gorm:"index;not null"`
+	Role            string    `gorm:"size:32;not null;default:'user'"`
+	Content         string    `gorm:"type:text;not null;default:''"`
+	ToolCallsJSON   string    `gorm:"column:tool_calls_json;type:text;not null;default:'[]'"`
+	ActionCardsJSON string    `gorm:"column:action_cards_json;type:text;not null;default:'[]'"`
+	Provider        string    `gorm:"size:32;not null;default:''"`
+	Model           string    `gorm:"size:128;not null;default:''"`
+	LatencyMs       int64     `gorm:"not null;default:0"`
+	CreatedAt       time.Time
 }
 
 func EncodeStringSlice(items []string) string {

@@ -184,16 +184,50 @@ CREATE INDEX IF NOT EXISTS idx_practice_attempts_session ON practice_attempts(se
 
 CREATE TABLE IF NOT EXISTS system_settings (
     id BIGSERIAL PRIMARY KEY,
+    ai_provider VARCHAR(32) NOT NULL DEFAULT 'openai',
     ai_base_url VARCHAR(255) NOT NULL DEFAULT 'https://api.openai.com/v1',
     ai_model VARCHAR(128) NOT NULL DEFAULT 'gpt-4o-mini',
     ai_api_key VARCHAR(512) NOT NULL DEFAULT '',
     ai_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    ai_anthropic_version VARCHAR(32) NOT NULL DEFAULT '2023-06-01',
+    ai_auth_mode VARCHAR(32) NOT NULL DEFAULT 'auto',
+    ai_max_tool_steps BIGINT NOT NULL DEFAULT 6,
+    ai_temperature DOUBLE PRECISION NOT NULL DEFAULT 0.3,
     memory_intervals_json VARCHAR(255) NOT NULL DEFAULT '[0,1,3,7,15,30]',
     daily_review_cap BIGINT NOT NULL DEFAULT 15,
     streak_to_conquer BIGINT NOT NULL DEFAULT 2,
     question_bank_dir VARCHAR(512) NOT NULL DEFAULT 'C:\Users\16790\Downloads\Downloads',
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS agent_conversations (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    target_user_id BIGINT NOT NULL DEFAULT 0,
+    mistake_id BIGINT NOT NULL DEFAULT 0,
+    scene VARCHAR(64) NOT NULL DEFAULT 'coach_chat',
+    title VARCHAR(255) NOT NULL DEFAULT '',
+    provider_used VARCHAR(32) NOT NULL DEFAULT 'builtin',
+    model_used VARCHAR(128) NOT NULL DEFAULT '',
+    message_count BIGINT NOT NULL DEFAULT 0,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_agent_conversations_user ON agent_conversations(user_id, updated_at);
+
+CREATE TABLE IF NOT EXISTS agent_messages (
+    id BIGSERIAL PRIMARY KEY,
+    conversation_id BIGINT NOT NULL REFERENCES agent_conversations(id) ON DELETE CASCADE,
+    role VARCHAR(32) NOT NULL DEFAULT 'user',
+    content TEXT NOT NULL DEFAULT '',
+    tool_calls_json TEXT NOT NULL DEFAULT '[]',
+    action_cards_json TEXT NOT NULL DEFAULT '[]',
+    provider VARCHAR(32) NOT NULL DEFAULT '',
+    model VARCHAR(128) NOT NULL DEFAULT '',
+    latency_ms BIGINT NOT NULL DEFAULT 0,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_agent_messages_conv ON agent_messages(conversation_id, id);
 
 CREATE TABLE IF NOT EXISTS casbin_rule (
     id BIGSERIAL PRIMARY KEY,

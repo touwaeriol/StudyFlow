@@ -9,11 +9,13 @@ import {
   Edit,
   View,
   Refresh,
+  MagicStick,
 } from '@element-plus/icons-vue'
 import { adminApi } from '@/api'
 import { useAuthStore } from '@/stores/auth'
 import type { UserDTO } from '@/types/api'
 import StudentInsightsDrawer from '@/components/admin/StudentInsightsDrawer.vue'
+import AdminAgentDrawer, { type TargetStudentBrief } from '@/components/admin/AdminAgentDrawer.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -33,6 +35,22 @@ const filters = reactive({
 // 360° Insights Drawer state
 const insightsVisible = ref(false)
 const inspectingUserId = ref<number | null>(null)
+
+// AI Agent Drawer state
+const agentDrawerVisible = ref(false)
+const agentTargetStudent = ref<TargetStudentBrief | null>(null)
+
+function openAgentForStudent(row?: UserDTO) {
+  agentTargetStudent.value = row
+    ? {
+        id: row.id,
+        nickname: row.nickname,
+        username: row.username,
+        grade: row.grade,
+      }
+    : null
+  agentDrawerVisible.value = true
+}
 
 // Create User Dialog
 const createDialogVisible = ref(false)
@@ -242,6 +260,14 @@ onMounted(() => {
           </p>
         </div>
         <div class="header-actions">
+          <el-button
+            type="warning"
+            plain
+            :icon="MagicStick"
+            @click="openAgentForStudent()"
+          >
+            🤖 AI 全班督学诊断
+          </el-button>
           <el-button :icon="Refresh" plain @click="fetchUsers">刷新列表</el-button>
           <el-button type="primary" :icon="Plus" @click="openCreateDialog">
             新增用户账号
@@ -381,7 +407,7 @@ onMounted(() => {
           </template>
         </el-table-column>
 
-        <el-table-column label="操作" width="235" fixed="right" align="center">
+        <el-table-column label="操作" width="315" fixed="right" align="center">
           <template #default="{ row }">
             <div class="action-btns">
               <el-button
@@ -390,7 +416,17 @@ onMounted(() => {
                 :icon="View"
                 @click="openInsights(row.id)"
               >
-                360°学情透视
+                360°透视
+              </el-button>
+              <el-button
+                v-if="row.role === 'student'"
+                type="warning"
+                plain
+                size="small"
+                :icon="MagicStick"
+                @click="openAgentForStudent(row)"
+              >
+                AI周报
               </el-button>
               <el-button
                 size="small"
@@ -535,6 +571,13 @@ onMounted(() => {
       v-model="insightsVisible"
       :user-id="inspectingUserId"
       @updated="fetchUsers"
+    />
+
+    <!-- AI Student Weekly Report / Cohort Teaching Research Agent Drawer -->
+    <AdminAgentDrawer
+      v-model="agentDrawerVisible"
+      :target-user="agentTargetStudent"
+      @encouragement-sent="fetchUsers"
     />
   </div>
 </template>

@@ -54,7 +54,7 @@ const navItems: NavItem[] = [
     path: '/admin/settings',
     emoji: '🛡️',
     label: 'AI记忆引擎与权限管理',
-    subtitle: '大模型·记忆曲线·Casbin',
+    subtitle: 'OpenAI/Claude·10工具·Casbin',
   },
 ]
 

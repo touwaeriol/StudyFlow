@@ -4,6 +4,7 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
+	"github.com/touwaeriol/StudyFlow/backend/internal/agent"
 	"github.com/touwaeriol/StudyFlow/backend/internal/config"
 	"github.com/touwaeriol/StudyFlow/backend/internal/infra"
 	"github.com/touwaeriol/StudyFlow/backend/internal/service"
@@ -16,16 +17,19 @@ type Handler struct {
 	Valkey    *infra.ValkeyStore
 	Casbin    *infra.CasbinService
 	Cognitive *service.CognitiveService
+	Agent     *agent.AgentEngine
 	Cfg       config.Config
 }
 
 func NewHandler(dbCtx *infra.DBContext, vk *infra.ValkeyStore, cb *infra.CasbinService, cfg config.Config) *Handler {
+	cog := service.NewCognitiveService(dbCtx.DB, vk, cfg)
 	return &Handler{
 		DB:        dbCtx.DB,
 		DBCtx:     dbCtx,
 		Valkey:    vk,
 		Casbin:    cb,
-		Cognitive: service.NewCognitiveService(dbCtx.DB, vk, cfg),
+		Cognitive: cog,
+		Agent:     agent.NewAgentEngine(dbCtx.DB, vk, cog),
 		Cfg:       cfg,
 	}
 }

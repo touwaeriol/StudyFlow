@@ -254,6 +254,22 @@ onMounted(() => {
               {{ tip }}
             </li>
           </ul>
+          <div class="ai-agent-quick-row">
+            <button
+              type="button"
+              class="agent-quick-btn agent-quick-btn--audit"
+              @click="router.push({ path: '/ai-coach', query: { scene: 'profile_audit' } })"
+            >
+              🤖 启动 AI Agent 深度学情诊断
+            </button>
+            <button
+              type="button"
+              class="agent-quick-btn agent-quick-btn--mission"
+              @click="router.push({ path: '/ai-coach', query: { scene: 'custom_mission' } })"
+            >
+              🎯 让 AI 定制靶向真题包
+            </button>
+          </div>
         </div>
         <div class="ai-advice__actions">
           <el-button
@@ -754,6 +770,45 @@ onMounted(() => {
   color: #475569;
   font-size: 13.5px;
   line-height: 1.65;
+}
+
+.ai-agent-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.agent-quick-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.agent-quick-btn--audit {
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 6px 16px -6px rgba(79, 70, 229, 0.55);
+}
+
+.agent-quick-btn--audit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -6px rgba(79, 70, 229, 0.65);
+}
+
+.agent-quick-btn--mission {
+  background: #ffffff;
+  color: #4338ca;
+  border: 1px solid #a5b4fc;
+}
+
+.agent-quick-btn--mission:hover {
+  background: #eef2ff;
+  border-color: #6366f1;
 }
 
 .ai-advice__actions {

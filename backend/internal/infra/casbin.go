@@ -72,6 +72,7 @@ func (s *CasbinService) seedDefaultPolicies() error {
 		{"student", "/api/v1/questions*", "GET"},
 		{"student", "/api/v1/practice/*", "*"},
 		{"student", "/api/v1/memory/*", "*"},
+		{"student", "/api/v1/agent/*", "*"},
 	}
 
 	for _, rule := range defaults {

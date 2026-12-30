@@ -33,6 +33,14 @@
    - **用户管理与 360° 学情透视**：查看每位学生的学科雷达、当前优先清单、近期错题与练习轨迹，支持**一键向学生工作台发送伴学鼓励寄语**。
    - **真题库与试卷中心**：21 套真题卷与 144 道真题全量 CRUD、LaTeX 实时预览、**一键扫描同步本地题库目录**。
    - **知识图谱与错因体系管理** + **AI / 记忆曲线参数调优 / Casbin RBAC 权限策略审计**。
+6. **🤖 自建双协议（OpenAI + Anthropic）ReAct AI Agent 与 10 大领域工具箱**
+   - **纯 Go 原生自研多步 Tool-Calling Agent 循环**（`backend/internal/agent`），同时支持：
+     - **OpenAI 协议 (`/v1/chat/completions`)**：支持 OpenAI GPT-4o/4.1、DeepSeek-V3/R1、通义千问 Qwen、OpenRouter、New-API 等 `tools` + `tool_calls` 多轮推理。
+     - **Anthropic 原生协议 (`/v1/messages`)**：支持官方 Claude Sonnet 4.5 / 3.7 / Opus 4 及各类 Claude 代理网关（支持 `x-api-key` 与 `Bearer` 双鉴权模式），完整实现 `input_schema` + `tool_use` / `tool_result` 多轮推理。
+     - **零配置内置认知规划器**：未填写外部 API Key 时自动通过真实 `ToolRegistry` 调度领域工具输出完整工具调用轨迹与诊断报告；配置密钥后可在后台一键测试 **连通性与 Tool-Calling 协议握手**。
+   - **10 大注册领域工具（8 个学生与通用工具 + 2 个教研管理专属工具）**：
+     `get_student_learning_profile`、`query_error_cause_clusters`、`list_student_mistakes`、`inspect_mistake_deep_context`、`search_beijing_exam_questions`、`inspect_memory_consolidation_curve`、`enrich_mistake_diagnosis_note`（写入 AI 错因批注）、`create_agent_practice_mission`（**自动组装北京真题靶向训练包并生成一键开练卡片**）、`get_cohort_teaching_overview`（全站教研诊断）、`send_companion_encouragement`（自动撰写并推送伴学寄语）。
+   - **全场景 SSE 流式透明交互**：配备专属 `/ai-coach` **AI 伴学诊断工作台**、错题本与训练场 **单题 AI 深度拆解抽屉**、管理端 **AI 教研督学与学情周报抽屉**，实时展示每一步工具调用耗时、入参、摘要及 Markdown+KaTeX 分析报告。
 
 ---
 

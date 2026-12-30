@@ -1,6 +1,14 @@
 import http, { unwrap } from '@/utils/request'
 import type {
   AdminDashboardDTO,
+  AgentActionCardDTO,
+  AgentConversationDTO,
+  AgentMessageDTO,
+  AgentRunRequestDTO,
+  AgentRunResponseDTO,
+  AgentToolCallStepDTO,
+  AgentToolsOverviewDTO,
+  AIConnectionTestResultDTO,
   AuthResponse,
   CasbinPolicyDTO,
   ClusterAnalysisDTO,
@@ -122,6 +130,8 @@ export const practiceApi = {
     paper_id?: number
     count?: number
   }) => unwrap<PracticeSessionDTO>(http.post('/practice/generate', payload)),
+  getSession: (sessionId: string) =>
+    unwrap<PracticeSessionDTO>(http.get(`/practice/session/${sessionId}`)),
   submitItem: (payload: {
     session_id: string
     question_id: number
@@ -189,9 +199,128 @@ export const adminApi = {
   getSettings: () => unwrap<SystemSettingsDTO>(http.get('/admin/settings')),
   updateSettings: (payload: Partial<SystemSettingsDTO> & { ai_api_key?: string }) =>
     unwrap<SystemSettingsDTO>(http.put('/admin/settings', payload)),
+  testAiConnection: (payload: Partial<SystemSettingsDTO> & { ai_api_key?: string }) =>
+    unwrap<AIConnectionTestResultDTO>(http.post('/admin/ai/test-connection', payload, { timeout: 35000 })),
   listCasbinPolicies: () => unwrap<CasbinPolicyDTO[]>(http.get('/admin/casbin/policies')),
   addCasbinPolicy: (payload: CasbinPolicyDTO) =>
     unwrap<CasbinPolicyDTO[]>(http.post('/admin/casbin/policies', payload)),
   removeCasbinPolicy: (payload: CasbinPolicyDTO) =>
     unwrap<CasbinPolicyDTO[]>(http.delete('/admin/casbin/policies', { data: payload })),
+}
+
+export interface AgentStreamCallbacks {
+  onSession?: (info: { session_id: number; title: string; provider: string; model: string }) => void
+  onToolStart?: (step: {
+    call_id: string
+    step: number
+    tool_name: string
+    display_name: string
+    arguments: Record<string, unknown>
+  }) => void
+  onToolEnd?: (step: AgentToolCallStepDTO) => void
+  onActionCard?: (card: AgentActionCardDTO) => void
+  onDelta?: (chunk: string) => void
+  onDone?: (finalData: AgentRunResponseDTO) => void
+  onError?: (message: string) => void
+}
+
+export const agentApi = {
+  getTools: () => unwrap<AgentToolsOverviewDTO>(http.get('/agent/tools')),
+  listSessions: (params?: { scene?: string; mistake_id?: number; target_user_id?: number }) =>
+    unwrap<AgentConversationDTO[]>(http.get('/agent/sessions', { params })),
+  getSession: (id: number) =>
+    unwrap<{ session: AgentConversationDTO; messages: AgentMessageDTO[] }>(http.get(`/agent/sessions/${id}`)),
+  deleteSession: (id: number) => unwrap<{ deleted: boolean }>(http.delete(`/agent/sessions/${id}`)),
+  run: (payload: AgentRunRequestDTO) =>
+    unwrap<AgentRunResponseDTO>(http.post('/agent/run', payload, { timeout: 90000 })),
+  stream: async (
+    payload: AgentRunRequestDTO,
+    callbacks: AgentStreamCallbacks,
+    signal?: AbortSignal
+  ): Promise<void> => {
+    const token = localStorage.getItem('studyflow_token') || ''
+    const res = await fetch('/api/v1/agent/stream', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify(payload),
+      signal,
+    })
+    if (!res.ok || !res.body) {
+      let msg = `Agent 请求失败 (HTTP ${res.status})`
+      try {
+        const errJson = await res.json()
+        if (errJson?.message) msg = errJson.message
+      } catch {
+        // ignore
+      }
+      callbacks.onError?.(msg)
+      throw new Error(msg)
+    }
+
+    const reader = res.body.getReader()
+    const decoder = new TextDecoder('utf-8')
+    let buffer = ''
+
+    const processFrame = (frame: string) => {
+      const lines = frame.split(/\r?\n/)
+      let eventName = 'message'
+      const dataLines: string[] = []
+      for (const line of lines) {
+        if (line.startsWith('event:')) {
+          eventName = line.slice(6).trim()
+        } else if (line.startsWith('data:')) {
+          dataLines.push(line.slice(5).trim())
+        }
+      }
+      if (dataLines.length === 0) return
+      const rawData = dataLines.join('\n')
+      try {
+        const parsed = JSON.parse(rawData)
+        switch (eventName) {
+          case 'session':
+            callbacks.onSession?.(parsed)
+            break
+          case 'tool_start':
+            callbacks.onToolStart?.(parsed)
+            break
+          case 'tool_end':
+            callbacks.onToolEnd?.(parsed)
+            break
+          case 'action_card':
+            callbacks.onActionCard?.(parsed)
+            break
+          case 'delta':
+            callbacks.onDelta?.(parsed.content || '')
+            break
+          case 'done':
+            callbacks.onDone?.(parsed)
+            break
+          case 'error':
+            callbacks.onError?.(parsed.message || 'Agent 执行出错')
+            break
+        }
+      } catch {
+        // ignore malformed partial frame
+      }
+    }
+
+    while (true) {
+      const { value, done } = await reader.read()
+      if (done) break
+      buffer += decoder.decode(value, { stream: true })
+      let boundary = buffer.indexOf('\n\n')
+      while (boundary !== -1) {
+        const frame = buffer.slice(0, boundary).trim()
+        buffer = buffer.slice(boundary + 2)
+        if (frame) processFrame(frame)
+        boundary = buffer.indexOf('\n\n')
+      }
+    }
+    if (buffer.trim()) {
+      processFrame(buffer.trim())
+    }
+  },
 }

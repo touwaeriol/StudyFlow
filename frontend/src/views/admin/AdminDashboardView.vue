@@ -2,15 +2,18 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { Refresh, Search, Right } from '@element-plus/icons-vue'
+import { Refresh, Search, Right, MagicStick } from '@element-plus/icons-vue'
 import type { EChartsCoreOption } from 'echarts'
-import { adminApi } from '@/api'
-import type { AdminDashboardDTO } from '@/types/api'
+import { adminApi, agentApi } from '@/api'
+import type { AdminDashboardDTO, AgentToolsOverviewDTO } from '@/types/api'
 import EChartPanel from '@/components/admin/EChartPanel.vue'
+import AdminAgentDrawer from '@/components/admin/AdminAgentDrawer.vue'
 
 const router = useRouter()
 const loading = ref(false)
 const dashboard = ref<AdminDashboardDTO | null>(null)
+const agentOverview = ref<AgentToolsOverviewDTO | null>(null)
+const agentDrawerVisible = ref(false)
 
 function formatPct(val?: number): string {
   if (val === undefined || val === null || Number.isNaN(val)) return '0.0'
@@ -37,14 +40,37 @@ function formatTimeAgo(raw?: string): string {
 async function fetchDashboard(showToast = false) {
   loading.value = true
   try {
-    dashboard.value = await adminApi.getDashboard()
+    const [dashData, toolsData] = await Promise.all([
+      adminApi.getDashboard(),
+      agentApi.getTools().catch(() => null),
+    ])
+    dashboard.value = dashData
+    if (toolsData) {
+      agentOverview.value = toolsData
+    }
     if (showToast) {
-      ElMessage.success('驾驶舱实时指标与系统探针已刷新')
+      ElMessage.success('驾驶舱实时指标与 AI Agent 引擎探针已刷新')
     }
   } finally {
     loading.value = false
   }
 }
+
+const agentHealthText = computed(() => {
+  const ov = agentOverview.value
+  if (ov) {
+    const proto =
+      ov.provider === 'anthropic'
+        ? '🟣 Anthropic 原生'
+        : ov.provider === 'openai'
+        ? '🟢 OpenAI 协议'
+        : `🧠 内置规划器 (预设 ${ov.configured_provider.toUpperCase()})`
+    return `${proto} · ${ov.tools?.length || 10} 工具就绪`
+  }
+  return dashboard.value?.system_health?.ai_configured
+    ? 'LLM + 10工具双协议 Agent 在线'
+    : '内置认知 Agent 引擎 · 10工具在线'
+})
 
 const kpiCards = computed(() => {
   const k = dashboard.value?.kpi
@@ -415,10 +441,18 @@ onMounted(() => {
           </p>
         </div>
         <div class="health-actions">
+          <el-button
+            class="agent-launch-btn"
+            type="primary"
+            :icon="MagicStick"
+            @click="agentDrawerVisible = true"
+          >
+            🤖 AI 教研督学诊断 Agent
+          </el-button>
           <el-button plain @click="router.push('/admin/questions')">
             📚 管理真题库
           </el-button>
-          <el-button type="primary" :icon="Refresh" @click="fetchDashboard(true)">
+          <el-button type="primary" plain :icon="Refresh" @click="fetchDashboard(true)">
             刷新实时数据
           </el-button>
         </div>
@@ -449,10 +483,13 @@ onMounted(() => {
         </div>
 
         <div class="health-pill clickable" @click="router.push('/admin/settings')">
-          <span class="pill-dot" :class="dashboard.system_health.ai_configured ? 'ok' : 'amber'" />
-          <span class="pill-label">AI 记忆规划引擎</span>
+          <span
+            class="pill-dot"
+            :class="agentOverview?.live_llm_configured || dashboard.system_health.ai_configured ? 'ok' : 'indigo'"
+          />
+          <span class="pill-label">AI Agent 引擎</span>
           <strong class="pill-val">
-            {{ dashboard.system_health.ai_configured ? 'LLM + 认知科学双驱已就绪' : '内置认知科学启发式引擎' }}
+            {{ agentHealthText }}
           </strong>
         </div>
 
@@ -666,6 +703,13 @@ onMounted(() => {
         </el-table-column>
       </el-table>
     </section>
+
+    <!-- Cohort AI Teaching Research Agent Drawer -->
+    <AdminAgentDrawer
+      v-model="agentDrawerVisible"
+      :target-user="null"
+      @encouragement-sent="fetchDashboard(false)"
+    />
   </div>
 </template>
 
@@ -706,6 +750,18 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
+}
+
+.agent-launch-btn {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #ec4899 100%);
+  border: none;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
+}
+
+.agent-launch-btn:hover {
+  opacity: 0.93;
 }
 
 .health-strip {

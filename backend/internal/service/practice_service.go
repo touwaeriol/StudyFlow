@@ -1010,6 +1010,52 @@ func (s *CognitiveService) FinishPracticeSession(ctx context.Context, userID uin
 	}, nil
 }
 
+func (s *CognitiveService) GetPracticeSession(ctx context.Context, userID uint, callerRole string, sessionID string) (dto.PracticeSessionDTO, error) {
+	var sess model.PracticeSession
+	if err := s.DB.Where("session_id = ?", sessionID).First(&sess).Error; err != nil {
+		return dto.PracticeSessionDTO{}, fmt.Errorf("未找到该训练包会话 (%s)", sessionID)
+	}
+	if callerRole != "admin" && sess.UserID != userID {
+		return dto.PracticeSessionDTO{}, fmt.Errorf("无权访问该训练包会话")
+	}
+
+	var qDTOs []dto.QuestionDTO
+	if strings.TrimSpace(sess.QuestionsSnapshotJSON) != "" {
+		_ = json.Unmarshal([]byte(sess.QuestionsSnapshotJSON), &qDTOs)
+	}
+	if len(qDTOs) == 0 {
+		qIDs := model.DecodeUintSlice(sess.QuestionIDsJSON)
+		if len(qIDs) > 0 {
+			var dbQs []model.Question
+			_ = s.DB.Preload("KnowledgePoints").Preload("ProneErrorTags").Where("id IN ?", qIDs).Find(&dbQs).Error
+			qMap := map[uint]model.Question{}
+			for _, q := range dbQs {
+				qMap[q.ID] = q
+			}
+			for _, qid := range qIDs {
+				if q, ok := qMap[qid]; ok {
+					qDTOs = append(qDTOs, ToQuestionDTO(q, "AI 定制靶向精选真题"))
+				}
+			}
+		}
+	}
+	if qDTOs == nil {
+		qDTOs = []dto.QuestionDTO{}
+	}
+
+	out := dto.PracticeSessionDTO{
+		SessionID:    sess.SessionID,
+		Mode:         sess.Mode,
+		Title:        sess.Title,
+		ReasonBanner: sess.ReasonBanner,
+		Questions:    qDTOs,
+	}
+	if s.Valkey != nil {
+		_ = s.Valkey.SetJSON(ctx, infra.SessionCacheKey(sess.SessionID), out, 2*time.Hour)
+	}
+	return out, nil
+}
+
 func firstNonEmpty(vals ...string) string {
 	for _, v := range vals {
 		if strings.TrimSpace(v) != "" {

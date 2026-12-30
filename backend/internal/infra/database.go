@@ -151,6 +151,8 @@ func autoMigrateAll(db *gorm.DB) error {
 		&model.PracticeSession{},
 		&model.PracticeAttempt{},
 		&model.SystemSetting{},
+		&model.AgentConversation{},
+		&model.AgentMessage{},
 	)
 }
 

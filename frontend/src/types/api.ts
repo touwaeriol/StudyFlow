@@ -411,10 +411,15 @@ export interface StudentInsightsDTO {
 }
 
 export interface SystemSettingsDTO {
+  ai_provider?: 'openai' | 'anthropic'
   ai_base_url: string
   ai_model: string
   ai_api_key_masked: string
   ai_enabled: boolean
+  ai_anthropic_version?: string
+  ai_auth_mode?: 'auto' | 'x-api-key' | 'bearer'
+  ai_max_tool_steps?: number
+  ai_temperature?: number
   memory_intervals_days: number[]
   daily_review_cap: number
   streak_to_conquer: number
@@ -425,4 +430,105 @@ export interface CasbinPolicyDTO {
   role: string
   path: string
   method: string
+}
+
+export interface AgentToolMetaDTO {
+  name: string
+  display_name: string
+  category: string
+  scope: 'student' | 'admin'
+  is_action: boolean
+  description: string
+  input_schema: Record<string, unknown>
+}
+
+export interface AgentToolsOverviewDTO {
+  provider: 'openai' | 'anthropic' | 'builtin'
+  configured_provider: 'openai' | 'anthropic'
+  model: string
+  live_llm_configured: boolean
+  max_tool_steps: number
+  tools: AgentToolMetaDTO[]
+}
+
+export interface AgentToolCallStepDTO {
+  call_id: string
+  step: number
+  tool_name: string
+  display_name: string
+  arguments: Record<string, unknown>
+  duration_ms: number
+  is_error: boolean
+  summary: string
+  result_preview?: string
+}
+
+export interface AgentActionCardDTO {
+  type: 'practice_mission' | 'mistake_enriched' | 'encouragement_sent'
+  title: string
+  description?: string
+  session_id?: string
+  subject?: string
+  question_count?: number
+  reason_banner?: string
+  mistake_id?: number
+  target_user_id?: number
+}
+
+export interface AgentConversationDTO {
+  id: number
+  user_id: number
+  target_user_id: number
+  mistake_id: number
+  scene: string
+  title: string
+  provider_used: string
+  model_used: string
+  message_count: number
+  created_at: string
+  updated_at: string
+}
+
+export interface AgentMessageDTO {
+  id: number
+  conversation_id: number
+  role: 'user' | 'assistant'
+  content: string
+  tool_calls: AgentToolCallStepDTO[]
+  action_cards: AgentActionCardDTO[]
+  provider: string
+  model: string
+  latency_ms: number
+  created_at: string
+}
+
+export interface AgentRunRequestDTO {
+  session_id?: number
+  scene?:
+    | 'coach_chat'
+    | 'mistake_diagnosis'
+    | 'profile_audit'
+    | 'custom_mission'
+    | 'memory_plan'
+    | 'admin_student_insight'
+    | 'admin_cohort_audit'
+  prompt: string
+  mistake_id?: number
+  target_user_id?: number
+}
+
+export interface AgentRunResponseDTO {
+  session: AgentConversationDTO
+  message: AgentMessageDTO
+}
+
+export interface AIConnectionTestResultDTO {
+  ok: boolean
+  provider: string
+  endpoint_url: string
+  model_echo: string
+  tool_call_verified: boolean
+  latency_ms: number
+  reply_preview: string
+  error_detail?: string
 }

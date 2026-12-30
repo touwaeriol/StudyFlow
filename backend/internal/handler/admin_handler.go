@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/touwaeriol/StudyFlow/backend/internal/agent"
 	"github.com/touwaeriol/StudyFlow/backend/internal/dto"
 	"github.com/touwaeriol/StudyFlow/backend/internal/infra"
 	"github.com/touwaeriol/StudyFlow/backend/internal/model"
@@ -1050,11 +1051,36 @@ func toSettingsDTO(st model.SystemSetting) dto.SystemSettingsDTO {
 	if len(intervals) < 6 {
 		intervals = []int{0, 1, 3, 7, 15, 30}
 	}
+	provider := strings.ToLower(strings.TrimSpace(st.AIProvider))
+	if provider != "anthropic" {
+		provider = "openai"
+	}
+	ver := strings.TrimSpace(st.AIAnthropicVersion)
+	if ver == "" {
+		ver = "2023-06-01"
+	}
+	authMode := strings.ToLower(strings.TrimSpace(st.AIAuthMode))
+	if authMode != "x-api-key" && authMode != "bearer" {
+		authMode = "auto"
+	}
+	maxSteps := st.AIMaxToolSteps
+	if maxSteps < 1 || maxSteps > 12 {
+		maxSteps = 6
+	}
+	temp := st.AITemperature
+	if temp < 0 || temp > 2 {
+		temp = 0.3
+	}
 	return dto.SystemSettingsDTO{
+		AIProvider:          provider,
 		AIBaseURL:           st.AIBaseURL,
 		AIModel:             st.AIModel,
 		AIAPIKeyMasked:      maskAPIKey(st.AIAPIKey),
 		AIEnabled:           st.AIEnabled,
+		AIAnthropicVersion:  ver,
+		AIAuthMode:          authMode,
+		AIMaxToolSteps:      maxSteps,
+		AITemperature:       temp,
 		MemoryIntervalsDays: intervals,
 		DailyReviewCap:      st.DailyReviewCap,
 		StreakToConquer:     st.StreakToConquer,
@@ -1070,18 +1096,31 @@ func (h *Handler) AdminGetSettings(c *gin.Context) {
 func (h *Handler) AdminUpdateSettings(c *gin.Context) {
 	st := h.Cognitive.GetOrInitSettings()
 	var req struct {
-		AIBaseURL           *string `json:"ai_base_url"`
-		AIModel             *string `json:"ai_model"`
-		AIAPIKey            *string `json:"ai_api_key"`
-		AIEnabled           *bool   `json:"ai_enabled"`
-		MemoryIntervalsDays []int   `json:"memory_intervals_days"`
-		DailyReviewCap      *int    `json:"daily_review_cap"`
-		StreakToConquer     *int    `json:"streak_to_conquer"`
-		QuestionBankDir     *string `json:"question_bank_dir"`
+		AIProvider          *string  `json:"ai_provider"`
+		AIBaseURL           *string  `json:"ai_base_url"`
+		AIModel             *string  `json:"ai_model"`
+		AIAPIKey            *string  `json:"ai_api_key"`
+		AIEnabled           *bool    `json:"ai_enabled"`
+		AIAnthropicVersion  *string  `json:"ai_anthropic_version"`
+		AIAuthMode          *string  `json:"ai_auth_mode"`
+		AIMaxToolSteps      *int     `json:"ai_max_tool_steps"`
+		AITemperature       *float64 `json:"ai_temperature"`
+		MemoryIntervalsDays []int    `json:"memory_intervals_days"`
+		DailyReviewCap      *int     `json:"daily_review_cap"`
+		StreakToConquer     *int     `json:"streak_to_conquer"`
+		QuestionBankDir     *string  `json:"question_bank_dir"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.BadRequest(c, "系统设置参数格式错误")
 		return
+	}
+	if req.AIProvider != nil {
+		p := strings.ToLower(strings.TrimSpace(*req.AIProvider))
+		if p == "anthropic" {
+			st.AIProvider = "anthropic"
+		} else if p != "" {
+			st.AIProvider = "openai"
+		}
 	}
 	if req.AIBaseURL != nil && strings.TrimSpace(*req.AIBaseURL) != "" {
 		st.AIBaseURL = strings.TrimSpace(*req.AIBaseURL)
@@ -1097,6 +1136,28 @@ func (h *Handler) AdminUpdateSettings(c *gin.Context) {
 	}
 	if req.AIEnabled != nil {
 		st.AIEnabled = *req.AIEnabled
+	}
+	if req.AIAnthropicVersion != nil && strings.TrimSpace(*req.AIAnthropicVersion) != "" {
+		st.AIAnthropicVersion = strings.TrimSpace(*req.AIAnthropicVersion)
+	}
+	if req.AIAuthMode != nil && strings.TrimSpace(*req.AIAuthMode) != "" {
+		m := strings.ToLower(strings.TrimSpace(*req.AIAuthMode))
+		if m == "x-api-key" || m == "bearer" || m == "auto" {
+			st.AIAuthMode = m
+		}
+	}
+	if req.AIMaxToolSteps != nil {
+		steps := *req.AIMaxToolSteps
+		if steps < 1 {
+			steps = 1
+		}
+		if steps > 12 {
+			steps = 12
+		}
+		st.AIMaxToolSteps = steps
+	}
+	if req.AITemperature != nil && *req.AITemperature >= 0 && *req.AITemperature <= 2 {
+		st.AITemperature = *req.AITemperature
 	}
 	if len(req.MemoryIntervalsDays) >= 5 {
 		if len(req.MemoryIntervalsDays) == 5 {
@@ -1122,6 +1183,13 @@ func (h *Handler) AdminUpdateSettings(c *gin.Context) {
 		h.Valkey.InvalidateAdminCache(c.Request.Context())
 	}
 	response.OK(c, toSettingsDTO(st))
+}
+
+func (h *Handler) AdminTestAIConnection(c *gin.Context) {
+	var req agent.TestConnectionOverride
+	_ = c.ShouldBindJSON(&req)
+	res := h.Agent.TestConnection(c.Request.Context(), req)
+	response.OK(c, res)
 }
 
 func (h *Handler) AdminListCasbinPolicies(c *gin.Context) {

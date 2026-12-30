@@ -13,6 +13,7 @@ import {
   Setting,
   Menu,
   Lightning,
+  MagicStick,
 } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
 
@@ -27,7 +28,8 @@ interface NavItem {
   sub: string
   icon: typeof Compass
   badge?: number
-  badgeType?: 'rose' | 'indigo' | 'emerald'
+  badgeText?: string
+  badgeType?: 'rose' | 'indigo' | 'emerald' | 'ai'
 }
 
 const navItems = computed<NavItem[]>(() => [
@@ -36,6 +38,14 @@ const navItems = computed<NavItem[]>(() => [
     label: '今日学习工作台',
     sub: '学情总览与姐姐寄语',
     icon: Compass,
+  },
+  {
+    path: '/ai-coach',
+    label: '🤖 AI 伴学 Agent',
+    sub: '深度诊断与自动组真题包',
+    icon: MagicStick,
+    badgeText: 'AI',
+    badgeType: 'ai',
   },
   {
     path: '/mistakes',
@@ -144,11 +154,11 @@ watch(
             <div class="nav-item__sub">{{ item.sub }}</div>
           </div>
           <span
-            v-if="item.badge && item.badge > 0"
+            v-if="item.badgeText || (item.badge && item.badge > 0)"
             class="nav-badge"
             :class="`nav-badge--${item.badgeType || 'indigo'}`"
           >
-            {{ item.badge }}
+            {{ item.badgeText || item.badge }}
           </span>
         </button>
       </nav>
@@ -256,11 +266,11 @@ watch(
               <div class="nav-item__label">{{ item.label }}</div>
             </div>
             <span
-              v-if="item.badge && item.badge > 0"
+              v-if="item.badgeText || (item.badge && item.badge > 0)"
               class="nav-badge"
               :class="`nav-badge--${item.badgeType || 'indigo'}`"
             >
-              {{ item.badge }}
+              {{ item.badgeText || item.badge }}
             </span>
           </button>
         </div>
@@ -421,6 +431,14 @@ watch(
   background: #eef2ff;
   color: #4f46e5;
   border: 1px solid #c7d2fe;
+}
+
+.nav-badge--ai {
+  background: linear-gradient(135deg, #4f46e5 0%, #10b981 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 3px 10px -2px rgba(79, 70, 229, 0.55);
+  letter-spacing: 0.04em;
 }
 
 .nav-badge--emerald {

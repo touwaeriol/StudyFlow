@@ -13,6 +13,7 @@ import {
   Close,
   Trophy,
   RefreshRight,
+  MagicStick,
 } from '@element-plus/icons-vue'
 import { bankApi, mistakeApi, practiceApi, taxonomyApi } from '@/api'
 import { useAuthStore } from '@/stores/auth'
@@ -27,6 +28,7 @@ import type {
 import MathText from '@/components/common/MathText.vue'
 import SubjectPill from '@/components/student/SubjectPill.vue'
 import EncouragementCard from '@/components/student/EncouragementCard.vue'
+import MistakeAiDiagnosisDrawer from '@/components/student/MistakeAiDiagnosisDrawer.vue'
 import {
   extractOptionKey,
   formatDurationSec,
@@ -147,6 +149,10 @@ let timerHandle: ReturnType<typeof setInterval> | null = null
 
 // Summary State
 const finishSummary = ref<PracticeFinishDTO | null>(null)
+
+// AI Agent Deep Diagnosis Drawer State
+const aiDiagVisible = ref(false)
+const aiDiagMistakeId = ref(0)
 
 const filteredPapers = computed(() => {
   if (!config.subject) return papers.value
@@ -270,8 +276,54 @@ async function startPracticeSession(overridePayload?: Parameters<typeof practice
   }
 }
 
+async function loadExistingAgentSession(targetSessionId: string) {
+  generating.value = true
+  try {
+    const res = await practiceApi.getSession(targetSessionId)
+    if (!res.questions || res.questions.length === 0) {
+      ElMessage.warning('该定制训练包暂无题目，已切换回配置舱')
+      phase.value = 'config'
+      return
+    }
+    session.value = res
+    currentIndex.value = 0
+    resultsByQuestionId.value = {}
+    totalElapsedSec.value = 0
+    finishSummary.value = null
+    phase.value = 'active'
+    resetQuestionInputs()
+    startTimer()
+  } finally {
+    generating.value = false
+  }
+}
+
+function summonAiForCurrentQuestion() {
+  const q = currentQuestion.value
+  if (!q) return
+  const recordedMistakeId =
+    currentResult.value?.auto_recorded_mistake_id || config.mistake_id || 0
+  if (recordedMistakeId > 0) {
+    aiDiagMistakeId.value = recordedMistakeId
+    aiDiagVisible.value = true
+    return
+  }
+  const userAns = currentResult.value?.user_answer || currentUserAnswerString.value || '未作答'
+  router.push({
+    path: '/ai-coach',
+    query: {
+      scene: 'coach_chat',
+      prompt: `请帮我深度拆解这道${q.subject}真题：「${q.stem.slice(0, 140)}」（我的作答：${userAns}，标准答案：${q.answer}），指出核心易错陷阱并推荐变式巩固思路！`,
+    },
+  })
+}
+
 function syncFromRouteQuery() {
   const q = route.query
+  if (q.session_id) {
+    loadExistingAgentSession(String(q.session_id))
+    return
+  }
   const hasAutoTrigger = Boolean(
     q.mode || q.mistake_id || q.paper_id || q.error_tag_code || q.knowledge_point_code
   )
@@ -930,8 +982,18 @@ onBeforeUnmount(() => {
             />
           </div>
 
-          <!-- 5. Next Question / Finish CTA -->
+          <!-- 5. Next Question / Finish CTA + Summon AI Agent Deep Diagnosis -->
           <div class="next-action-bar">
+            <el-button
+              size="large"
+              class="summon-ai-btn"
+              :class="{ 'summon-ai-btn--wrong': !currentResult.is_correct }"
+              @click="summonAiForCurrentQuestion"
+            >
+              <el-icon style="margin-right: 6px"><MagicStick /></el-icon>
+              🤖 召唤 AI Agent 深度拆解本题
+            </el-button>
+
             <el-button
               type="primary"
               size="large"
@@ -1031,6 +1093,12 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </section>
+
+    <!-- In-Arena AI Deep Diagnosis Drawer (keeps practice session alive!) -->
+    <MistakeAiDiagnosisDrawer
+      v-model="aiDiagVisible"
+      :mistake-id="aiDiagMistakeId"
+    />
   </div>
 </template>
 
@@ -1674,7 +1742,30 @@ onBeforeUnmount(() => {
 
 .next-action-bar {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.summon-ai-btn {
+  height: 46px;
+  border-radius: 12px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+  border: 1px solid #a5b4fc;
+  color: #4338ca;
+}
+
+.summon-ai-btn--wrong {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  border: none;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.5);
+}
+
+.summon-ai-btn:hover {
+  transform: translateY(-1px);
 }
 
 .next-btn {

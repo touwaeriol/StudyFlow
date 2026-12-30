@@ -123,17 +123,68 @@ func NewCognitiveService(db *gorm.DB, vk *infra.ValkeyStore, cfg config.Config) 
 func (s *CognitiveService) GetOrInitSettings() model.SystemSetting {
 	var st model.SystemSetting
 	if err := s.DB.First(&st).Error; err != nil {
+		provider := strings.ToLower(strings.TrimSpace(s.Cfg.AIProvider))
+		if provider != "anthropic" {
+			provider = "openai"
+		}
+		ver := strings.TrimSpace(s.Cfg.AIAnthropicVersion)
+		if ver == "" {
+			ver = "2023-06-01"
+		}
+		authMode := strings.ToLower(strings.TrimSpace(s.Cfg.AIAuthMode))
+		if authMode != "x-api-key" && authMode != "bearer" {
+			authMode = "auto"
+		}
+		maxSteps := s.Cfg.AIMaxToolSteps
+		if maxSteps < 1 || maxSteps > 12 {
+			maxSteps = 6
+		}
+		temp := s.Cfg.AITemperature
+		if temp <= 0 || temp > 2 {
+			temp = 0.3
+		}
 		st = model.SystemSetting{
+			AIProvider:          provider,
 			AIBaseURL:           s.Cfg.AIBaseURL,
 			AIModel:             s.Cfg.AIModel,
 			AIAPIKey:            s.Cfg.AIAPIKey,
 			AIEnabled:           true,
+			AIAnthropicVersion:  ver,
+			AIAuthMode:          authMode,
+			AIMaxToolSteps:      maxSteps,
+			AITemperature:       temp,
 			MemoryIntervalsJSON: "[0,1,3,7,15,30]",
 			DailyReviewCap:      15,
 			StreakToConquer:     2,
 			QuestionBankDir:     s.Cfg.QuestionBankDir,
 		}
 		_ = s.DB.Create(&st).Error
+		return st
+	}
+	// Backfill new v2 columns on migrated DB rows if blank/zero
+	dirty := false
+	if strings.TrimSpace(st.AIProvider) == "" {
+		st.AIProvider = "openai"
+		dirty = true
+	}
+	if strings.TrimSpace(st.AIAnthropicVersion) == "" {
+		st.AIAnthropicVersion = "2023-06-01"
+		dirty = true
+	}
+	if strings.TrimSpace(st.AIAuthMode) == "" {
+		st.AIAuthMode = "auto"
+		dirty = true
+	}
+	if st.AIMaxToolSteps < 1 || st.AIMaxToolSteps > 12 {
+		st.AIMaxToolSteps = 6
+		dirty = true
+	}
+	if st.AITemperature <= 0 {
+		st.AITemperature = 0.3
+		dirty = true
+	}
+	if dirty {
+		_ = s.DB.Save(&st).Error
 	}
 	return st
 }
@@ -936,10 +987,16 @@ func (s *CognitiveService) GenerateAIScheduleAdvice(ctx context.Context, userID 
 	st := s.GetOrInitSettings()
 	engineMode := "AI认知记忆规划引擎 (Ebbinghaus × FSRS 启发式双驱)"
 
-	// Optional real OpenAI-compatible LLM enhancement if configured
+	// Optional real Dual-Protocol (OpenAI / Anthropic) LLM enhancement if configured
 	if tryLLM && st.AIEnabled && strings.TrimSpace(st.AIAPIKey) != "" {
-		if llmTip := s.callOpenAICompatibleAdvisor(ctx, st, len(allItems), len(dueToday), avgRetention); llmTip != "" {
-			engineMode = fmt.Sprintf("AI大模型认知顾问 (%s × FSRS)", st.AIModel)
+		var llmTip string
+		if strings.EqualFold(strings.TrimSpace(st.AIProvider), "anthropic") {
+			llmTip = s.callAnthropicAdvisor(ctx, st, len(allItems), len(dueToday), avgRetention)
+		} else {
+			llmTip = s.callOpenAICompatibleAdvisor(ctx, st, len(allItems), len(dueToday), avgRetention)
+		}
+		if llmTip != "" {
+			engineMode = fmt.Sprintf("AI大模型认知顾问 (%s/%s × FSRS)", strings.ToUpper(st.AIProvider), st.AIModel)
 			personalRecs = append([]string{llmTip}, personalRecs...)
 		}
 	}
@@ -954,11 +1011,36 @@ func (s *CognitiveService) GenerateAIScheduleAdvice(ctx context.Context, userID 
 	}
 }
 
-func (s *CognitiveService) callOpenAICompatibleAdvisor(ctx context.Context, st model.SystemSetting, totalItems, dueCount int, retention float64) string {
-	baseURL := strings.TrimRight(strings.TrimSpace(st.AIBaseURL), "/")
-	if baseURL == "" {
-		return ""
+func normalizeOpenAIURL(baseURL string) string {
+	base := strings.TrimRight(strings.TrimSpace(baseURL), "/")
+	if base == "" {
+		return "https://api.openai.com/v1/chat/completions"
 	}
+	if strings.HasSuffix(base, "/chat/completions") {
+		return base
+	}
+	if strings.HasSuffix(base, "/v1") || strings.HasSuffix(base, "/compatible-mode/v1") || strings.HasSuffix(base, "/v1beta/openai") {
+		return base + "/chat/completions"
+	}
+	return base + "/v1/chat/completions"
+}
+
+func normalizeAnthropicURL(baseURL string) string {
+	base := strings.TrimRight(strings.TrimSpace(baseURL), "/")
+	if base == "" {
+		return "https://api.anthropic.com/v1/messages"
+	}
+	if strings.HasSuffix(base, "/messages") {
+		return base
+	}
+	if strings.HasSuffix(base, "/v1") {
+		return base + "/messages"
+	}
+	return base + "/v1/messages"
+}
+
+func (s *CognitiveService) callOpenAICompatibleAdvisor(ctx context.Context, st model.SystemSetting, totalItems, dueCount int, retention float64) string {
+	endpoint := normalizeOpenAIURL(st.AIBaseURL)
 	reqBody := map[string]any{
 		"model": st.AIModel,
 		"messages": []map[string]string{
@@ -969,10 +1051,10 @@ func (s *CognitiveService) callOpenAICompatibleAdvisor(ctx context.Context, st m
 		"temperature": 0.7,
 	}
 	b, _ := json.Marshal(reqBody)
-	reqCtx, cancel := context.WithTimeout(ctx, 6*time.Second)
+	reqCtx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
 
-	req, err := http.NewRequestWithContext(reqCtx, http.MethodPost, baseURL+"/chat/completions", bytes.NewReader(b))
+	req, err := http.NewRequestWithContext(reqCtx, http.MethodPost, endpoint, bytes.NewReader(b))
 	if err != nil {
 		return ""
 	}
@@ -997,6 +1079,66 @@ func (s *CognitiveService) callOpenAICompatibleAdvisor(ctx context.Context, st m
 	}
 	if json.Unmarshal(raw, &parsed) == nil && len(parsed.Choices) > 0 {
 		return strings.TrimSpace(parsed.Choices[0].Message.Content)
+	}
+	return ""
+}
+
+func (s *CognitiveService) callAnthropicAdvisor(ctx context.Context, st model.SystemSetting, totalItems, dueCount int, retention float64) string {
+	endpoint := normalizeAnthropicURL(st.AIBaseURL)
+	modelName := strings.TrimSpace(st.AIModel)
+	if modelName == "" {
+		modelName = "claude-sonnet-4-5-20250929"
+	}
+	reqBody := map[string]any{
+		"model":      modelName,
+		"system":     "你是一位温暖鼓励型的初中认知记忆科学导师，请用一句话（60字以内）给初二学生给出今日错题记忆巩固建议。",
+		"max_tokens": 160,
+		"messages": []map[string]string{
+			{"role": "user", "content": fmt.Sprintf("学生当前错题库共%d题，今日到期需巩固%d题，当前平均记忆留存率%.1f%%，主攻初二物理透镜、数学分式与语文古诗文。", totalItems, dueCount, retention)},
+		},
+		"temperature": 0.5,
+	}
+	b, _ := json.Marshal(reqBody)
+	reqCtx, cancel := context.WithTimeout(ctx, 8*time.Second)
+	defer cancel()
+
+	req, err := http.NewRequestWithContext(reqCtx, http.MethodPost, endpoint, bytes.NewReader(b))
+	if err != nil {
+		return ""
+	}
+	apiKey := strings.TrimSpace(st.AIAPIKey)
+	ver := strings.TrimSpace(st.AIAnthropicVersion)
+	if ver == "" {
+		ver = "2023-06-01"
+	}
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("anthropic-version", ver)
+	req.Header.Set("x-api-key", apiKey)
+	if strings.EqualFold(strings.TrimSpace(st.AIAuthMode), "bearer") {
+		req.Header.Set("Authorization", "Bearer "+apiKey)
+	}
+
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return ""
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode >= 300 {
+		return ""
+	}
+	raw, _ := io.ReadAll(io.LimitReader(resp.Body, 8192))
+	var parsed struct {
+		Content []struct {
+			Type string `json:"type"`
+			Text string `json:"text"`
+		} `json:"content"`
+	}
+	if json.Unmarshal(raw, &parsed) == nil {
+		for _, blk := range parsed.Content {
+			if blk.Type == "text" && strings.TrimSpace(blk.Text) != "" {
+				return strings.TrimSpace(blk.Text)
+			}
+		}
 	}
 	return ""
 }

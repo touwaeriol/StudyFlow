@@ -167,6 +167,28 @@ export const PRACTICE_MODE_LABELS: Record<string, string> = {
   reverify: '复验达标攻克挑战',
   memory_review: '艾宾浩斯记忆保鲜',
   paper_drill: '北京名校真题演练',
+  agent_mission: 'AI Agent 定制靶向真题包',
+}
+
+export const AGENT_SCENE_LABELS: Record<string, { label: string; color: string; bg: string }> = {
+  profile_audit: { label: '学情深度体检', color: '#4F46E5', bg: '#EEF2FF' },
+  custom_mission: { label: 'AI 定制组卷', color: '#059669', bg: '#ECFDF5' },
+  memory_plan: { label: '记忆曲线排期', color: '#0284C7', bg: '#E0F2FE' },
+  mistake_diagnosis: { label: '单题深度拆解', color: '#DC2626', bg: '#FEF2F2' },
+  coach_chat: { label: '苏格拉底答疑', color: '#D97706', bg: '#FEF3C7' },
+}
+
+export function getAgentSceneMeta(scene?: string) {
+  if (scene && AGENT_SCENE_LABELS[scene]) {
+    return AGENT_SCENE_LABELS[scene]
+  }
+  return { label: 'AI 伴学诊断', color: '#4F46E5', bg: '#EEF2FF' }
+}
+
+export function getProviderLabel(provider?: string): string {
+  if (provider === 'anthropic') return 'Anthropic Claude'
+  if (provider === 'openai') return 'OpenAI 引擎'
+  return '内置认知规划引擎'
 }
 
 export function getPracticeModeLabel(mode?: string): string {

@@ -83,12 +83,21 @@ func SetupRouter(dbCtx *infra.DBContext, vk *infra.ValkeyStore, cb *infra.Casbin
 
 			// Targeted Practice & Backfill
 			protected.POST("/practice/generate", h.GeneratePractice)
+			protected.GET("/practice/session/:session_id", h.GetPracticeSession)
 			protected.POST("/practice/submit-item", h.SubmitPracticeItem)
 			protected.POST("/practice/finish/:session_id", h.FinishPractice)
 
 			// Cognitive Memory Engine
 			protected.GET("/memory/overview", h.GetMemoryOverview)
 			protected.POST("/memory/ai-plan", h.RefreshAIMemoryPlan)
+
+			// Custom Dual-Protocol ReAct AI Agent Engine
+			protected.GET("/agent/tools", h.GetAgentTools)
+			protected.GET("/agent/sessions", h.ListAgentSessions)
+			protected.GET("/agent/sessions/:id", h.GetAgentSessionDetail)
+			protected.DELETE("/agent/sessions/:id", h.DeleteAgentSession)
+			protected.POST("/agent/run", h.RunAgent)
+			protected.POST("/agent/stream", h.StreamAgent)
 
 			// Admin Console (restricted to 'admin' role via Casbin policy)
 			admin := protected.Group("/admin")
@@ -113,6 +122,7 @@ func SetupRouter(dbCtx *infra.DBContext, vk *infra.ValkeyStore, cb *infra.Casbin
 
 				admin.GET("/settings", h.AdminGetSettings)
 				admin.PUT("/settings", h.AdminUpdateSettings)
+				admin.POST("/ai/test-connection", h.AdminTestAIConnection)
 
 				admin.GET("/casbin/policies", h.AdminListCasbinPolicies)
 				admin.POST("/casbin/policies", h.AdminAddCasbinPolicy)

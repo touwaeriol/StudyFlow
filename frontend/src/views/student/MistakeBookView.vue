@@ -11,6 +11,7 @@ import {
   Delete,
   Clock,
   Lightning,
+  MagicStick,
 } from '@element-plus/icons-vue'
 import { mistakeApi, taxonomyApi } from '@/api'
 import { useAuthStore } from '@/stores/auth'
@@ -25,6 +26,7 @@ import MathText from '@/components/common/MathText.vue'
 import SubjectPill from '@/components/student/SubjectPill.vue'
 import MemoryBadge from '@/components/student/MemoryBadge.vue'
 import MistakeCreateDialog from '@/components/student/MistakeCreateDialog.vue'
+import MistakeAiDiagnosisDrawer from '@/components/student/MistakeAiDiagnosisDrawer.vue'
 import {
   formatDateShort,
   formatReviewCountdown,
@@ -53,6 +55,10 @@ const filters = reactive({
 })
 
 const createVisible = ref(false)
+
+// Per-Mistake AI Deep Diagnosis Drawer State
+const aiDiagVisible = ref(false)
+const aiDiagTarget = ref<MistakeDTO | null>(null)
 
 // Re-verification Dialog State
 const reverifyVisible = ref(false)
@@ -237,6 +243,21 @@ async function handleDeleteMistake(id: number) {
   ElMessage.success('已移除该条错题记录')
   drawerVisible.value = false
   await Promise.all([loadMistakes(), authStore.refreshProfile()])
+}
+
+function openAiDiagnosis(m: MistakeDTO) {
+  aiDiagTarget.value = m
+  aiDiagVisible.value = true
+}
+
+async function handleAiEnriched(mistakeId: number) {
+  await loadMistakes()
+  if (drawerVisible.value && detailMistake.value?.id === mistakeId) {
+    const refreshed = await mistakeApi.detail(mistakeId)
+    detailMistake.value = refreshed.mistake
+    editForm.why_wrong = refreshed.mistake.why_wrong || ''
+    editForm.error_tag_codes = (refreshed.mistake.error_tags || []).map((t) => t.code)
+  }
 }
 
 onMounted(() => {
@@ -452,6 +473,11 @@ onMounted(() => {
           </div>
 
           <div class="m-actions">
+            <el-button class="ai-diag-btn" size="default" @click="openAiDiagnosis(m)">
+              <el-icon style="margin-right: 4px"><MagicStick /></el-icon>
+              🤖 AI 深度拆解
+            </el-button>
+
             <el-button type="primary" size="default" @click="goSimilarPractice(m)">
               <el-icon style="margin-right: 4px"><Aim /></el-icon>
               🎯 同类真题推练
@@ -573,6 +599,14 @@ onMounted(() => {
             <SubjectPill :subject="detailMistake.subject" size="md" />
             <MemoryBadge :level="detailMistake.memory_level" />
             <span class="paper-badge">{{ detailMistake.source_paper_title }}</span>
+            <el-button
+              size="small"
+              class="ai-diag-btn"
+              style="margin-left: auto"
+              @click="openAiDiagnosis(detailMistake)"
+            >
+              🤖 AI 深度拆解与组变式包
+            </el-button>
           </div>
 
           <MathText :text="detailMistake.question_stem" class="drawer-stem" />
@@ -731,6 +765,13 @@ onMounted(() => {
         </div>
       </div>
     </el-drawer>
+
+    <!-- Per-Mistake AI Agent Deep Diagnosis Drawer -->
+    <MistakeAiDiagnosisDrawer
+      v-model="aiDiagVisible"
+      :mistake="aiDiagTarget"
+      @enriched="handleAiEnriched"
+    />
   </div>
 </template>
 
@@ -1039,6 +1080,19 @@ onMounted(() => {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.ai-diag-btn {
+  background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+  border-color: #a5b4fc;
+  color: #4338ca;
+  font-weight: 800;
+}
+
+.ai-diag-btn:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  border-color: #4f46e5;
+  color: #ffffff;
 }
 
 .pagination-row {

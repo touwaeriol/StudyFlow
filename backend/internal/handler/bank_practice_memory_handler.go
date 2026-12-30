@@ -172,6 +172,22 @@ func (h *Handler) GeneratePractice(c *gin.Context) {
 	response.OK(c, sess)
 }
 
+func (h *Handler) GetPracticeSession(c *gin.Context) {
+	userID := middleware.GetUserID(c)
+	role := middleware.GetUserRole(c)
+	sessionID := strings.TrimSpace(c.Param("session_id"))
+	if sessionID == "" {
+		response.BadRequest(c, "缺少 session_id")
+		return
+	}
+	sess, err := h.Cognitive.GetPracticeSession(c.Request.Context(), userID, role, sessionID)
+	if err != nil {
+		response.NotFound(c, err.Error())
+		return
+	}
+	response.OK(c, sess)
+}
+
 func (h *Handler) SubmitPracticeItem(c *gin.Context) {
 	userID := middleware.GetUserID(c)
 	var req service.SubmitPracticeItemReq

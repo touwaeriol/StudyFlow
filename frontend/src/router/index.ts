@@ -51,6 +51,12 @@ const router = createRouter({
           component: () => import('@/views/student/QuestionBankView.vue'),
           meta: { title: '北京初二真题馆' },
         },
+        {
+          path: 'ai-coach',
+          name: 'AiCoachStudio',
+          component: () => import('@/views/student/AiCoachView.vue'),
+          meta: { title: 'AI 伴学诊断 Agent' },
+        },
       ],
     },
     {

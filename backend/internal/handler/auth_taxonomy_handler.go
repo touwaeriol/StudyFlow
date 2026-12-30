@@ -14,6 +14,12 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
+func (h *Handler) PublicAuthConfig(c *gin.Context) {
+	response.OK(c, gin.H{
+		"demo_quick_login": h.Cfg.PublicDemoMode,
+	})
+}
+
 func (h *Handler) Login(c *gin.Context) {
 	var req struct {
 		Username string `json:"username"`

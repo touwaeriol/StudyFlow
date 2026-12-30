@@ -124,7 +124,7 @@ func SeedAll(db *gorm.DB, cfg config.Config) error {
 	if err != nil {
 		return err
 	}
-	return SeedDemoUsersAndHistory(db)
+	return SeedDemoUsersAndHistoryWithConfig(db, cfg)
 }
 
 func SyncQuestionBank(db *gorm.DB, configuredSeedDir, scanDir string) (SyncStats, error) {
@@ -492,6 +492,14 @@ func countLocalExamFiles(scanDir string) int {
 }
 
 func SeedDemoUsersAndHistory(db *gorm.DB) error {
+	return SeedDemoUsersAndHistoryWithConfig(db, config.Config{
+		AdminInitPassword:       "admin123",
+		XiaohangInitPassword:    "student123",
+		PeerStudentInitPassword: "student123",
+	})
+}
+
+func SeedDemoUsersAndHistoryWithConfig(db *gorm.DB, cfg config.Config) error {
 	var userCount int64
 	if err := db.Model(&model.User{}).Count(&userCount).Error; err != nil {
 		return err
@@ -500,9 +508,23 @@ func SeedDemoUsersAndHistory(db *gorm.DB) error {
 		return nil
 	}
 
+	xhPwd := strings.TrimSpace(cfg.XiaohangInitPassword)
+	if xhPwd == "" {
+		xhPwd = "student123"
+	}
+	peerPwd := strings.TrimSpace(cfg.PeerStudentInitPassword)
+	if peerPwd == "" {
+		peerPwd = xhPwd
+	}
+	admPwd := strings.TrimSpace(cfg.AdminInitPassword)
+	if admPwd == "" {
+		admPwd = "admin123"
+	}
+
 	now := time.Now()
-	studentHash, _ := bcrypt.GenerateFromPassword([]byte("student123"), bcrypt.DefaultCost)
-	adminHash, _ := bcrypt.GenerateFromPassword([]byte("admin123"), bcrypt.DefaultCost)
+	xiaohangHash, _ := bcrypt.GenerateFromPassword([]byte(xhPwd), bcrypt.DefaultCost)
+	peerHash, _ := bcrypt.GenerateFromPassword([]byte(peerPwd), bcrypt.DefaultCost)
+	adminHash, _ := bcrypt.GenerateFromPassword([]byte(admPwd), bcrypt.DefaultCost)
 
 	activeNow := now.Add(-12 * time.Minute)
 	activeYesterday := now.Add(-18 * time.Hour)
@@ -510,7 +532,7 @@ func SeedDemoUsersAndHistory(db *gorm.DB) error {
 
 	xiaohang := model.User{
 		Username:         "xiaohang",
-		PasswordHash:     string(studentHash),
+		PasswordHash:     string(xiaohangHash),
 		Nickname:         "小航",
 		Role:             "student",
 		Grade:            "初二(上) · 理工附分",
@@ -524,7 +546,7 @@ func SeedDemoUsersAndHistory(db *gorm.DB) error {
 	}
 	lin := model.User{
 		Username:         "student",
-		PasswordHash:     string(studentHash),
+		PasswordHash:     string(peerHash),
 		Nickname:         "林宇轩",
 		Role:             "student",
 		Grade:            "初二(上) · 海淀实验",
@@ -538,7 +560,7 @@ func SeedDemoUsersAndHistory(db *gorm.DB) error {
 	}
 	chenmo := model.User{
 		Username:         "chenmo",
-		PasswordHash:     string(studentHash),
+		PasswordHash:     string(peerHash),
 		Nickname:         "陈默",
 		Role:             "student",
 		Grade:            "初二(上) · 东城二中分",

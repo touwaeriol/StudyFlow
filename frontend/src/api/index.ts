@@ -32,6 +32,7 @@ import type {
 } from '@/types/api'
 
 export const authApi = {
+  publicConfig: () => unwrap<{ demo_quick_login: boolean }>(http.get('/auth/public-config')),
   login: (payload: { username: string; password: string }) =>
     unwrap<AuthResponse>(http.post('/auth/login', payload)),
   register: (payload: { username: string; password: string; nickname: string; grade?: string }) =>

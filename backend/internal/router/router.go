@@ -47,6 +47,7 @@ func SetupRouter(dbCtx *infra.DBContext, vk *infra.ValkeyStore, cb *infra.Casbin
 	v1 := r.Group("/api/v1")
 	{
 		// Public Auth endpoints
+		v1.GET("/auth/public-config", h.PublicAuthConfig)
 		v1.POST("/auth/login", h.Login)
 		v1.POST("/auth/register", h.Register)
 

@@ -8,8 +8,6 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-studyflow_pass}
       POSTGRES_DB: ${POSTGRES_DB:-studyflow}
       TZ: Asia/Shanghai
-    ports:
-      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./migrations/001_init_postgres.sql:/docker-entrypoint-initdb.d/001_init_postgres.sql:ro
@@ -17,22 +15,20 @@ services:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-studyflow} -d ${POSTGRES_DB:-studyflow}"]
       interval: 5s
       timeout: 3s
-      retries: 10
+      retries: 12
 
   valkey:
-    image: valkey/valkey:8-alpine
+    image: valkey/valkey:9.1.2
     container_name: studyflow-valkey
     restart: unless-stopped
-    command: ["valkey-server", "--appendonly", "yes"]
-    ports:
-      - "6379:6379"
+    command: ["valkey-server", "--appendonly", "yes", "--requirepass", "${VALKEY_PASSWORD:-studyflow_valkey_pass}"]
     volumes:
       - valkey_data:/data
     healthcheck:
-      test: ["CMD", "valkey-cli", "ping"]
+      test: ["CMD-SHELL", "VALKEYCLI_AUTH=\"${VALKEY_PASSWORD:-studyflow_valkey_pass}\" REDISCLI_AUTH=\"${VALKEY_PASSWORD:-studyflow_valkey_pass}\" valkey-cli -a \"${VALKEY_PASSWORD:-studyflow_valkey_pass}\" ping | grep -q PONG"]
       interval: 5s
       timeout: 3s
-      retries: 10
+      retries: 12
 
   backend:
     build:
@@ -52,20 +48,30 @@ services:
       DATABASE_URL: "host=postgres user=${POSTGRES_USER:-studyflow} password=${POSTGRES_PASSWORD:-studyflow_pass} dbname=${POSTGRES_DB:-studyflow} port=5432 sslmode=disable TimeZone=Asia/Shanghai"
       VALKEY_MODE: valkey
       VALKEY_ADDR: "valkey:6379"
+      VALKEY_PASSWORD: ${VALKEY_PASSWORD:-studyflow_valkey_pass}
       JWT_SECRET: ${JWT_SECRET:-studyflow-cognitive-memory-secret-2026}
       SEED_DIR: /app/data/seed
       UPLOAD_DIR: /app/uploads
+      PUBLIC_DEMO_MODE: ${PUBLIC_DEMO_MODE:-false}
+      ADMIN_INIT_PASSWORD: ${ADMIN_INIT_PASSWORD:-admin123}
+      XIAOHANG_INIT_PASSWORD: ${XIAOHANG_INIT_PASSWORD:-student123}
+      PEER_STUDENT_INIT_PASSWORD: ${PEER_STUDENT_INIT_PASSWORD:-student123}
       AI_PROVIDER: ${AI_PROVIDER:-openai}
       AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
       AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
       AI_API_KEY: ${AI_API_KEY:-}
       AI_ANTHROPIC_VERSION: ${AI_ANTHROPIC_VERSION:-2023-06-01}
       AI_AUTH_MODE: ${AI_AUTH_MODE:-auto}
-    ports:
-      - "8080:8080"
+      AI_MAX_TOOL_STEPS: ${AI_MAX_TOOL_STEPS:-6}
+      AI_TEMPERATURE: ${AI_TEMPERATURE:-0.3}
     volumes:
       - ./backend/data/seed:/app/data/seed:ro
       - ./backend/uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
 
   frontend:
     build:
@@ -74,9 +80,10 @@ services:
     container_name: studyflow-frontend
     restart: unless-stopped
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     ports:
-      - "5173:80"
+      - "${WEB_BIND:-127.0.0.1:8098}:80"
 
 volumes:
   postgres_data:

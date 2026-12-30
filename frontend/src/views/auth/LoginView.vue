@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { Lock, User, MagicStick, ArrowRight, Promotion } from '@element-plus/icons-vue'
+import { authApi } from '@/api'
 import { useAuthStore } from '@/stores/auth'
 
 const router = useRouter()
@@ -12,6 +13,16 @@ const authStore = useAuthStore()
 const activeTab = ref<'login' | 'register'>('login')
 const loading = ref(false)
 const quickTarget = ref<'student' | 'admin' | null>(null)
+const showDemoQuickLogin = ref(false)
+
+onMounted(async () => {
+  try {
+    const cfg = await authApi.publicConfig()
+    showDemoQuickLogin.value = Boolean(cfg?.demo_quick_login)
+  } catch {
+    showDemoQuickLogin.value = false
+  }
+})
 
 const loginForm = reactive({
   username: '',
@@ -181,8 +192,8 @@ async function handleRegister() {
           <p>登录账号同步错题本、优先练习清单与今日记忆保鲜任务</p>
         </div>
 
-        <!-- 1-Click Quick Experience Cards -->
-        <div class="quick-exp-box">
+        <!-- 1-Click Quick Experience Cards (Shown only when demo_quick_login is enabled) -->
+        <div v-if="showDemoQuickLogin" class="quick-exp-box">
           <div class="quick-exp-title">
             <el-icon><MagicStick /></el-icon>
             <span>一键免输快速体验（预置完整学情与北京真题数据）</span>

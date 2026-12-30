@@ -7,8 +7,8 @@ RUN go mod download
 COPY . .
 RUN go build -trimpath -ldflags="-s -w" -o /out/studyflow-server ./cmd/server
 
-FROM alpine:3.21
-RUN apk add --no-cache ca-certificates tzdata
+FROM alpine:latest
+RUN apk add --no-cache ca-certificates tzdata wget
 ENV TZ=Asia/Shanghai
 WORKDIR /app
 COPY --from=builder /out/studyflow-server /app/studyflow-server

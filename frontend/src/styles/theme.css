@@ -1,0 +1,45 @@
+:root {
+  --sf-primary: #4f46e5;
+  --sf-primary-light: #eef2ff;
+  --sf-emerald: #10b981;
+  --sf-emerald-light: #ecfdf5;
+  --sf-amber: #f59e0b;
+  --sf-amber-light: #fffbeb;
+  --sf-rose: #ef4444;
+  --sf-rose-light: #fef2f2;
+  --sf-bg: #f6f8fc;
+  --sf-surface: #ffffff;
+  --sf-text-main: #0f172a;
+  --sf-text-muted: #64748b;
+  --sf-border: #e2e8f0;
+  --sf-radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--sf-bg);
+  color: var(--sf-text-main);
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sf-card {
+  background: var(--sf-surface);
+  border-radius: var(--sf-radius);
+  border: 1px solid var(--sf-border);
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sf-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(79, 70, 229, 0.1);
+}

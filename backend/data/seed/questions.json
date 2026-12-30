@@ -1,0 +1,3500 @@
+[
+  {
+    "code": "Q_PHY_MID_001",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "下列生活中的温度估测，最接近实际的是（  ）",
+    "options": [
+      "A. 人体感觉最舒适的环境温度约为 $37^{\\circ}\\text{C}$",
+      "B. 令人舒适的洗澡水温度约为 $70^{\\circ}\\text{C}$",
+      "C. 家用冰箱冷藏室的温度约为 $4^{\\circ}\\text{C}$",
+      "D. 北京冬天的最低气温约为 $-30^{\\circ}\\text{C}$"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "人体正常体温约为 $37^{\\circ}\\text{C}$，由于人体需要向环境散热，感觉最舒适的室温约为 $23\\sim 25^{\\circ}\\text{C}$（A错）；洗澡水温度略高于体温，约为 $40^{\\circ}\\text{C}$，$70^{\\circ}\\text{C}$ 会严重烫伤皮肤（B错）；冰箱冷藏室保鲜温度一般控制在 $2\\sim 6^{\\circ}\\text{C}$，约为 $4^{\\circ}\\text{C}$（C对）；北京冬季最低气温一般在 $-15^{\\circ}\\text{C}$ 左右（D错）。",
+    "consolidation_tip": "常识锚点：体温 $37^{\\circ}\\text{C}$、舒适室温 $24^{\\circ}\\text{C}$、洗澡水 $40^{\\circ}\\text{C}$、冷藏室 $4^{\\circ}\\text{C}$！",
+    "difficulty": 1,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_03_01"
+    ],
+    "prone_error_tag_codes": [
+      "MEMORY_DECAY",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_002",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "二十四节气是中华民族农耕文明长期经验的积累和智慧的结晶。下列关于部分节气所包含的物理知识，解释正确的是（  ）",
+    "options": [
+      "A. “伏天三场雨，薄地长好麻”——雨的形成是汽化现象，该过程需吸热",
+      "B. “天气转凉，露凝而白”——露的形成是液化现象，该过程需吸热",
+      "C. “霜降有霜，米谷满仓”——霜的形成是凝华现象，该过程需放热",
+      "D. “小寒冻土，大寒冻河”——河水结冰是凝固现象，该过程需吸热"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "先标初末状态再判吸放热：A项雨和B项露都是空气中气态水蒸气遇冷变为液态小水滴，属于液化现象，液化放热（A、B均错）；C项霜是空气中气态水蒸气遇严寒直接变为固态小冰晶，属于凝华现象，凝华放热（C正确）；D项河水结冰由液态变为固态是凝固现象，凝固需要放出热量（D错）。",
+    "consolidation_tip": "节气物态口诀：雨露雾白气皆“液化放热”，霜雪雾凇冰花皆“凝华放热”！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_03_04",
+      "PHY_8A_03_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_003",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "编钟是我国春秋战国时代的传统打击乐器。下列有关编钟声现象的说法正确的是（  ）",
+    "options": [
+      "A. 用大小不同的力敲击同一个编钟，发出声音的音调不同",
+      "B. 编钟发出的声音在空气中的传播速度是 $3\\times 10^8\\text{ m/s}$",
+      "C. 敲击编钟时发出的声音是由空气振动产生的",
+      "D. 编钟发出的声音与其他乐器声不同，是因为它们发出声音的音色不同"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "A项用大小不同的力敲击同一个编钟，改变的是钟体振幅，从而改变声音的响度，而同一个编钟固有振动频率不变，音调不变（A错）；B项 $15^{\\circ}\\text{C}$ 空气中声速约为 $340\\text{ m/s}$，$3\\times 10^8\\text{ m/s}$ 是真空光速（B错）；C项编钟发声是由青铜钟体振动产生的（C错）；D项不同乐器材料和结构不同，发出声音的音色不同（D正确）。",
+    "consolidation_tip": "辨析铁律：换力敲同一钟改“响度”，换敲大小不同的钟才改“音调”，辨别乐器靠“音色”！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_02_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_004",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "飞机空中加油时，受油机与加油机以同样速度向同一方向水平飞行。下列说法正确的是（  ）",
+    "options": [
+      "A. 以受油机为参照物，加油机是运动的",
+      "B. 以地面为参照物，受油机是静止的",
+      "C. 选地面为参照物，加油机是静止的",
+      "D. 以加油机为参照物，受油机是静止的"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "受油机与加油机以相同速度向同一方向水平飞行时，两者之间的相对位置没有发生变化，因此互为参照物时彼此都是静止的（A错、D对）；而它们相对于地面的位置不断改变，故以地面为参照物两机都是运动的（B、C错）。",
+    "consolidation_tip": "同速同向并列行，互为参照皆静止；相对地面位置变，以地为参皆运动。",
+    "difficulty": 1,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_01_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_005",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "下列有关测量误差的说法中，正确的是（  ）",
+    "options": [
+      "A. 只要认真规范测量，就可以避免误差",
+      "B. 选用更精密的测量仪器可以消除误差",
+      "C. 误差就是测量中不遵守规则产生的错误",
+      "D. 多次测量取平均值可以减小误差"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "误差是测量值与真实值之间的客观差异，受仪器精密度和人眼估读限制，任何测量中误差只能减小，绝对不能消除或避免（A、B错）；错误是由于不遵守仪器使用规则或读数粗心造成的，错误可以避免，误差不是错误（C错）；多次测量求平均值、选用精密测量工具、改进测量方法都能有效减小误差（D正确）。",
+    "consolidation_tip": "见“避免误差/消除误差”必判错！误差只能减小，错误才可避免。",
+    "difficulty": 1,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_01_02"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_006",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "巴黎奥运会男子 $4\\times 100\\text{ m}$ 混合泳接力决赛中，中国队以 3分27秒46 的成绩夺得金牌！关于比赛中的运动快慢，下列说法正确的是（  ）",
+    "options": [
+      "A. 物理学中，是用终点裁判的方法来定义速度概念的",
+      "B. 中国接力队在全程的平均速度最大",
+      "C. 比赛结束后，裁判是根据“相同时间比路程”来判断谁游得快",
+      "D. 比赛进行过程中，观众是根据“相同路程比时间”来判断谁游得快"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "比赛进行中，各队已游时间相同，观众看谁在前面即“相同时间比路程”（D错）；比赛结束时各队总路程均为 $400\\text{ m}$，终点裁判看谁用时短即“相同路程比时间”（C错）；物理学中速度 $v=\\frac{s}{t}$ 定义为单位时间内通过的路程，采用的是观众的“相同时间比路程”方法（A错）；中国队总路程 $400\\text{ m}$ 相同且总用时最短，故全程平均速度最大（B正确）。",
+    "consolidation_tip": "观众过程看排头（同时间比路程→速度定义法）；裁判终点掐秒表（同路程比时间）！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_01_04"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MISREAD_CONDITION"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_007",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "坎儿井是常年风沙较大的荒漠地区的一种特殊灌溉系统，其输水部分采用地下暗渠以减慢水的蒸发。下列生产生活措施与此方法原理相同的是（  ）",
+    "options": [
+      "A. 将收割的小麦摊开晾晒",
+      "B. 使用吹风机热风挡吹湿头发",
+      "C. 培育玉米苗时在土壤表面盖上地膜",
+      "D. 把洗过的衣服晾晒在向阳通风处"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "坎儿井采用地下暗渠，既降低了水温，又减小了水与空气接触的表面积并隔绝了地面风速，目的是减慢水分蒸发。A、B、D三项均是通过增大表面积、提高温度或加快空气流速来加快蒸发；C项盖地膜通过控制表面空气流动和减小暴露面积来减慢土壤水分蒸发，与坎儿井目的相同。",
+    "consolidation_tip": "控蒸发看三要素：温度、表面积、表面风速——暗渠、地膜、保鲜膜均为减慢蒸发！",
+    "difficulty": 1,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_03_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_008",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "以下是关于升华现象的两个实验情景分析：情景一：干冰（固态 $\\text{CO}_2$）常温下易升华，常被用来营造舞台上“烟雾”缭绕的仙境效果；情景二：探究碘升华现象时，方案甲将密封碘锤放入热水中加热，方案乙将碘锤放在酒精灯上直接加热。已知常压下碘的熔点为 $114^{\\circ}\\text{C}$、沸点为 $184^{\\circ}\\text{C}$，酒精灯外焰温度约为 $800^{\\circ}\\text{C}$。下列说法正确的是（  ）",
+    "options": [
+      "A. 情景一中，舞台上的白色“烟雾”主要是气态 $\\text{CO}_2$",
+      "B. 情景一中，干冰升华过程需要放出热量",
+      "C. 情景二中，方案甲（标准大气压热水浴加热）会出现碘的熔化现象",
+      "D. 情景二中，方案乙（酒精灯直接加热）不能严密证明碘从固态直接变为气态"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "二氧化碳气体无色透明不可见，舞台“白雾”是干冰升华吸热使空气中水蒸气遇冷液化形成的小水滴（A、B均错）；标准大气压下热水温度最高为 $100^{\\circ}\\text{C}$，低于碘的熔点 $114^{\\circ}\\text{C}$，碘绝不会熔化，出现的紫色碘蒸气只能由固态直接升华而来（C错）；而酒精灯外焰高达 $800^{\\circ}\\text{C}$，远高于碘的熔点，碘可能先熔化成液态再汽化成碘蒸气，故方案乙无法严密证明升华（D正确）。",
+    "consolidation_tip": "碘锤升华必选热水浴（$100^{\\circ}\\text{C}<114^{\\circ}\\text{C}$ 卡住熔点防熔化），酒精灯高温会混入先熔化再汽化！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_03_04"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_009",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "小橙爸爸开车在平直公路上以 $36\\text{ km/h}$ 的速度匀速行驶。发现前方路口红灯时，经过 $0.5\\text{ s}$ 反应时间后开始踩刹车匀减速，从开始踩刹车到汽车完全停止共用时 $1.0\\text{ s}$（此减速阶段速度 $v$ 随时间 $t$ 呈均匀直线下降至 $0$，在 $v\\text{-}t$ 图像中图线与时间轴围成的三角形面积表示路程）。下列叙述正确的是（  ）",
+    "options": [
+      "A. 在 $0.5\\text{ s}$ 反应时间内汽车前进了 $18\\text{ m}$",
+      "B. 从开始踩刹车后经过 $1.0\\text{ s}$，汽车的速度为 $5\\text{ m/s}$",
+      "C. 从开始踩刹车减速到汽车停止，汽车运动的距离为 $5\\text{ m}$",
+      "D. 从发现红灯到汽车停止的全过程中，汽车的平均速度为 $30\\text{ km/h}$"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "第一步必须换算单位：$v_0 = 36\\text{ km/h} = 10\\text{ m/s}$！反应时间 $t_1 = 0.5\\text{ s}$ 内汽车仍以 $10\\text{ m/s}$ 匀速行驶，前进路程 $s_1 = v_0 t_1 = 10\\text{ m/s}\\times 0.5\\text{ s} = 5\\text{ m}$（A错）；开始踩刹车后经 $t_2 = 1.0\\text{ s}$ 汽车停止，速度变为 $0\\text{ m/s}$（B错）；减速阶段 $v\\text{-}t$ 图像为直角边长 $10\\text{ m/s}$ 和 $1.0\\text{ s}$ 的直角三角形，面积即制动距离 $s_2 = \\frac{1}{2}\\times 10\\text{ m/s}\\times 1.0\\text{ s} = 5\\text{ m}$（C正确）；全程总路程 $s = s_1+s_2 = 10\\text{ m}$，总时间 $t = 0.5\\text{ s}+1.0\\text{ s} = 1.5\\text{ s}$，全程平均速度 $\\bar{v} = \\frac{10}{1.5}\\text{ m/s} = \\frac{20}{3}\\text{ m/s} = 24\\text{ km/h}$（D错）。",
+    "consolidation_tip": "车速计算先做 $36\\text{ km/h}=10\\text{ m/s}$ 换算；总停车距离 $=$ 反应匀速路程 $+$ 制动减速面积！",
+    "difficulty": 4,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_01_04",
+      "PHY_8A_01_05"
+    ],
+    "prone_error_tag_codes": [
+      "CALCULATION_SLIP",
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_010",
+    "subject": "物理",
+    "question_type": "multi_choice",
+    "stem": "（多选）关于以下声学现象或技术应用的分析，正确的是（  ）",
+    "options": [
+      "A. 超声波清洗眼镜是利用声波可以传递能量，达到剥离污垢的目的",
+      "B. 汽车倒车雷达是利用超声波可以传递能量，探测车身后的障碍物",
+      "C. 蝙蝠发出次声波遇到昆虫后反射回来发现猎物，这种方法叫“回声定位”",
+      "D. 医院“B超”主要是利用超声波传递信息，检查孕妇腹内胎儿发育情况"
+    ],
+    "images": [],
+    "answer": "AD",
+    "explanation": "A项超声波清洗精密仪器、眼镜利用的是声波传递能量使液体剧烈振动剥离污垢（A正确）；B项倒车雷达探测车后障碍物距离利用的是超声波传递信息而非传递能量（B错）；C项蝙蝠回声定位发出的是高频超声波而非次声波（C错）；D项B超成像利用超声波反射获取人体内部信息（D正确）。",
+    "consolidation_tip": "清洗碎石传“能量”，B超雷达声呐传“信息”；蝙蝠海豚用“超声”，地震海啸伴“次声”！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_02_04"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_011",
+    "subject": "物理",
+    "question_type": "multi_choice",
+    "stem": "（多选）电冰箱通过压缩机使制冷剂不断液化和汽化而获得低温；我国修建青藏铁路时为防止冻土融化危及路基，使用了无动力“热棒”技术——热棒是垂直插在路基中的封闭中空金属长棒，下端埋入冻土层，上端装有散热片露在寒冷空气中，内部填充液态氨作为“制冷剂”。下列说法正确的是（  ）",
+    "options": [
+      "A. 电冰箱里液态制冷剂在冷冻室管路内汽化吸热，使冰箱内温度降低",
+      "B. “热棒”下端的液态氨从冻土层中吸热汽化成气态氨上升",
+      "C. “热棒”技术不需要压缩机，靠顶端空气低温使气态氨放热液化流回底部",
+      "D. 在暖季热棒内氨剧烈循环工作制冷，在严寒季节热棒停止工作"
+    ],
+    "images": [],
+    "answer": "ABC",
+    "explanation": "电冰箱冷冻室内制冷剂汽化吸热降温，在箱外冷凝器内经压缩机压缩液化放热（A正确）；热棒下端液态氨沸点极低，吸收冻土热量汽化上升（B正确），到达地面上方散热片处：当地面气温低于地下冻土温度（寒冷季节）时，气态氨遇冷通过降低温度直接液化放热，受重力流回底部循环散出冻土热量（C正确）；而在暖季地面气温高于地下冻土温度，上端无法使氨气液化，热棒自动停止工作防止地面热量传入冻土，故热棒是在寒冷季节工作蓄冷、暖季停工（D颠倒了季节，错误）！",
+    "consolidation_tip": "青藏热棒“单向导冷”：下端冻土汽化吸热，上端寒冬降温液化放热，暖季自动停工护冻土！",
+    "difficulty": 4,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_03_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "STRATEGY_BLOCK"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_012",
+    "subject": "物理",
+    "question_type": "multi_choice",
+    "stem": "（多选）已知部分介质中的声速数据如下：空气（$0^{\\circ}\\text{C}$）$332\\text{ m/s}$，空气（$15^{\\circ}\\text{C}$）$340\\text{ m/s}$，空气（$30^{\\circ}\\text{C}$）$349\\text{ m/s}$，海水（$25^{\\circ}\\text{C}$）$1533\\text{ m/s}$，软木 $500\\text{ m/s}$，大理石 $3810\\text{ m/s}$。分析上述信息，下列判断正确的是（  ）",
+    "options": [
+      "A. 空气温度越高，声音在空气中的传播速度越大",
+      "B. 声音在固体中的传播速度一定比在液体中的传播速度大",
+      "C. 声速大小跟介质种类和介质温度有关",
+      "D. 从海面向 $25^{\\circ}\\text{C}$ 的海水中垂直发射声波，经 $4\\text{ s}$ 收到海底回声，则海水深度为 $3066\\text{ m}$"
+    ],
+    "images": [],
+    "answer": "ACD",
+    "explanation": "对比 $0^{\\circ}\\text{C}$、$15^{\\circ}\\text{C}$、$30^{\\circ}\\text{C}$ 空气声速（$332<340<349$）可知空气温度越高声速越大（A正确）；对比固体软木（$500\\text{ m/s}$）与液体海水（$1533\\text{ m/s}$）可知软木虽是固体但声速小于海水，故“一定大”过于绝对（B错）；综合全表可知声速与介质种类及温度有关（C正确）；回声测距单程时间 $t=\\frac{4\\text{ s}}{2}=2\\text{ s}$，深度 $h = 1533\\text{ m/s}\\times 2\\text{ s} = 3066\\text{ m}$（D正确）。",
+    "consolidation_tip": "特例防坑：软木（$500\\text{ m/s}$）虽是固体却慢于水/海水，见“固体声速一定大于液体”必排！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_02_02"
+    ],
+    "prone_error_tag_codes": [
+      "MISREAD_CONDITION",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_013",
+    "subject": "物理",
+    "question_type": "multi_choice",
+    "stem": "（多选）标准大气压下几种物质的熔点和沸点如下：酒精（熔点 $-117^{\\circ}\\text{C}$，沸点 $78^{\\circ}\\text{C}$）、水银（熔点 $-39^{\\circ}\\text{C}$，沸点 $357^{\\circ}\\text{C}$）、铝（熔点 $660^{\\circ}\\text{C}$，沸点 $2467^{\\circ}\\text{C}$）、铁（熔点 $1535^{\\circ}\\text{C}$，沸点 $2750^{\\circ}\\text{C}$）、钨（熔点 $3410^{\\circ}\\text{C}$，沸点 $5900^{\\circ}\\text{C}$）。根据数据，下列说法不正确的是（  ）",
+    "options": [
+      "A. 白炽灯丝用钨来制作，是因为钨的熔点极高不易熔断",
+      "B. $-39^{\\circ}\\text{C}$ 时的水银一定是液态",
+      "C. 酒精温度计可以用来测量标准大气压下水沸腾时的温度",
+      "D. 可以用铝锅来熔化生铁块"
+    ],
+    "images": [],
+    "answer": "BCD",
+    "explanation": "注意题干要求选“不正确”的选项！A项钨熔点高达 $3410^{\\circ}\\text{C}$，通电发光高温下不熔化（A正确，不选）；B项 $-39^{\\circ}\\text{C}$ 恰好是水银的熔点（凝固点），此时水银可能处于固态、液态或固液共存态，并非一定是液态（B错误，应选）；C项标准大气压下沸水温度为 $100^{\\circ}\\text{C}$，高于酒精沸点 $78^{\\circ}\\text{C}$，酒精早已沸腾汽化涨破温度计（C错误，应选）；D项铝熔点 $660^{\\circ}\\text{C}$ 远低于铁熔点 $1535^{\\circ}\\text{C}$，铁未熔化铝锅先化了（D错误，应选）。",
+    "consolidation_tip": "两重陷阱：①先圈“不正确”；②晶体恰好处于熔点温度时，固、液、固液共存三种状态皆有可能！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_03_02"
+    ],
+    "prone_error_tag_codes": [
+      "MISREAD_CONDITION",
+      "INCOMPLETE_STEPS"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_014",
+    "subject": "物理",
+    "question_type": "fill_blank",
+    "stem": "已知向碎冰中加盐可使冰的熔点降低（如盐冰水混合物的凝固点/熔点约为 $-2^{\\circ}\\text{C}$）。在标准大气压下，将装有 $0^{\\circ}\\text{C}$ 冰水混合物的试管放入装有盐冰水混合物的烧杯中，一段时间后试管与烧杯中的物质均仍处于固液共存状态。此时试管中的液态水量相较之前会____（选填“变少”“增加”或“不变”）。",
+    "options": [],
+    "images": [],
+    "answer": "变少",
+    "explanation": "试管内冰水混合物处于固液共存态，温度为 $0^{\\circ}\\text{C}$；烧杯内盐冰水混合物处于固液共存态，其熔点低于 $0^{\\circ}\\text{C}$（约为 $-2^{\\circ}\\text{C}$）。由于试管温度（$0^{\\circ}\\text{C}$）高于外部烧杯温度（$-2^{\\circ}\\text{C}$），存在温度差，试管内的水会持续向烧杯放热而凝固成冰，因此试管内冰增多、液态水量变少。",
+    "consolidation_tip": "$0^{\\circ}\\text{C}$ 冰水遇 $-2^{\\circ}\\text{C}$ 盐冰水：有温差能继续放热，试管里的水继续结冰→水量变少！",
+    "difficulty": 4,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_03_02"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "STRATEGY_BLOCK"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_015",
+    "subject": "物理",
+    "question_type": "fill_blank",
+    "stem": "停在海水中的潜艇 A 向水中发射声呐脉冲信号，经过 $10\\text{ s}$ 接收到经静止潜艇 B 反射回来的回波信号。设声波在海水中的传播速度为 $1500\\text{ m/s}$，则潜艇 B 与潜艇 A 之间的距离是____$\\text{m}$（仅填数值）。",
+    "options": [],
+    "images": [],
+    "answer": "7500",
+    "explanation": "声波从潜艇 A 传到潜艇 B 再反射回潜艇 A 走了双程，单程传播时间 $t = \\frac{10\\text{ s}}{2} = 5\\text{ s}$，故两潜艇之间的距离 $s = vt = 1500\\text{ m/s}\\times 5\\text{ s} = 7500\\text{ m}$。",
+    "consolidation_tip": "回声测距防错铁律：收到回声时间是往返双程，代入 $s=\\frac{1}{2}vt$ 必先除以 2！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_02_02"
+    ],
+    "prone_error_tag_codes": [
+      "CALCULATION_SLIP",
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_016",
+    "subject": "物理",
+    "question_type": "short_answer",
+    "stem": "小王同学的父亲驾驶货车以 $v_1 = 10\\text{ m/s}$ 的速度匀速出发 $30\\text{ min}$ 后，小王发现父亲将驾驶证忘在家里，立即乘坐速度为 $v_2 = 20\\text{ m/s}$ 的出租车沿同一路线去追（不计上下车与交通拥堵）。求：（1）小王出发时父亲已经行驶的路程；（2）小王出发后需要多长时间才能追上父亲？",
+    "options": [],
+    "images": [],
+    "answer": "（1）18000 m（或 18 km）；（2）1800 s（或 30 min）",
+    "explanation": "（1）父亲先行驶时间 $t_0 = 30\\text{ min} = 1800\\text{ s}$，此时父亲已行驶的路程：$s_0 = v_1 t_0 = 10\\text{ m/s}\\times 1800\\text{ s} = 18000\\text{ m} = 18\\text{ km}$。\n（2）设小王出发后经过时间 $t$ 追上父亲。追上时两人距家路程相等：$v_2 t = v_1 t + s_0$，即 $20\\text{ m/s}\\cdot t = 10\\text{ m/s}\\cdot t + 18000\\text{ m}$，解得 $t = \\frac{18000\\text{ m}}{20\\text{ m/s}-10\\text{ m/s}} = 1800\\text{ s} = 30\\text{ min}$。",
+    "consolidation_tip": "同地追及等量关系：$s_{\\text{快}}-s_{\\text{慢}}=s_{\\text{先行}}$，追及时间 $t=\\frac{s_{\\text{先行}}}{v_{\\text{快}}-v_{\\text{慢}}}$，先统一分钟为秒！",
+    "difficulty": 3,
+    "score": 4,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_01_05"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_PHY_MID_017",
+    "subject": "物理",
+    "question_type": "short_answer",
+    "stem": "一列长为 $L_{\\text{车}} = 200\\text{ m}$ 的高速列车以 $v = 40\\text{ m/s}$ 的速度做匀速直线运动：（1）若列车通过长 $L_{\\text{桥}} = 1800\\text{ m}$ 的大桥，求列车完全通过大桥所需的时间；（2）若列车以相同速度穿过一条隧道，列车完全在隧道内的时间为 $80\\text{ s}$，求该隧道的长度。",
+    "options": [],
+    "images": [],
+    "answer": "（1）50 s；（2）3400 m",
+    "explanation": "（1）“完全通过大桥”是指从车头上桥到车尾离桥，列车行驶总路程 $s_1 = L_{\\text{桥}} + L_{\\text{车}} = 1800\\text{ m} + 200\\text{ m} = 2000\\text{ m}$，所用时间 $t_1 = \\frac{s_1}{v} = \\frac{2000\\text{ m}}{40\\text{ m/s}} = 50\\text{ s}$。\n（2）“完全在隧道内”是指从车尾刚进隧道到车头刚到隧道出口，列车行驶路程 $s_2 = L_{\\text{隧}} - L_{\\text{车}} = v t_2 = 40\\text{ m/s}\\times 80\\text{ s} = 3200\\text{ m}$，故隧道长度 $L_{\\text{隧}} = s_2 + L_{\\text{车}} = 3200\\text{ m} + 200\\text{ m} = 3400\\text{ m}$。",
+    "consolidation_tip": "火车过桥画车头车尾：“完全通过”路程 $=L_{\\text{桥}}+L_{\\text{车}}$；“完全在内部”路程 $=L_{\\text{隧}}-L_{\\text{车}}$！",
+    "difficulty": 4,
+    "score": 4,
+    "paper_code": "PAPER_PHY_LGF_MID_26",
+    "knowledge_point_codes": [
+      "PHY_8A_01_05"
+    ],
+    "prone_error_tag_codes": [
+      "MISREAD_CONDITION",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_ANS_001",
+    "subject": "物理",
+    "question_type": "short_answer",
+    "stem": "某同学用累积法测量一条薄厚均匀纸带的厚度：先用刻度尺和三角板测出圆柱形铅笔直径为 $D_1$，再将纸带拉直紧密缠绕在铅笔杆上共 $n$ 圈，测出最外层总直径为 $D_2$。（1）写出纸带厚度 $d$ 的表达式（用 $D_1, D_2, n$ 表示）；（2）若缠绕纸带时不够紧密（偏松散），测得的纸带厚度比真实值偏大还是偏小？",
+    "options": [],
+    "images": [],
+    "answer": "（1）$d = \\frac{D_2 - D_1}{2n}$；（2）偏大",
+    "explanation": "（1）纸带绕在圆柱形铅笔杆上 $n$ 圈，沿直径方向切面看去，铅笔杆左右两侧各有 $n$ 层纸带，共增加了 $2n$ 层纸带的厚度！因此 $D_2 - D_1 = 2nd$，解得单层纸带厚度 $d = \\frac{D_2 - D_1}{2n}$（极易漏掉分母中的系数 2！）。\n（2）若纸带缠绕松散，层与层之间混入空气间隙，使测得的最外层直径 $D_2$ 偏大，由 $d = \\frac{D_2 - D_1}{2n}$ 可知计算出的厚度比真实值偏大。",
+    "consolidation_tip": "圆筒绕圈测纸厚：直径跨左右两侧共 $2n$ 层，分母是 $2n$ 绝不是 $n$！",
+    "difficulty": 4,
+    "score": 3,
+    "paper_code": "PAPER_PHY_LGF_MID_ANS_26",
+    "knowledge_point_codes": [
+      "PHY_8A_01_01"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "INCOMPLETE_STEPS"
+    ]
+  },
+  {
+    "code": "Q_PHY_ANS_002",
+    "subject": "物理",
+    "question_type": "short_answer",
+    "stem": "小明探究琴弦发声音调的影响因素，备选琴弦规格如下：①钢（长 $40\\text{ cm}$，横截面积 $0.5\\text{ mm}^2$）；③钢（长 $60\\text{ cm}$，横截面积 $1.0\\text{ mm}^2$）；④尼龙丝（长 $40\\text{ cm}$，横截面积 $0.5\\text{ mm}^2$）。回答：（1）验证“音调与琴弦材料有关”应选哪两根编号？（2）选用①和③两根琴弦能否验证“音调与琴弦长短有关”？请按阅卷规范说明理由。",
+    "options": [],
+    "images": [],
+    "answer": "（1）①④；（2）不能，因为没有控制琴弦的横截面积相同（存在长度和横截面积两个变量）",
+    "explanation": "（1）探究音调与材料的关系，根据控制变量法，必须控制琴弦的长度和横截面积均相同、只改变材料，故选用①（钢，$40\\text{ cm}$，$0.5\\text{ mm}^2$）和④（尼龙丝，$40\\text{ cm}$，$0.5\\text{ mm}^2$）。\n（2）探究音调与长度的关系，必须控制材料和横截面积相同、只改变长度；而①和③虽然都是钢，但长度（$40\\text{ cm}$ 与 $60\\text{ cm}$）和横截面积（$0.5\\text{ mm}^2$ 与 $1.0\\text{ mm}^2$）都不同，没有控制琴弦的横截面积不变，因此不能得出结论。",
+    "consolidation_tip": "控制变量理由标准模板：“不能，因为没有控制××（无关变量）保持不变”！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_PHY_LGF_MID_ANS_26",
+    "knowledge_point_codes": [
+      "PHY_8A_02_03"
+    ],
+    "prone_error_tag_codes": [
+      "EXPRESSION_GAP",
+      "MISREAD_CONDITION"
+    ]
+  },
+  {
+    "code": "Q_PHY_U1_001",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "我国古代科技著作《天工开物》记载了失蜡法铸造铜钟的工艺：先在泥制“模骨”外附牛油黄蜡并刻图案，再敷外层泥壳，“外施火力炙化其中油蜡”流出形成空腔，向空腔中倒入高温铜液，待铜液冷却后“钟成矣”。其中“铜液冷却成钟”发生的物态变化是（  ）",
+    "options": [
+      "A. 熔化",
+      "B. 凝固",
+      "C. 升华",
+      "D. 凝华"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "审清题干问的是哪一步：“炙化其中油蜡”是由固态变为液态（熔化），而题干问的“铜液冷却成钟”是高温液态铜冷却变为固态铜钟的过程，由液态变为固态属于凝固现象（放热）。",
+    "consolidation_tip": "古籍情境题先圈目标词：“炙化油蜡”是熔化，“铜液成钟”（液→固）是凝固！",
+    "difficulty": 1,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_U1_26",
+    "knowledge_point_codes": [
+      "PHY_8A_03_02"
+    ],
+    "prone_error_tag_codes": [
+      "MISREAD_CONDITION",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_U1_002",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "下列四种生活中的物态变化实例，在吸热或放热特征上与其他三个不同的是（  ）",
+    "options": [
+      "A. 衣柜里的樟脑丸逐渐变小",
+      "B. 清晨草叶上露珠的形成",
+      "C. 寒冬吉林松花江畔“雾凇”的形成",
+      "D. 寒冬北方河水结冰"
+    ],
+    "images": [],
+    "answer": "A",
+    "explanation": "A项樟脑丸由固态直接变为气态，属于升华现象，需要吸热；B项露珠是水蒸气液化（放热）；C项雾凇是水蒸气凝华（放热）；D项河水结冰是水凝固（放热）。只有A项是吸热过程，其余三项均为放热过程。",
+    "consolidation_tip": "六种物态分两队：“熔、汽、升”往上走必吸热；“凝、液、凝华”往下走必放热！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_U1_26",
+    "knowledge_point_codes": [
+      "PHY_8A_03_04"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_PHY_U1_003",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "老师演示实验时，将干冰（固态二氧化碳）投入装有水的玻璃碗中，发现水中冒出大量气泡如同剧烈“沸腾”，同时碗口出现大量下沉的“白气”。碗口这些“白气”实质是（  ）",
+    "options": [
+      "A. 干冰升华产生的大量白色二氧化碳气体",
+      "B. 干冰升华放热使碗中水汽化形成的水蒸气",
+      "C. 干冰升华吸热使碗中水汽化形成的水蒸气",
+      "D. 干冰升华吸热使周围空气中的水蒸气遇冷液化形成的小水滴"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "二氧化碳气体和水蒸气都是无色透明、肉眼看不见的气体（排除A、B、C）！投入水中的干冰迅速升华成二氧化碳气体（水中冒泡），升华吸收大量热量使碗口周围气温骤降，空气中的水蒸气遇冷液化成无数悬浮的微小水滴，即肉眼看到的白色雾气。",
+    "consolidation_tip": "凡肉眼可见的“白气/白雾”绝不是气体！必是热处水蒸气遇冷液化成的液态小水滴！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_U1_26",
+    "knowledge_point_codes": [
+      "PHY_8A_03_03",
+      "PHY_8A_03_04"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_U1_004",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "“天锅蒸馏法”是中国传统固态发酵蒸馏酒的标志性技艺：酿酒原料在下方地锅中被加热，产生含有酒精蒸气的热汽；热汽上升遇到上方内盛冷水的“天锅”底部，变成液态酒落入导流槽流出。关于该过程，下列说法正确的是（  ）",
+    "options": [
+      "A. 酿酒原料中的液态酒精变成酒精蒸气是升华现象",
+      "B. 酒精蒸气在天锅底部形成液态酒是汽化现象",
+      "C. 酒精蒸气在天锅底部形成液态酒的过程中会放出热量",
+      "D. 蒸馏过程中天锅内冷水的温度始终保持不变"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "液态酒精受热变成酒精蒸气是汽化现象（A错）；酒精蒸气上升遇到冷的天锅底部变为液态酒，是由气态变为液态的液化现象（B错）；液化过程对外放出热量，天锅内的冷水不断吸收液化放出的热量，温度会逐渐升高，需适时更换冷水（C正确、D错）。",
+    "consolidation_tip": "蒸馏提纯两步走：地锅受热“汽化吸热”，天锅遇冷“液化放热”（冷水吸热升温）！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_U1_26",
+    "knowledge_point_codes": [
+      "PHY_8A_03_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_U1_005",
+    "subject": "物理",
+    "question_type": "short_answer",
+    "stem": "在“研究水的沸腾”拓展实验中，小试管内装有适量热水，将其悬放在正在用酒精灯持续加热且已经沸腾的大烧杯沸水中（试管不接触烧杯底）。请判断：小试管中的水能否达到沸点？能否沸腾？并简要说明理由。",
+    "options": [],
+    "images": [],
+    "answer": "能达到沸点，但不能沸腾。因为小试管中的水可从烧杯沸水中吸热升温直至达到沸点（与烧杯沸水同温），达到沸点后内外无温度差，小试管中的水无法继续吸热，不满足沸腾条件。",
+    "explanation": "液体沸腾必须同时满足两个条件：①温度达到沸点；②能够继续吸热（热源温度高于液体沸点）。大烧杯中的水沸腾后温度保持在沸点（如 $100^{\\circ}\\text{C}$）不变；小试管内的水温低于沸点时能吸热升温至沸点，但一旦达到沸点，试管内外水温相等，热传递停止，无法继续吸热，故不能沸腾。",
+    "consolidation_tip": "水浴套管防错口诀：同种液体水浴煮，温度能达沸点，但因“无温差不能继续吸热”绝不沸腾！",
+    "difficulty": 3,
+    "score": 3,
+    "paper_code": "PAPER_PHY_LGF_U1_26",
+    "knowledge_point_codes": [
+      "PHY_8A_03_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "EXPRESSION_GAP"
+    ]
+  },
+  {
+    "code": "Q_PHY_U2_001",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "物理学中把物体位置随时间的变化叫做机械运动。下列现象描述中，属于机械运动的是（  ）",
+    "options": [
+      "A. 昙花一现",
+      "B. 铁钉生锈",
+      "C. 河水奔流",
+      "D. 冰雪熔化"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "A项昙花一现属于植物生长生理过程；B项铁钉生锈属于化学变化；D项冰雪熔化属于物态变化；C项河水奔流过程中河水相对于河岸的宏观空间位置随时间不断变化，属于机械运动。",
+    "consolidation_tip": "判机械运动只看一点：宏观物体的“空间位置”是否随时间改变！",
+    "difficulty": 1,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_U2_26",
+    "knowledge_point_codes": [
+      "PHY_8A_01_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_U2_002",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "自然界中有许多运动速度极快的动物。比较下列四种动物运动的快慢，其中速度最快的是（  ）",
+    "options": [
+      "A. 游隼高空俯冲速度可达 $360\\text{ km/h}$",
+      "B. 旗鱼 $1\\text{ min}$ 可游 $2\\text{ km}$",
+      "C. 成年针尾雨燕（翅雁）飞行速度可达 $140\\text{ km/h}$",
+      "D. 猎豹捕猎冲刺时 $4\\text{ s}$ 奔跑 $120\\text{ m}$"
+    ],
+    "images": [],
+    "answer": "A",
+    "explanation": "比较速度大小必须先统一单位（全部换算为 $\\text{m/s}$ 或 $\\text{km/h}$）：\nA. 游隼：$v_A = \\frac{360}{3.6}\\text{ m/s} = 100\\text{ m/s}$；\nB. 旗鱼：$v_B = \\frac{2000\\text{ m}}{60\\text{ s}} \\approx 33.3\\text{ m/s}$（合 $120\\text{ km/h}$）；\nC. 翅雁：$v_C = \\frac{140}{3.6}\\text{ m/s} \\approx 38.9\\text{ m/s}$；\nD. 猎豹：$v_D = \\frac{120\\text{ m}}{4\\text{ s}} = 30\\text{ m/s}$（合 $108\\text{ km/h}$）。\n显然 $v_A > v_C > v_B > v_D$，游隼俯冲最快。",
+    "consolidation_tip": "比速度必先统一单位：$\\text{km/h}\\div 3.6 = \\text{m/s}$，$\\text{m/s}\\times 3.6 = \\text{km/h}$（$1\\text{ m/s}$ 反而比 $1\\text{ km/h}$ 大）！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_U2_26",
+    "knowledge_point_codes": [
+      "PHY_8A_01_04"
+    ],
+    "prone_error_tag_codes": [
+      "CALCULATION_SLIP",
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_PHY_U2_003",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "关于速度定义公式 $v = \\frac{s}{t}$，下列理解正确的是（  ）",
+    "options": [
+      "A. 物体通过的路程 $s$ 越长，其运动的速度 $v$ 就越大",
+      "B. 物体通过的路程与时间的比值越大，则物体运动得越慢",
+      "C. 运动的物体在单位时间内通过的路程越长，则物体运动得越快",
+      "D. 物体做匀速直线运动时，其速度 $v$ 与路程 $s$ 成正比，与时间 $t$ 成反比"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "A项未控制时间相同，路程长未必速度快（A错）；B项路程与时间的比值就是速度，比值越大运动越快（B错）；C项单位时间内通过的路程越大，即速度越大、运动越快（C正确）；D项做匀速直线运动的物体速度 $v$ 是恒定不变的，路程 $s$ 随时间 $t$ 成正比增大，不能说定值 $v$ 与 $s$ 成正比、与 $t$ 成反比（D是典型比值定义误区）。",
+    "consolidation_tip": "物理比值定义防坑：匀速直线运动的 $v$（以及物质密度 $\\rho$）是定值，绝不随 $s,t$（或 $m,V$）成正反比变化！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_U2_26",
+    "knowledge_point_codes": [
+      "PHY_8A_01_04"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_U2_004",
+    "subject": "物理",
+    "question_type": "multi_choice",
+    "stem": "（多选）古典诗词常蕴含生动精妙的机械运动相对性原理。下列对诗句中参照物选取的理解，正确的是（  ）",
+    "options": [
+      "A. “卧看满天云不动，不知云与我俱东”——“云不动”所选的参照物是乘船东行的诗人自己",
+      "B. “小小竹排江中游，巍巍青山两岸走”——“青山两岸走”是以地面（江岸）为参照物的",
+      "C. “两岸青山相对出，孤帆一片日边来”——“孤帆”的运动是以两岸青山（或江岸）为参照物的",
+      "D. “两岸猿声啼不住，轻舟已过万重山”——“轻舟”的运动是以舟上的诗人自己为参照物的"
+    ],
+    "images": [],
+    "answer": "AC",
+    "explanation": "A项云与诗人乘的船以相同速度向东运动，相对静止，故“云不动”是以诗人自己（或船）为参照物（A正确）；B项青山相对于地面是静止的，“青山两岸走”是以江中行驶的竹排为参照物（B错）；C项孤帆从天边驶来，相对于青山位置改变，以青山为参照物（C正确）；D项轻舟与舟上诗人相对静止，“轻舟已过万重山”是以“万重山”为参照物（D错）。",
+    "consolidation_tip": "诗词参照物速判：谁动谁就是研究对象，找一个与它有位置变化（或无变化）的景物作参照物！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_U2_26",
+    "knowledge_point_codes": [
+      "PHY_8A_01_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MISREAD_CONDITION"
+    ]
+  },
+  {
+    "code": "Q_PHY_U2_005",
+    "subject": "物理",
+    "question_type": "short_answer",
+    "stem": "小东的父亲开车在平直公路上 $15\\text{ min}$ 内通过了 $22.5\\text{ km}$，随后在服务区停下休息了 $20\\text{ min}$，接着以 $54\\text{ km/h}$ 的速度通过了 $9\\text{ km}$ 的盘山公路。求：（1）汽车在平直公路上的速度；（2）在盘山公路上行驶的时间；（3）汽车在整个这段路程（含中途休息）的平均速度。",
+    "options": [],
+    "images": [],
+    "answer": "（1）90 km/h；（2）10 min（或 1/6 h）；（3）42 km/h",
+    "explanation": "（1）平直公路时间 $t_1 = 15\\text{ min} = 0.25\\text{ h}$，平路速度 $v_1 = \\frac{s_1}{t_1} = \\frac{22.5\\text{ km}}{0.25\\text{ h}} = 90\\text{ km/h}$。\n（2）盘山公路时间 $t_3 = \\frac{s_3}{v_3} = \\frac{9\\text{ km}}{54\\text{ km/h}} = \\frac{1}{6}\\text{ h} = 10\\text{ min}$。\n（3）全程总路程 $s_{\\text{总}} = 22.5\\text{ km} + 9\\text{ km} = 31.5\\text{ km}$；全程总时间必须计入中途休息的 $t_2 = 20\\text{ min}$：$t_{\\text{总}} = 15\\text{ min} + 20\\text{ min} + 10\\text{ min} = 45\\text{ min} = 0.75\\text{ h}$！故全程平均速度 $\\bar{v} = \\frac{s_{\\text{总}}}{t_{\\text{总}}} = \\frac{31.5\\text{ km}}{0.75\\text{ h}} = 42\\text{ km/h}$。",
+    "consolidation_tip": "全程平均速度头号陷阱：中途停车休息时间必须计入 $t_{\\text{总}}$，绝不能漏加休息的 $20\\text{ min}$！",
+    "difficulty": 3,
+    "score": 4,
+    "paper_code": "PAPER_PHY_LGF_U2_26",
+    "knowledge_point_codes": [
+      "PHY_8A_01_05"
+    ],
+    "prone_error_tag_codes": [
+      "INCOMPLETE_STEPS",
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_PHY_U34_001",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "北京传统鸽哨制作精致，“连筒类”鸽哨由多个长短不同的管状哨连接而成。当鸽子携带鸽哨飞行时，哨声既有高音也有低音，主要是因为各哨筒的长短会影响管内空气柱振动发出声音的（  ）",
+    "options": [
+      "A. 响度",
+      "B. 音色",
+      "C. 音调",
+      "D. 传播速度"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "物理学中声音的高低叫做音调。连筒鸽哨各筒长短不同，气流吹过时筒内空气柱越短振动越快（频率越高，音调越高），空气柱越长振动越慢（频率越低，音调越低），从而发出高低错落的和声。",
+    "consolidation_tip": "管乐器看空气柱长短：短管振动快→高音（音调高），长管振动慢→低音（音调低）！",
+    "difficulty": 1,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_U34_26",
+    "knowledge_point_codes": [
+      "PHY_8A_02_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_U34_002",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "考试期间，监考教师不能穿硬底鞋走动，以减弱噪声对考生的干扰。下列控制噪声的措施中，与该措施途径相同的是（  ）",
+    "options": [
+      "A. 临街卧室窗户安装双层真空玻璃",
+      "B. 住宅小区内禁止汽车鸣笛",
+      "C. 航母甲板引导员佩戴防噪声耳罩",
+      "D. 城市街头设置电子噪声监测仪"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "监考教师不穿硬底鞋是从“声源处”防止噪声产生。A项双层真空玻璃是在“传播过程中”阻断噪声；B项禁止鸣笛是在“声源处”防止噪声产生（与题干相同）；C项戴耳罩是在“人耳处”防止噪声进入耳朵；D项噪声监测仪只能监测显示分贝值，不能减弱噪声。",
+    "consolidation_tip": "控噪三关对号入座：禁鸣/软鞋/消声器→声源处；隔音墙/真空窗/林带→传播途中；耳罩→人耳处！",
+    "difficulty": 1,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_U34_26",
+    "knowledge_point_codes": [
+      "PHY_8A_02_05"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_U34_003",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "在观察光传播路径的实验中，将一束红色激光从玻璃槽外侧斜向上射入静置的浓盐水溶液中，发现光束在盐水内部并不是沿直线传播，而是向下发生了连续弯曲。这是因为（  ）",
+    "options": [
+      "A. 光从空气射到玻璃槽壁发生了折射",
+      "B. 光从玻璃进入盐水界面时发生了折射",
+      "C. 单色激光在盐水中发生了色散",
+      "D. 静置的盐水上下密度不均匀，使光在盐水内部发生了连续折射弯曲"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "光沿直线传播的严格前提是“在同种且均匀的介质中”。静置的盐水越靠近底部浓度越大、密度越大，属于不均匀介质，光在不同浓度的盐水层间不断发生折射，因此光束在盐水内部呈现出连续弯曲的光路（海市蜃楼也是大气不均匀导致的光路弯曲）。",
+    "consolidation_tip": "光沿直线传播缺一不可：“同种”且“均匀”介质！不均匀盐水、不均匀大气都会让光弯曲。",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_U34_26",
+    "knowledge_point_codes": [
+      "PHY_8A_04_01",
+      "PHY_8A_04_04"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_PHY_U34_004",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "一款变频超声波驱蚊器通过发出高频超声波干扰蚊子的感觉和行为来驱蚊。对于该驱蚊器发出的声波，下列分析正确的是（  ）",
+    "options": [
+      "A. 该驱蚊器可以在月球真空环境中使用",
+      "B. 该驱蚊器发出声波的频率在人耳听觉频率范围（$20\\text{ Hz}\\sim 20000\\text{ Hz}$）内",
+      "C. 人们可以利用驱蚊器发出的这类高频声波来清洗眼镜",
+      "D. 距离驱蚊器越远，该声波在空气中的传播速度越小"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "超声波属于声波，传播需要介质，真空不能传声（A错）；超声波频率高于 $20000\\text{ Hz}$，不在人耳听觉频率范围内（B错）；超声波具有方向性好、能量集中的特点，可用于超声波清洗眼镜、击碎结石（C正确）；声速只由介质种类和温度决定，距离越远响度越小，但声速不变（D错）。",
+    "consolidation_tip": "声波易混点：距离越远变小的是“响度”，在同温空气中无论超声次声远近，“声速”恒定不变！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_U34_26",
+    "knowledge_point_codes": [
+      "PHY_8A_02_04"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_PHY_U34_006",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "小华将几根长度不同的吸管一端封闭后并排粘在一起，制成了自制“排箫”并在班级报告会中吹奏。下列关于“排箫”声音的判断，正确的是（  ）",
+    "options": [
+      "A. 吹奏时发出的“箫声”主要是由塑料吸管壁振动产生的",
+      "B. 现场观众听到的“箫声”是通过空气传播到人耳的",
+      "C. “排箫”中越长的吸管，吹奏时发出声音的音调越高",
+      "D. “排箫”属于乐器，它在任何场合发出的声音都一定不是噪声"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "吹奏排箫时发声体是吸管内部的空气柱而非塑料管壁（A错）；教室内观众听到的声音是通过空气传来的（B正确）；吸管越长，内部空气柱越长，振动越慢，频率越低，音调越低（C错）；从环保角度看，若在他人休息或自习时吹奏排箫干扰他人，乐器声也属于噪声（D错）。",
+    "consolidation_tip": "排箫/骨笛/竹笛三大必考陷阱：发声靠“空气柱”，管越长音调越“低”，扰民时乐音也变“噪声”！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_U34_26",
+    "knowledge_point_codes": [
+      "PHY_8A_02_01",
+      "PHY_8A_02_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_U34_007",
+    "subject": "物理",
+    "question_type": "multi_choice",
+    "stem": "（多选）下列关于四种常见光现象的成因解释中，不正确的是（  ）",
+    "options": [
+      "A. 雨后天空出现彩虹，是因为太阳光发生了光的反射",
+      "B. 平静湖面上的树木倒影，是通过水面反射形成的等大实像",
+      "C. 日食和月食的形成，是因为光在不均匀大气中发生了折射",
+      "D. 电影银幕表面粗糙发生漫反射，漫反射过程严格遵循光的反射定律"
+    ],
+    "images": [],
+    "answer": "ABC",
+    "explanation": "注意选“不正确”的选项！A项彩虹是太阳光通过空气中小水珠发生折射与色散形成的（主要是光的折射色散，A错，应选）；B项平静水面相当于平面镜，水中倒影是光的反射形成的等大“虚像”而非实像（B错，应选）；C项日食、月食是由光的直线传播形成的（C错，应选）；D项漫反射中每一条光线都遵循光的反射定律（D正确，不选）。",
+    "consolidation_tip": "光现象四分法：影/日食/小孔（直线传播，小孔成实像）；倒影/平面镜（反射成虚像）；折筷/彩虹（折射色散）！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LGF_U34_26",
+    "knowledge_point_codes": [
+      "PHY_8A_04_01",
+      "PHY_8A_04_05"
+    ],
+    "prone_error_tag_codes": [
+      "MISREAD_CONDITION",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_U34_008",
+    "subject": "物理",
+    "question_type": "short_answer",
+    "stem": "在“探究光的反射定律”实验中，把由 E、F 两半拼接而成的白色硬纸板放置在平面镜上：（1）纸板 EF 应与平面镜保持怎样的位置关系？（2）将右侧纸板 F 绕法线 ON 向后折转一定角度，在纸板 F 上还能看到反射光线吗？这说明了什么规律？（3）多次改变入射角大小并测量反射角，多次实验的目的是“减小实验误差”还是“寻求普遍规律，避免偶然性”？",
+    "options": [],
+    "images": [],
+    "answer": "（1）垂直；（2）不能看到反射光线，说明反射光线、入射光线和法线在同一平面内；（3）寻求普遍规律，避免偶然性",
+    "explanation": "（1）硬纸板必须与平面镜垂直放置，这样法线才在纸板平面内，入射光和反射光才能始终贴着纸板显现光路。\n（2）将右半纸板 F 向后折转后，F 与入射光、法线所在平面不再共面，此时在 F 上看不到反射光，证明反射光线、入射光线和法线在同一平面内。\n（3）探究型实验（探究反射定律、平面镜成像、凸透镜成像）多次改变条件实验的目的都是为了“得到普遍规律，避免实验偶然性”；只有测量定值型实验（测长度、测固定物体密度）多次测量才是为了求平均值减小误差。",
+    "consolidation_tip": "多次实验目的秒分：测某一定值→“求平均减小误差”；探究物理规律→“得普遍规律，防偶然性”！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_PHY_LGF_U34_26",
+    "knowledge_point_codes": [
+      "PHY_8A_04_02"
+    ],
+    "prone_error_tag_codes": [
+      "EXPRESSION_GAP",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_U34_009",
+    "subject": "物理",
+    "question_type": "short_answer",
+    "stem": "小明做“探究平面镜成像的特点”实验：（1）用较薄透明玻璃板代替平面镜的目的是什么？（2）在玻璃板前放点燃的蜡烛 A，拿外形完全相同但不点燃的蜡烛 B 在玻璃板后移动直至与 A 的像完全重合，移去蜡烛 B 换放白屏，从玻璃板后直接观察白屏上能否呈现像？说明平面镜所成的是实像还是虚像？（3）先将蜡烛 A 置于玻璃板前 $5\\text{ cm}$ 处，再将 A 向远离玻璃板方向移动 $3\\text{ cm}$，此时像到玻璃板的距离是多少 $\\text{cm}$？像的大小如何变化？",
+    "options": [],
+    "images": [],
+    "answer": "（1）玻璃板既能反射成像又能透光，便于确定像的位置；（2）不能呈现，说明平面镜成虚像；（3）8 cm，像的大小不变",
+    "explanation": "（1）平面镜不透光，无法看到镜后替代物；薄玻璃板既能反射成像又能透光看到玻璃板后的蜡烛 B，便于准确确定像的位置（选薄玻璃板是为了避免前后两个表面反射成重影）。\n（2）虚像不是实际光线会聚而成，不能用光屏承接，故直接观察白屏上不能呈现像。\n（3）蜡烛原距镜 $5\\text{ cm}$，远离 $3\\text{ cm}$ 后物距变为 $5+3=8\\text{ cm}$，像距等于物距也为 $8\\text{ cm}$；平面镜所成像与物始终等大，远离时像的大小保持不变。",
+    "consolidation_tip": "平面镜实验三核心：薄玻璃板“定像位”，两等大蜡烛“比大小（等效替代）”，物远移时像大小“恒不变”！",
+    "difficulty": 2,
+    "score": 4,
+    "paper_code": "PAPER_PHY_LGF_U34_26",
+    "knowledge_point_codes": [
+      "PHY_8A_04_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "CALCULATION_SLIP",
+      "EXPRESSION_GAP"
+    ]
+  },
+  {
+    "code": "Q_PHY_LENS_003",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "在模拟近视眼的实验中，将蜡烛放在离凸透镜较远的位置，如图所示，给凸透镜“戴”上近视眼镜，此时光屏上能成一清晰的像；若拿走近视眼镜，则烛焰的像变得模糊。在拿走近视眼镜后，为了能在光屏上重新得到清晰的像，下列操作可行的是（  ）",
+    "options": [
+      "A. 将蜡烛远离凸透镜",
+      "B. 将光屏、蜡烛同时远离凸透镜",
+      "C. 将光屏远离凸透镜",
+      "D. 将光屏或蜡烛靠近凸透镜"
+    ],
+    "images": [
+      "/uploads/exam_media/lens_q3.png"
+    ],
+    "answer": "D",
+    "explanation": "近视眼镜是凹透镜，对光线具有发散作用，它会使原本经过凸透镜的光线推迟会聚。当拿走近视眼镜（凹透镜）后，发散作用消失，光线比原来提前会聚，清晰的实像成在了原光屏的前方（靠近凸透镜一侧）。因此：①若不动蜡烛，应将光屏靠近凸透镜去承接提前会聚的像；②若不动光屏，要使像向右移回光屏上，根据“物近像远像变大”，应减小物距，即将蜡烛靠近凸透镜。综上，将光屏或蜡烛靠近凸透镜均可行，故选 D。",
+    "consolidation_tip": "口诀：凹透镜发散推迟会聚，撤走凹透镜→光线提前会聚（像距变短）→光屏或蜡烛靠近凸透镜！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LENS_26",
+    "knowledge_point_codes": [
+      "PHY_8A_05_02",
+      "PHY_8A_05_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_PHY_LENS_007",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "如图所示，小洁将一个圆柱形透明玻璃瓶装入适量的水，把一支铅笔水平放在玻璃瓶的一侧，透过玻璃瓶观察这支笔。若把铅笔由紧靠玻璃瓶的位置向远处慢慢移动，关于她透过水瓶看到的现象，下列说法正确的是（  ）",
+    "options": [
+      "A. 刚开始移动时看到的笔尖逐渐变短",
+      "B. 看到的笔尖始终按同一比例逐渐变粗",
+      "C. 移动全过程中看到笔尖的像始终为虚像",
+      "D. 当铅笔移到某一位置之外时，看到的笔尖会改变方向（左右颠倒）"
+    ],
+    "images": [
+      "/uploads/exam_media/lens_q7_bottle.png"
+    ],
+    "answer": "D",
+    "explanation": "装水的圆柱形玻璃瓶在水平方向上中间厚、左右边缘薄，相当于一个水平放置的柱面凸透镜（竖直方向厚度均匀不放大）。当铅笔紧靠瓶壁（$u<f$）慢慢远离至一倍焦距前，成正立、放大的虚像且物距增大时虚像横向变长（笔尖变长且不转向，A错）；当铅笔移过一倍焦距进入 $u>f$ 区域后，成倒立的实像（水平方向左右颠倒），此时看到的笔尖会突然改变指向（C错、D正确）！",
+    "consolidation_tip": "圆柱水瓶看横笔：水平方向是凸透镜！一倍焦距内正立变长（虚像），跨过焦点立刻左右掉头（实像）！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LENS_26",
+    "knowledge_point_codes": [
+      "PHY_8A_05_02"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_LENS_008",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "如图所示，小亮在重阳节送给奶奶一个台式放大镜，该放大镜凸透镜的焦距为 $25\\text{ cm}$。奶奶正确使用这个放大镜看书时，下列说法正确的是（  ）",
+    "options": [
+      "A. 书本与放大镜之间的距离应等于 $25\\text{ cm}$",
+      "B. 书本与放大镜之间的距离应小于 $25\\text{ cm}$",
+      "C. 奶奶透过放大镜看到的是倒立、放大的虚像",
+      "D. 奶奶透过放大镜看到的是正立、放大的实像"
+    ],
+    "images": [
+      "/uploads/exam_media/lens_q8_magnifier.png"
+    ],
+    "answer": "B",
+    "explanation": "放大镜利用的是凸透镜在物距小于一倍焦距（$u < f$）时，成正立、放大的虚像的原理。已知 $f = 25\\text{ cm}$，故书与放大镜的距离必须小于 $25\\text{ cm}$（若 $u=25\\text{ cm}=f$ 则折射光平行不成像），看到的是正立、放大的虚像，选 B。",
+    "consolidation_tip": "放大镜铁律：物距 $u < f$（一倍焦距以内），成“正立、放大、虚像”，物与像在透镜同侧！",
+    "difficulty": 1,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LENS_26",
+    "knowledge_point_codes": [
+      "PHY_8A_05_02"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_PHY_LENS_009",
+    "subject": "物理",
+    "question_type": "multi_choice",
+    "stem": "（多选）探究凸透镜成像规律时，将焦距为 $10\\text{ cm}$ 的凸透镜甲固定在光具座 $50\\text{ cm}$ 刻度线处，将点燃的蜡烛放置在 $25\\text{ cm}$ 刻度线处，移动光屏使烛焰成清晰的像，如图所示。之后保持蜡烛和透镜位置（$50\\text{ cm}$ 处）均不变，将凸透镜甲换为凸透镜乙，向右移动光屏至 $88\\text{ cm}$ 刻度线处时，烛焰重新在光屏上成清晰的像。下列说法正确的是（  ）",
+    "options": [
+      "A. 用凸透镜甲成像时的实验规律可以说明照相机的成像特点",
+      "B. 凸透镜甲的焦距小于凸透镜乙的焦距",
+      "C. 蜡烛燃烧变短一段时间后，光屏上烛焰的像会向下移动",
+      "D. 更换凸透镜乙后若不移动原光屏，向右移动蜡烛也能使烛焰在原光屏上成清晰的像"
+    ],
+    "images": [
+      "/uploads/exam_media/lens_q9_bench.png"
+    ],
+    "answer": "AB",
+    "explanation": "①对凸透镜甲：$f_{\\text{甲}}=10\\text{ cm}$，物距 $u = 50\\text{ cm}-25\\text{ cm}=25\\text{ cm} > 2f_{\\text{甲}}$，成倒立、缩小的实像，对应照相机原理，此时原光屏像距 $10\\text{ cm} < v_{\\text{甲}} < 20\\text{ cm}$（光屏在 $60\\sim 70\\text{ cm}$ 之间，A正确）；\n②换为凸透镜乙后：$u=25\\text{ cm}$ 不变，新像距 $v_{\\text{乙}} = 88\\text{ cm}-50\\text{ cm}=38\\text{ cm}$。因 $v_{\\text{乙}} > u$，此时成放大实像，满足 $f_{\\text{乙}} < 25\\text{ cm} < 2f_{\\text{乙}}$ 且 $38\\text{ cm} > 2f_{\\text{乙}}$，解得 $12.5\\text{ cm} < f_{\\text{乙}} < 19\\text{ cm}$，显然 $f_{\\text{甲}}(10\\text{ cm}) < f_{\\text{乙}}$（B正确）；\n③过光心光线方向不变，蜡烛烧短向下，光屏上的实像应向上移动（C错）；\n④换乙后像距从 $v_{\\text{甲}}$ 增大到 $38\\text{ cm}$，若保持原光屏不动（即要求像距减小回原位），根据“物远像近像变小”，必须增大物距，即应向左移动蜡烛远离透镜，而非向右移动蜡烛（D错）。",
+    "consolidation_tip": "光具座先算“距离差”：$u=|x_{\\text{镜}}-x_{\\text{物}}|$，$v=|x_{\\text{屏}}-x_{\\text{镜}}|$！同物距下像距变大说明换了焦距更大（折光更弱）的凸透镜！",
+    "difficulty": 4,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LENS_26",
+    "knowledge_point_codes": [
+      "PHY_8A_05_02"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_PHY_LENS_010",
+    "subject": "物理",
+    "question_type": "multi_choice",
+    "stem": "（多选）小明用注射器可注水/抽水调节焦距的自制水透镜探究眼睛成像及矫正。如图，将水透镜固定在光具座 $50\\text{ cm}$ 刻度线处不动，蜡烛放在 $20\\text{ cm}$ 刻度线处，调节光屏至 $65\\text{ cm}$ 刻度线处时恰好得到烛焰清晰的像。关于该实验，下列说法正确的是（  ）",
+    "options": [
+      "A. 此时光屏上成倒立、缩小的实像，与照相机的成像特点相同",
+      "B. 若将蜡烛移至 $45\\text{ cm}$ 刻度线处，移动光屏可在光屏上承接到正立、放大的像",
+      "C. 若从水透镜内抽水（晶状体变薄），为使光屏成像位置不变，可在蜡烛与水透镜间加装凹透镜",
+      "D. 若向水透镜内注水（晶状体变厚），为使光屏成像位置不变，可在蜡烛与水透镜间加装凹透镜"
+    ],
+    "images": [
+      "/uploads/exam_media/lens_q10_water_lens.png"
+    ],
+    "answer": "AD",
+    "explanation": "①初态物距 $u = 50-20 = 30\\text{ cm}$，像距 $v = 65-50 = 15\\text{ cm}$。因为 $u > v$，成倒立、缩小的实像，对应照相机及人眼正常视物原理（A正确）；且由透镜规律（$u=30>2f$，$f<v=15<2f$，精确值 $\\frac{1}{30}+\\frac{1}{15}=\\frac{1}{f}\\implies f=10\\text{ cm}$）知焦距为 $10\\text{ cm}$。\n②蜡烛移至 $45\\text{ cm}$ 处时，物距 $u'=50-45=5\\text{ cm}<f$，成正立、放大的虚像，虚像绝不能在光屏上呈现（B错）。\n③向水透镜注水时透镜变厚、折光增强、焦距变小（模拟近视眼），像成在光屏前方，加装发散的凹透镜（近视镜）可使像重新退回原光屏（D正确）；反之抽水模拟远视眼，应加装会聚的凸透镜（C错）。",
+    "consolidation_tip": "水透镜记忆链：注水→变胖折光强（像前移，模拟近视）→配凹透镜；抽水→变瘦折光弱（模拟远视）→配凸透镜！",
+    "difficulty": 4,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LENS_26",
+    "knowledge_point_codes": [
+      "PHY_8A_05_02",
+      "PHY_8A_05_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "STRATEGY_BLOCK"
+    ]
+  },
+  {
+    "code": "Q_PHY_LENS_014",
+    "subject": "物理",
+    "question_type": "multi_choice",
+    "stem": "（多选）科技小组利用如图所示的双层套筒自制照相机（外筒前端装凸透镜，内筒一端蒙有半透明薄膜纸）观看明亮的室外景物。在较暗室内将凸透镜正对室外，拉动内纸筒改变透镜与半透明纸的距离即可看到清晰景物像。下列说法正确的是（  ）",
+    "options": [
+      "A. 内筒上的半透明纸相当于承接实像的光屏",
+      "B. 在半透明纸上看到的是室外景物正立、缩小的像",
+      "C. 先减小相机与室外景物的距离，再向外拉动纸筒增大半透明纸与透镜的距离，可使所成的像变大",
+      "D. 若不慎用手遮住前端凸透镜的一半，半透明纸上所成室外景物的像仍然是完整的"
+    ],
+    "images": [
+      "/uploads/exam_media/lens_q14_camera.png"
+    ],
+    "answer": "ACD",
+    "explanation": "A项半透明膜用于承接凸透镜折射会聚的实际光线，相当于光屏（A正确）；B项照相机原理满足 $u>2f$，成的是倒立、缩小的实像，绝非正立（B错）；C项根据“物近像远像变大”，靠近景物（减小物距）并拉长纸筒（增大像距）可使清晰的实像变大（C正确）；D项遮住凸透镜一半，物体各点发出的光仍能通过另一半透镜折射会聚成像，像依然完整，只是进光量减半使像变暗（D正确）。",
+    "consolidation_tip": "挡透镜一半必考结论：实像依然100%完整（绝不会缺一半），只是光线变少导致像变暗！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LENS_26",
+    "knowledge_point_codes": [
+      "PHY_8A_05_02"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "INCOMPLETE_STEPS"
+    ]
+  },
+  {
+    "code": "Q_PHY_LENS_015",
+    "subject": "物理",
+    "question_type": "multi_choice",
+    "stem": "（多选）如图所示是一款“远近两用”双光老年眼镜，适用于既患有老花眼（远视）又患有近视眼的中老年人：需要看远处景物时，眼睛透过镜片上半部分 M 区域观察；需要看近处书报时，眼睛透过镜片下半部分 N 区域观察。关于这款眼镜，下列说法正确的是（  ）",
+    "options": [
+      "A. M 区域对光有会聚作用，属于远视镜片",
+      "B. M 区域对光有发散作用，属于近视镜片",
+      "C. N 区域对光有会聚作用，属于远视镜片",
+      "D. N 区域对光有发散作用，属于近视镜片"
+    ],
+    "images": [
+      "/uploads/exam_media/lens_q15_bifocal.png"
+    ],
+    "answer": "BC",
+    "explanation": "近视眼看不清远处物体，需要佩戴对光有发散作用的凹透镜（近视镜）来观看远处，因此看远处的上半部 M 区域是凹透镜，对光起发散作用（B正确、A错）；老花眼（远视眼）看不清近处字迹，需要佩戴对光有会聚作用的凸透镜（远视镜）来阅读近处，因此看近处的下半部 N 区域是凸透镜，对光起会聚作用（C正确、D错）。",
+    "consolidation_tip": "双光镜记住“近视看远难（配凹发散），老花看近难（配凸会聚）”：上M看远是凹透镜，下N看近是凸透镜！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LENS_26",
+    "knowledge_point_codes": [
+      "PHY_8A_05_01",
+      "PHY_8A_05_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_PHY_LENS_018",
+    "subject": "物理",
+    "question_type": "fill_blank",
+    "stem": "如图所示，小乐选用焦距分别为 $f_1 = 14\\text{ cm}$（物镜）和 $f_2 = 5\\text{ cm}$（目镜）的两个凸透镜制作简易开普勒望远镜。当他在教室用该望远镜观察远处校园景物时，调整镜筒使物镜和目镜的焦点近似重合以获得最清晰的放大虚像，此时物镜和目镜之间的最佳距离约为____$\\text{cm}$（仅填数值）。",
+    "options": [],
+    "images": [
+      "/uploads/exam_media/lens_q18_telescope.png"
+    ],
+    "answer": "19",
+    "explanation": "开普勒双凸透镜望远镜观察远处物体时，远处平行光经长焦距物镜（$f_1=14\\text{ cm}$）会聚在其后方焦点附近成倒立缩小的实像；短焦距目镜（$f_2=5\\text{ cm}$）相当于放大镜，该实像需恰好落在目镜的一倍焦距以内且靠近目镜前焦点处以便最大程度放大，故物镜后焦点与目镜前焦点近似重合，两透镜最佳间距 $L \\approx f_1 + f_2 = 14\\text{ cm} + 5\\text{ cm} = 19\\text{ cm}$。",
+    "consolidation_tip": "双凸望远镜筒长公式：两镜共焦点设计，最佳镜距 $L \\approx f_{\\text{物镜}} + f_{\\text{目镜}}$！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_PHY_LENS_26",
+    "knowledge_point_codes": [
+      "PHY_8A_05_02"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_PHY_DEN_003",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "用天平和量筒多次测量某种液体的密度：每次测得烧杯和液体的总质量记为 $m$，对应的液体体积记为 $V$，实验数据如下：当 $V$ 依次为 $20, 40, 60, 80, 100, 120\\text{ cm}^3$ 时，总质量 $m$ 依次为 $66, 82, 98, 114, 130, 146\\text{ g}$。下列结论正确的是（  ）",
+    "options": [
+      "A. 空烧杯的质量是 $35\\text{ g}$",
+      "B. 该液体的密度是 $1.25\\text{ g/cm}^3$",
+      "C. $50\\text{ cm}^3$ 这种液体的质量为 $50\\text{ g}$",
+      "D. 该液体的质量与体积的关系式为 $m_{\\text{液}} = (0.8\\text{ g/cm}^3)V$"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "切忌直接用 $\\frac{66}{20}$ 计算密度（66g 含空烧杯质量）！取前两组数据作差消去杯重：液体体积每增加 $\\Delta V = 40-20 = 20\\text{ cm}^3$，总质量增加 $\\Delta m = 82-66 = 16\\text{ g}$，故液体密度 $\\rho_{\\text{液}} = \\frac{\\Delta m}{\\Delta V} = \\frac{16\\text{ g}}{20\\text{ cm}^3} = 0.8\\text{ g/cm}^3$（B错）；代入第一组数据求空烧杯质量：$m_{\\text{杯}} = 66\\text{ g} - 0.8\\text{ g/cm}^3\\times 20\\text{ cm}^3 = 50\\text{ g}$（A错）；$50\\text{ cm}^3$ 液体质量为 $0.8\\times 50 = 40\\text{ g}$（C错）；纯液体质量 $m_{\\text{液}} = \\rho_{\\text{液}} V = (0.8\\text{ g/cm}^3)V$（D正确）。",
+    "consolidation_tip": "总质量表格必用“差值法”：$\\rho_{\\text{液}}=\\frac{m_2-m_1}{V_2-V_1}$，算出密度后再反代回第一组求空杯质量！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_PHY_DENSITY_26",
+    "knowledge_point_codes": [
+      "PHY_8A_06_02"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_PHY_DEN_005",
+    "subject": "物理",
+    "question_type": "fill_blank",
+    "stem": "小乐想测量一块体积较大（无法放入量筒）的牡丹石密度，如图所示进行了三步操作：①用电子秤测出干燥牡丹石的质量 $m_1$；②将牡丹石浸没入盛水烧杯中，测出烧杯、水和牡丹石的总质量 $m_2$，并在水面处做标记；③将牡丹石捞出，向烧杯内补水至原标记处，测出此时烧杯和水的总质量 $m_3$。已知水的密度为 $\\rho_{\\text{水}}$，则牡丹石密度的表达式为 $\\rho_{\\text{石}} =$____（用 $m_1, m_2, m_3, \\rho_{\\text{水}}$ 表示）。",
+    "options": [],
+    "images": [
+      "/uploads/exam_media/density_q16_peony_stone.png"
+    ],
+    "answer": "m1*ρ水/(m1+m3-m2)（或 \\frac{m_1}{m_1+m_3-m_2}\\rho_{\\text{水}}）",
+    "explanation": "核心思想是“等体积代换”：步骤②中除去石头质量 $m_1$ 后，烧杯与原有水的质量之和为 $m_2 - m_1$；步骤③捞出石头补水至同一标记处（总体积与步骤②完全相等），烧杯与水的总质量变为 $m_3$。因此，与牡丹石等体积的那部分补充水的质量为 $m_{\\text{排}} = m_3 - (m_2 - m_1) = m_1 + m_3 - m_2$！故牡丹石体积 $V_{\\text{石}} = V_{\\text{排}} = \\frac{m_1 + m_3 - m_2}{\\rho_{\\text{水}}}$，从而牡丹石密度 $\\rho_{\\text{石}} = \\frac{m_1}{V_{\\text{石}}} = \\frac{m_1}{m_1 + m_3 - m_2}\\rho_{\\text{水}}$。",
+    "consolidation_tip": "标记补水等体积代换口诀：石块体积 $=$ 补水体积，补水质量 $= m_3 - (m_2 - m_1) = m_1 + m_3 - m_2$！",
+    "difficulty": 4,
+    "score": 2,
+    "paper_code": "PAPER_PHY_DENSITY_26",
+    "knowledge_point_codes": [
+      "PHY_8A_06_03"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_PHY_DEN_008",
+    "subject": "物理",
+    "question_type": "fill_blank",
+    "stem": "如图所示，某实验小组用电子秤和刻度尺探究“同种物质（铝块）的质量与体积的关系”，依次测量 6 个不同尺寸长方体铝块的长 $a$、宽 $b$、高 $c$ 和质量 $m$。实验中应用体积公式 $V =$____计算出每个铝块的体积；若实验数据满足 $m$ 与 $V$ 的比值保持不变，则可得出规范结论：同种物质的质量与体积成____。",
+    "options": [],
+    "images": [
+      "/uploads/exam_media/density_q17_blocks.png"
+    ],
+    "answer": "abc；正比",
+    "explanation": "长方体体积等于长、宽、高之积，即 $V = abc$；对于同种物质（如纯铝），质量随着体积的增大而同倍增大，$\\frac{m}{V}$ 为定值（即密度），因此规范物理结论为“同种物质的质量与体积成正比”。",
+    "consolidation_tip": "实验结论规范句式：必须写明前提“同种物质”，质量与体积成“正比”（$m\\text{-}V$ 图像为过原点的倾斜直线）！",
+    "difficulty": 1,
+    "score": 2,
+    "paper_code": "PAPER_PHY_DENSITY_26",
+    "knowledge_point_codes": [
+      "PHY_8A_06_01",
+      "PHY_8A_06_02"
+    ],
+    "prone_error_tag_codes": [
+      "EXPRESSION_GAP"
+    ]
+  },
+  {
+    "code": "Q_PHY_38D_001",
+    "subject": "物理",
+    "question_type": "fill_blank",
+    "stem": "【38天早背晚默核心实验方法检索】敲击音叉时用悬吊的乒乓球被弹开来显示音叉的微小振动，所用的科学研究方法是____；把正在响铃的闹钟放在密封玻璃罩内逐渐抽出空气，听到铃声越来越小，由此进一步得出“真空不能传声”，所用的科学研究方法是实验加____。",
+    "options": [],
+    "images": [],
+    "answer": "转换法；科学推理法（或理想实验推理法）",
+    "explanation": "音叉振动幅度极小肉眼不易观察，借助轻质乒乓球弹起将微小振动放大，属于“转换法”；由于实验室抽气机无法把玻璃罩抽成绝对真空，“真空不能传声”是在“空气越稀薄声音越小”的实验事实基础上通过逻辑外推得出的，属于“实验+科学推理法”（理想实验法）。",
+    "consolidation_tip": "声学两大实验方法必背：乒乓球/水花/纸屑放大振动→“转换法”；玻璃罩抽气得真空不传声→“科学推理法”！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_38DAYS_26",
+    "knowledge_point_codes": [
+      "PHY_8A_02_01"
+    ],
+    "prone_error_tag_codes": [
+      "MEMORY_DECAY",
+      "EXPRESSION_GAP"
+    ]
+  },
+  {
+    "code": "Q_PHY_FORM_001",
+    "subject": "物理",
+    "question_type": "single_choice",
+    "stem": "【物理公式与单位换算辨析】在初中物理公式计算中，单位进率换算极易出错。下列各组物理量单位换算关系全部正确的是（  ）",
+    "options": [
+      "A. 速度：$1\\text{ m/s} = 3.6\\text{ km/h}$；密度：$1\\text{ g/cm}^3 = 1.0\\times 10^3\\text{ kg/m}^3$",
+      "B. 速度：$1\\text{ km/h} = 3.6\\text{ m/s}$；密度：$1\\text{ kg/m}^3 = 1.0\\times 10^3\\text{ g/cm}^3$",
+      "C. 体积：$1\\text{ m}^3 = 10^3\\text{ cm}^3$；面积：$1\\text{ m}^2 = 10^2\\text{ cm}^2$",
+      "D. 时间：$1\\text{ h} = 600\\text{ s}$；质量：$1\\text{ t} = 10^3\\text{ g}$"
+    ],
+    "images": [],
+    "answer": "A",
+    "explanation": "A项：$1\\text{ m/s} = \\frac{10^{-3}\\text{ km}}{\\frac{1}{3600}\\text{ h}} = 3.6\\text{ km/h}$，$1\\text{ g/cm}^3 = \\frac{10^{-3}\\text{ kg}}{10^{-6}\\text{ m}^3} = 10^3\\text{ kg/m}^3$，全部正确（A对、B反了）；C项：$1\\text{ m}^3 = 10^3\\text{ dm}^3 = 10^6\\text{ cm}^3$，$1\\text{ m}^2 = 10^4\\text{ cm}^2$（C错）；D项：$1\\text{ h} = 3600\\text{ s}$，$1\\text{ t} = 10^3\\text{ kg} = 10^6\\text{ g}$（D错）。",
+    "consolidation_tip": "八上两大黄金换算：$1\\text{ m/s}=3.6\\text{ km/h}$，$1\\text{ g/cm}^3=1000\\text{ kg/m}^3$，体积相邻单位（$\\text{m}^3,\\text{dm}^3,\\text{cm}^3$）进率是 $10^3$！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_PHY_FORMULA_26",
+    "knowledge_point_codes": [
+      "PHY_8A_01_04",
+      "PHY_8A_06_01"
+    ],
+    "prone_error_tag_codes": [
+      "MEMORY_DECAY",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_PHY_CORE_001",
+    "subject": "物理",
+    "question_type": "multi_choice",
+    "stem": "（多选）【八上光学核心综合对比】实像与虚像是初中光学的核心易混概念。下列四种光学成像实例中，所成的像属于“虚像”的是（  ）",
+    "options": [
+      "A. 晴天树荫下地面上的圆形太阳光斑（小孔成像）",
+      "B. 故宫角楼在平静护城河水中的倒影（平面镜成像）",
+      "C. 站在岸上看到清澈泳池里人的腿“变短”了（光的折射成像）",
+      "D. 用照相机给天安门城楼拍出的清晰照片（凸透镜 $u>2f$ 成像）"
+    ],
+    "images": [],
+    "answer": "BC",
+    "explanation": "实像是实际光线会聚而成、能用光屏承接且必倒立；虚像是实际光线的反向延长线相交而成、不能用光屏承接且必正立。\nA项树荫下圆形光斑是太阳通过树叶缝隙小孔成的倒立实像（A不选）；\nB项角楼水中倒影是平面镜反射形成的正立等大虚像（B选）；\nC项岸上看水中腿变短是光从水斜射入空气折射后，人眼逆着折射光反向延长线看到的正立虚像（C选）；\nD项照相机感光元件（相当于光屏）承接的是 $u>2f$ 成的倒立缩小实像（D不选）。",
+    "consolidation_tip": "八上实像虚像总口诀：“小孔、照相、投影仪”全为倒立实像；“平面镜、看水底、放大镜”全为正立虚像！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_PHY_CORE_KP_26",
+    "knowledge_point_codes": [
+      "PHY_8A_04_03",
+      "PHY_8A_05_02"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_PHY_LENS_016",
+    "subject": "物理",
+    "question_type": "short_answer",
+    "stem": "如图所示，小兴将焦距为 $f = 10\\text{ cm}$ 的薄凸透镜固定在光具座 $50\\text{ cm}$ 刻度线处，将点燃的蜡烛放在 $35\\text{ cm}$ 刻度线处，移动光屏至 $80\\text{ cm}$ 刻度线处时，光屏上恰好成清晰的像。回答：（1）此时光屏上成的是实像还是虚像？说明了哪种光学仪器（放大镜/投影仪/照相机）的成像原理？（2）保持凸透镜位置不变，将蜡烛与光屏互换位置（蜡烛移至 $80\\text{ cm}$，光屏移至 $35\\text{ cm}$），光屏上能否再次呈现烛焰清晰的像？依据是什么？",
+    "options": [],
+    "images": [
+      "/uploads/exam_media/lens_q16_bench.png"
+    ],
+    "answer": "（1）实像，投影仪；（2）能，依据是在光的折射现象中光路是可逆的（此时成倒立、缩小的实像）",
+    "explanation": "（1）能够呈现在光屏上的像一定是实际光线会聚而成的实像。此时物距 $u = 50-35 = 15\\text{ cm}$（满足 $f < u < 2f$），像距 $v = 80-50 = 30\\text{ cm}$（满足 $v > 2f$），成倒立、放大的实像，是投影仪（幻灯机）的成像原理。\n（2）将蜡烛和光屏互换位置后，新物距 $u' = 30\\text{ cm}$，新像距 $v' = 15\\text{ cm}$。因为在光的折射现象中光路是可逆的，光线逆向传播仍会聚在 $35\\text{ cm}$ 处的光屏上，成清晰、倒立、缩小的实像。",
+    "consolidation_tip": "物屏互换秒答：依据“折射光路可逆”一定能再成清晰实像，且原放大实像互换后必变缩小实像！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_PHY_LENS_26",
+    "knowledge_point_codes": [
+      "PHY_8A_05_02"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "EXPRESSION_GAP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1202_001",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "已知 $\\angle AOB$，按如下尺规作图步骤操作：①以点 $O$ 为圆心，适当长为半径作弧，分别交 $OA$ 于点 $M$，交 $OB$ 于点 $N$；②分别以点 $M, N$ 为圆心，大于 $\\frac{1}{2}MN$ 的同样长为半径作弧，两弧在 $\\angle AOB$ 内部交于点 $C$；③作射线 $OC$，并连接 $CM, CN, MN$。则下列说法不正确的是（  ）",
+    "options": [
+      "A. 射线 $OC$ 是 $\\angle AOB$ 的角平分线",
+      "B. $\\triangle CMN$ 是等腰三角形",
+      "C. 直线 $OC$ 是线段 $MN$ 的垂直平分线",
+      "D. $\\triangle OMN$ 一定是等边三角形"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "由作图步骤①知 $OM = ON$，步骤②知 $CM = CN$。又 $OC = OC$，故 $\\triangle OMC \\cong \\triangle ONC\\ (\\text{SSS})$，得 $\\angle MOC = \\angle NOC$，即射线 $OC$ 平分 $\\angle AOB$（A正确）；因 $CM = CN$，故 $\\triangle CMN$ 是等腰三角形（B正确）；因点 $O$ 和点 $C$ 到线段 $MN$ 两端距离均相等（$OM=ON, CM=CN$），故直线 $OC$ 垂直平分线段 $MN$（C正确）；而 $\\angle AOB$ 是任意给定角，度数未必等于 $60^{\\circ}$，因此腰相等的 $\\triangle OMN$ 未必是等边三角形（D不正确）。",
+    "consolidation_tip": "尺规作角平分线本质：由 $OM=ON, CM=CN, OC=OC$ 证 $\\text{SSS}$ 全等；只有当 $\\angle AOB=60^{\\circ}$ 时 $\\triangle OMN$ 才是等边三角形！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1202_26",
+    "knowledge_point_codes": [
+      "MATH_8A_12_02",
+      "MATH_8A_13_02"
+    ],
+    "prone_error_tag_codes": [
+      "MISREAD_CONDITION",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_MATH_1202_002",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "若分式 $\\frac{x^2 - 4}{x - 2}$ 的值为 $0$，则实数 $x$ 的值为（  ）",
+    "options": [
+      "A. $2$",
+      "B. $-2$",
+      "C. $\\pm 2$",
+      "D. $0$"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "分式的值为 $0$ 必须同时满足两个条件：①分子为 $0$：$x^2 - 4 = 0 \\implies x = 2$ 或 $x = -2$；②分母不为 $0$：$x - 2 \\neq 0 \\implies x \\neq 2$。综合①②舍去使分母为 $0$ 的 $x = 2$，得 $x = -2$，选 B。",
+    "consolidation_tip": "分式值为零双保险：先令“分子 $=0$”求根，再代入验证“分母 $\\neq 0$”排伪，绝不能漏验分母！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1202_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_01"
+    ],
+    "prone_error_tag_codes": [
+      "INCOMPLETE_STEPS",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_MATH_1202_003",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "在 $\\triangle ABC$ 中，$AB = AC = 4$，$\\triangle ABC$ 的面积是 $6$，点 $D$ 是底边 $BC$ 的中点，点 $M, N$ 分别是线段 $AD, AB$ 上的动点，则 $BM + MN$ 的最小值是（  ）",
+    "options": [
+      "A. $2$",
+      "B. $3$",
+      "C. $4$",
+      "D. $6$"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "因为 $AB = AC$ 且点 $D$ 是 $BC$ 中点，由等腰三角形“三线合一”知直线 $AD$ 是 $BC$ 的垂直平分线，故点 $B$ 与点 $C$ 关于直线 $AD$ 对称，从而对 $AD$ 上任意动点 $M$ 恒有 $BM = CM$！于是 $BM + MN = CM + MN$。当点 $C, M, N$ 共线且 $CN \\perp AB$ 时，$CM + MN$ 取得最小值，即点 $C$ 到边 $AB$ 的高线长 $h$。由等面积法 $S_{\\triangle ABC} = \\frac{1}{2} AB \\cdot h = 6$，代入 $AB = 4$ 得 $\\frac{1}{2}\\times 4 h = 6 \\implies h = 3$，选 B。",
+    "consolidation_tip": "双动点将军饮马（$BM+MN$ 最小）：先用对称轴把 $BM$ 翻折为 $CM$，再由“点到直线垂线段最短+等面积法 $h=\\frac{2S}{AB}$”秒杀！",
+    "difficulty": 4,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1202_26",
+    "knowledge_point_codes": [
+      "MATH_8A_13_05",
+      "MATH_8A_11_02"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_MATH_1202_004",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "在 $\\triangle ABC$ 中，$\\angle C = 90^{\\circ}$，$AD$ 平分 $\\angle CAB$ 交 $BC$ 于点 $D$。若 $CD = 2$，$AB = 7$，则 $\\triangle ABD$ 的面积为____。",
+    "options": [],
+    "images": [],
+    "answer": "7",
+    "explanation": "过点 $D$ 作 $DE \\perp AB$ 于点 $E$。因为 $AD$ 平分 $\\angle CAB$，且 $DC \\perp AC$（$\\angle C=90^{\\circ}$）、$DE \\perp AB$，由角平分线的性质定理（角平分线上的点到角两边的距离相等）可得 $DE = CD = 2$。故 $S_{\\triangle ABD} = \\frac{1}{2} \\cdot AB \\cdot DE = \\frac{1}{2} \\times 7 \\times 2 = 7$。",
+    "consolidation_tip": "见“角平分线 $+$ 一侧直角”立刻向另一边作垂线！直接把已知直角边长 $CD$ 复制成斜边上的高 $DE$！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1202_26",
+    "knowledge_point_codes": [
+      "MATH_8A_12_02",
+      "MATH_8A_11_02"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK"
+    ]
+  },
+  {
+    "code": "Q_MATH_1202_005",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "某小区准备在一个长为 $(3a + 2b)\\text{ m}$、宽为 $(2a + b)\\text{ m}$ 的长方形草坪内，修建两条宽均为 $a\\text{ m}$ 且分别平行于长和宽的纵横交叉小路，则剩余草坪部分的总面积化简为展开多项式是____$\\text{m}^2$。",
+    "options": [],
+    "images": [],
+    "answer": "2a^2+4ab+2b^2",
+    "explanation": "利用图形平移割补法：将横纵两条宽为 $a$ 的小路分别平移至长方形相邻两侧边缘，剩余草坪恰好拼成一个新长方形，其新长为 $(3a + 2b) - a = 2a + 2b$，新宽为 $(2a + b) - a = a + b$。故草坪总面积 $S = (2a + 2b)(a + b) = 2(a + b)^2 = 2a^2 + 4ab + 2b^2$（若不平移直接减两条路面积，极易忘记加回十字交叉重叠的小正方形 $a^2$！）。",
+    "consolidation_tip": "草坪修十字小路防错：首选“靠边平移法” $(L-w)(W-w)$；若用总面积相减，切勿忘记加回中间重叠块 $w^2$！",
+    "difficulty": 3,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1202_26",
+    "knowledge_point_codes": [
+      "MATH_8A_14_02",
+      "MATH_8A_14_03"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1202_006",
+    "subject": "数学",
+    "question_type": "short_answer",
+    "stem": "在平面直角坐标系 $xOy$ 中，已知格点 $A(-1, 2)$、$B(-3, 1)$，点 $C$ 与点 $A$ 关于 $x$ 轴对称。（1）写出点 $C$ 的坐标，以及 $\\triangle ABC$ 关于 $y$ 轴对称的 $\\triangle A'B'C'$ 各顶点的坐标；（2）若点 $E$ 在格点上（与点 $B$ 不重合），且以 $C, A, E$ 为顶点的三角形与 $\\triangle ABC$ 全等，写出所有满足条件的点 $E$ 的坐标。",
+    "options": [],
+    "images": [],
+    "answer": "（1）C(-1,-2)，A'(1,2)，B'(3,1)，C'(1,-2)；（2）(-3,-1)，(1,1)，(1,-1)",
+    "explanation": "（1）关于 $x$ 轴对称横坐标不变、纵坐标互为相反数，故 $C(-1, -2)$；关于 $y$ 轴对称纵坐标不变、横坐标互为相反数，故 $A'(1, 2)$，$B'(3, 1)$，$C'(1, -2)$。\n（2）注意题干是文字表述“以 $C, A, E$ 为顶点的三角形与 $\\triangle ABC$ 全等”，对应顶点顺序未固定！公共边 $AC$ 在竖直直线 $x = -1$ 上（长为 $4$，中点为 $(-1, 0)$），点 $B(-3, 1)$ 在直线 $x = -1$ 左侧 $2$ 个单位、距离 $A$ 竖直向下 $1$ 个单位处。利用公共边 $AC$ 所在直线 $x = -1$ 及其垂直平分线 $y = 0$（$x$ 轴）进行对称变换，共有 4 个全等位置 $(-1\\pm 2, \\pm 1)$：除去点 $B(-3, 1)$ 本身外，其余 3 个满足条件的格点坐标分别为：关于 $x$ 轴对称的 $E_1(-3, -1)$、关于直线 $AC(x=-1)$ 对称的 $E_2(1, 1)$、以及同时对称的 $E_3(1, -1)$。",
+    "consolidation_tip": "公共边 $AC$ 找全等第 3 顶点：绕“$AC$ 所在直线”和“$AC$ 的中垂线”双轴对称共有 4 个位置，扣掉原顶点 $B$ 必有 3 个解！",
+    "difficulty": 4,
+    "score": 5,
+    "paper_code": "PAPER_MATH_1202_26",
+    "knowledge_point_codes": [
+      "MATH_8A_13_01",
+      "MATH_8A_12_04"
+    ],
+    "prone_error_tag_codes": [
+      "INCOMPLETE_STEPS",
+      "MISREAD_CONDITION"
+    ]
+  },
+  {
+    "code": "Q_MATH_1202_007",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "【附加新定义：相关分式】若 $P$ 和 $Q$ 是关于 $x$ 的两个分式，且 $P - Q = k$（$k$ 是整数），则称 $Q$ 是 $P$ 的“$k$ 相关分式”。已知 $P = \\frac{A}{x - 1}$（$A$ 是关于 $x$ 的整式），$Q = \\frac{3 - x}{x - 1}$，若 $Q$ 是 $P$ 的“$2$ 相关分式”，则整式 $A =$____。",
+    "options": [],
+    "images": [],
+    "answer": "x+1",
+    "explanation": "紧扣新定义关系式 $P - Q = 2$（注意谁减谁：$Q$ 是 $P$ 的 $k$ 相关分式即 $P - Q = k$）：\n$\\frac{A}{x - 1} - \\frac{3 - x}{x - 1} = 2 \\implies \\frac{A - (3 - x)}{x - 1} = 2 \\implies A - 3 + x = 2(x - 1) = 2x - 2$，移项解得 $A = 2x - 2 - x + 3 = x + 1$。",
+    "consolidation_tip": "新定义分式题两防：①先核对定义中“$P-Q=k$”还是“$Q-P=k$”；②同分母相减时分子 $(3-x)$ 整体加括号防漏变号！",
+    "difficulty": 3,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1202_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_02"
+    ],
+    "prone_error_tag_codes": [
+      "MISREAD_CONDITION",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1209_001",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "在下列四类常见三角形中，一定是轴对称图形的是（  ）",
+    "options": [
+      "A. 锐角三角形",
+      "B. 直角三角形",
+      "C. 钝角三角形",
+      "D. 等腰三角形"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "一般的锐角三角形、直角三角形、钝角三角形三边互不相等时均不是轴对称图形；而任意等腰三角形沿顶角平分线（底边上的高和中线）所在直线对折，左右两部分完全重合，故等腰三角形一定是轴对称图形（至少有 1 条对称轴，等边三角形有 3 条对称轴）。",
+    "consolidation_tip": "轴对称三角形辨识：只有“等腰三角形”（含等边三角形）必是轴对称图形，对称轴是底边中垂线（直线）！",
+    "difficulty": 1,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1209_26",
+    "knowledge_point_codes": [
+      "MATH_8A_13_01",
+      "MATH_8A_13_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_MATH_1209_002",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "已知点 $E, H, G, N$ 依次在同一条直线上，$HM \\parallel FG$（且点 $F, M$ 在直线 $EN$ 异侧或同侧使 $\\angle FGE = \\angle MHN$），$EH = GN$。添加下列哪一个条件，仍不能判定 $\\triangle EFG \\cong \\triangle NMH$？（  ）",
+    "options": [
+      "A. $EF = NM$",
+      "B. $FG = HM$",
+      "C. $\\angle F = \\angle M$",
+      "D. $\\angle E = \\angle N$"
+    ],
+    "images": [],
+    "answer": "A",
+    "explanation": "先挖掘题干已有全等要素：①由 $EH = GN$ 两边同加公共线段 $HG$ 得 $EG = NH$（一组边）；②由 $HM \\parallel FG$ 得 $\\angle FGE = \\angle MHN$（一组角）。\n添加 B（$FG=HM$）构成 $\\text{SAS}$ 全等；添加 C（$\\angle F=\\angle M$）构成 $\\text{AAS}$ 全等；添加 D（$\\angle E=\\angle N$）构成 $\\text{ASA}$ 全等；\n唯独添加 A（$EF=NM$）与已有条件组成“两边及其中一边的对角分别相等（$\\text{SSA}$）”，$\\text{SSA}$ 不能判定一般三角形全等！选 A。",
+    "consolidation_tip": "全等添条件铁律：已知“一边一角”，添夹角的另一边用 $\\text{SAS}$，添任一角用 $\\text{ASA/AAS}$，绝不能添对边凑 $\\text{SSA}$！",
+    "difficulty": 3,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1209_26",
+    "knowledge_point_codes": [
+      "MATH_8A_12_01"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "MISREAD_CONDITION"
+    ]
+  },
+  {
+    "code": "Q_MATH_1209_003",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "如果一个等腰三角形有一个内角是 $40^{\\circ}$，那么它的顶角度数是（  ）",
+    "options": [
+      "A. $40^{\\circ}$",
+      "B. $100^{\\circ}$",
+      "C. $140^{\\circ}$",
+      "D. $40^{\\circ}$ 或 $100^{\\circ}$"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "无图等腰三角形内角为锐角（$40^{\\circ} < 90^{\\circ}$）时必须分两类讨论：\n①当 $40^{\\circ}$ 角是顶角时，顶角即为 $40^{\\circ}$（两底角均为 $70^{\\circ}$）；\n②当 $40^{\\circ}$ 角是底角时，另一底角也是 $40^{\\circ}$，顶角 $= 180^{\\circ} - 40^{\\circ} - 40^{\\circ} = 100^{\\circ}$。\n两种情况均满足三角形内角和，故顶角为 $40^{\\circ}$ 或 $100^{\\circ}$，选 D。",
+    "consolidation_tip": "等腰知一角分类口诀：给钝角/直角只能当顶角（唯一解）；给锐角既可当顶角也可当底角（双解防漏）！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1209_26",
+    "knowledge_point_codes": [
+      "MATH_8A_13_03",
+      "MATH_8A_11_03"
+    ],
+    "prone_error_tag_codes": [
+      "INCOMPLETE_STEPS"
+    ]
+  },
+  {
+    "code": "Q_MATH_1209_004",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "下列各式从左到右的因式分解中，完全正确的是（  ）",
+    "options": [
+      "A. $x^2y - xy^2 + xy = xy(x - y)$",
+      "B. $x^2 + y^2 = (x + y)(x - y)$",
+      "C. $4x^2 - 4xy + y^2 = (2x - y)^2$",
+      "D. $x^2 + x - 12 = (x + 3)(x - 4)$"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "A项提取公因式 $xy$ 后第三项被整提，括号内漏写了“$+1$”，正确结果应为 $xy(x - y + 1)$（A错）；B项平方和 $x^2+y^2$ 在实数范围内不能分解，$(x+y)(x-y)=x^2-y^2$（B错）；C项符合完全平方公式 $(2x)^2 - 2\\cdot 2x\\cdot y + y^2 = (2x - y)^2$（C正确）；D项十字相乘一次项系数为 $+1$，应分解为 $(x + 4)(x - 3)$，$(x+3)(x-4)=x^2-x-12$（D符号反了）。",
+    "consolidation_tip": "因式分解验算神器：选定答案后花 3 秒从右往左展开一遍，漏项“$+1$”和十字相乘正负号错误立现原形！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1209_26",
+    "knowledge_point_codes": [
+      "MATH_8A_14_04"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1209_005",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "已知 $2x + 3y - 1 = 0$，则代数式 $4^x \\cdot 8^y$ 的值为（  ）",
+    "options": [
+      "A. $1$",
+      "B. $2$",
+      "C. $4$",
+      "D. $8$"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "观察底数 $4 = 2^2$，$8 = 2^3$，可统一化为以 $2$ 为底数的幂：由 $2x + 3y - 1 = 0$ 得 $2x + 3y = 1$；故 $4^x \\cdot 8^y = (2^2)^x \\cdot (2^3)^y = 2^{2x} \\cdot 2^{3y} = 2^{2x + 3y} = 2^1 = 2$，选 B。",
+    "consolidation_tip": "见 $4^x, 8^y$（或 $9^m, 27^n$）条件求值：无需分别求 $x, y$，直接化为同底数 $2$（或 $3$）的幂整体代入指数！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1209_26",
+    "knowledge_point_codes": [
+      "MATH_8A_14_01"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_MATH_1209_006",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "若一个多边形的内角和是 $720^{\\circ}$，则这个多边形的边数是____。",
+    "options": [],
+    "images": [],
+    "answer": "6",
+    "explanation": "设这个多边形的边数为 $n$。由多边形内角和公式 $(n - 2)\\times 180^{\\circ} = 720^{\\circ}$，两边同除以 $180^{\\circ}$ 得 $n - 2 = 4$，解得 $n = 6$（六边形）。",
+    "consolidation_tip": "多边形内角和反求边数：$n = \\frac{\\text{内角和}}{180^{\\circ}} + 2$，除完 $180^{\\circ}$ 后千万别忘记“$+2$”！",
+    "difficulty": 1,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1209_26",
+    "knowledge_point_codes": [
+      "MATH_8A_11_04"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_MATH_1209_007",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "如图所示，在 $\\triangle ABC$ 中，$\\angle B = 30^{\\circ}$，边 $BC$ 的垂直平分线交 $AB$ 于点 $E$，垂足为 $D$，连接 $CE$。若 $ED = 5$，则线段 $CE$ 的长为____。",
+    "options": [],
+    "images": [
+      "/uploads/exam_media/math_1209_q13_perp30.png"
+    ],
+    "answer": "10",
+    "explanation": "因为 $DE$ 是 $BC$ 的垂直平分线，所以 $DE \\perp BC$（$\\angle BDE = 90^{\\circ}$）且 $CE = BE$。在 $\\text{Rt}\\triangle BDE$ 中，$\\angle B = 30^{\\circ}$，$30^{\\circ}$ 角所对的直角边 $ED$ 等于斜边 $BE$ 的一半，故 $BE = 2 ED = 2\\times 5 = 10$，从而 $CE = BE = 10$。",
+    "consolidation_tip": "组合拳模型：先用“$30^{\\circ}$ 直角三角形斜边是短直角边 2 倍”得 $BE=10$，再用“垂直平分线性质”转出 $CE=BE=10$！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1209_26",
+    "knowledge_point_codes": [
+      "MATH_8A_13_02",
+      "MATH_8A_13_04"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_MATH_1209_008",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "如图所示，在平面直角坐标系中，点 $A, B$ 的坐标分别为 $(1, 4)$ 和 $(3, 0)$，点 $C$ 是 $y$ 轴上的一个动点。当 $AC + BC$ 取得最小值时，点 $C$ 的坐标为____。",
+    "options": [],
+    "images": [
+      "/uploads/exam_media/math_1209_q14_coord_min.png"
+    ],
+    "answer": "(0,3)",
+    "explanation": "动点 $C$ 在 $y$ 轴上，作定点 $A(1, 4)$ 关于 $y$ 轴的对称点 $A'(-1, 4)$，则对 $y$ 轴上任意点 $C$ 恒有 $CA = CA'$。连接 $A'B$ 交 $y$ 轴于点 $C$，此时 $AC + BC = A'C + BC = A'B$ 最小。设直线 $A'B$ 表达式（或利用相似/网格比例）：从 $A'(-1, 4)$ 到 $B(3, 0)$ 横坐标增加 $4$、纵坐标减少 $4$（每右移 $1$ 单位则下移 $1$ 单位），故从 $x = -1$ 右移 $1$ 单位到 $y$ 轴（$x = 0$）时，纵坐标为 $4 - 1 = 3$，即点 $C$ 坐标为 $(0, 3)$。",
+    "consolidation_tip": "坐标轴将军饮马：动点在 $y$ 轴就作“关于 $y$ 轴的对称点 $(-x, y)$”，再连异侧线段找与 $y$ 轴交点！",
+    "difficulty": 3,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1209_26",
+    "knowledge_point_codes": [
+      "MATH_8A_13_05",
+      "MATH_8A_13_01"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1209_009",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "计算：$|-3| + (\\pi - 7)^0 - \\left(\\frac{1}{3}\\right)^{-2} - (-1)^3 =$____。",
+    "options": [],
+    "images": [],
+    "answer": "-4",
+    "explanation": "逐项计算各幂与绝对值：$|-3| = 3$；因为 $\\pi - 7 \\neq 0$，所以 $(\\pi - 7)^0 = 1$；负整数指数幂 $\\left(\\frac{1}{3}\\right)^{-2} = 3^2 = 9$；$(-1)^3 = -1$。代入原式得：$3 + 1 - 9 - (-1) = 4 - 9 + 1 = -4$。",
+    "consolidation_tip": "实数混合四防：非零数的 $0$ 次幂恒为 $1$；$(\\frac{1}{a})^{-p} = a^p$（取倒数去负号）；注意“$-(-1)^3 = +1$”双重负号！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1209_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_01"
+    ],
+    "prone_error_tag_codes": [
+      "CALCULATION_SLIP",
+      "FORMULA_MISUSE",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_MATH_1209_010",
+    "subject": "数学",
+    "question_type": "short_answer",
+    "stem": "如图所示，在 $\\triangle ABC$ 与 $\\triangle DCB$ 中，对角线 $AC$ 与 $BD$ 相交于点 $E$，已知 $AB = DC$，$\\angle ABC = \\angle DCB$。求证：$EB = EC$。",
+    "options": [],
+    "images": [
+      "/uploads/exam_media/math_1209_q19_cong.png"
+    ],
+    "answer": "见解析（先由 SAS 证 △ABC≌△DCB 得 ∠ACB=∠DBC，再由等角对等边证得 EB=EC）",
+    "explanation": "证明：在 $\\triangle ABC$ 和 $\\triangle DCB$ 中，\n$\\begin{cases} AB = DC \\\\ \\angle ABC = \\angle DCB \\\\ BC = CB\\text{（公共边）} \\end{cases}$\n$\\therefore \\triangle ABC \\cong \\triangle DCB\\ (\\text{SAS})$。\n$\\therefore \\angle ACB = \\angle DBC$（全等三角形的对应角相等），即 $\\angle ECB = \\angle EBC$。\n在 $\\triangle EBC$ 中，由“等角对等边”可得 $EB = EC$。\n（注：切勿直接证 $\\triangle ABE \\cong \\triangle DCE$，虽然对顶角 $\\angle AEB=\\angle DEC$ 且 $AB=DC$，但起初并没有另一组角相等，必须先利用公共边 $BC$ 证大三角形全等！）",
+    "consolidation_tip": "蝴蝶形无平行线时：别急着证左右小蝴蝶全等，先抓底边公共边 $BC$ 用 $\\text{SAS}$ 证两大三角形全等导角！",
+    "difficulty": 3,
+    "score": 5,
+    "paper_code": "PAPER_MATH_1209_26",
+    "knowledge_point_codes": [
+      "MATH_8A_12_01",
+      "MATH_8A_13_03"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "EXPRESSION_GAP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1209_011",
+    "subject": "数学",
+    "question_type": "short_answer",
+    "stem": "已知 $\\frac{x}{y} = 3$，先化简再求代数式 $\\left(1 - \\frac{y^2}{x^2 - 2xy + y^2}\\right) \\cdot \\frac{x - y}{x}$ 的值。",
+    "options": [],
+    "images": [],
+    "answer": "化简结果为 (x-2y)/(x-y)，求值结果为 1/2",
+    "explanation": "解：原式 $= \\left[1 - \\frac{y^2}{(x - y)^2}\\right] \\cdot \\frac{x - y}{x}$\n$= \\frac{(x - y)^2 - y^2}{(x - y)^2} \\cdot \\frac{x - y}{x}$\n$= \\frac{x^2 - 2xy}{(x - y)^2} \\cdot \\frac{x - y}{x}$\n$= \\frac{x(x - 2y)}{(x - y)^2} \\cdot \\frac{x - y}{x} = \\frac{x - 2y}{x - y}$。\n由 $\\frac{x}{y} = 3$ 知 $x = 3y\\ (y \\neq 0)$，代入化简式得：$\\frac{3y - 2y}{3y - y} = \\frac{y}{2y} = \\frac{1}{2}$。",
+    "consolidation_tip": "已知比值 $\\frac{x}{y}=k$ 求齐次分式值：先通分因式分解彻底约分，再用“设 $x=3y$ 消元法”代入一步约掉 $y$！",
+    "difficulty": 3,
+    "score": 5,
+    "paper_code": "PAPER_MATH_1209_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_02"
+    ],
+    "prone_error_tag_codes": [
+      "CALCULATION_SLIP",
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_MATH_1209_012",
+    "subject": "数学",
+    "question_type": "short_answer",
+    "stem": "某品牌油电混合动力汽车既可完全用油行驶，也可完全用电行驶。该车从甲地行驶到乙地：若完全用油行驶总费用为 $70$ 元；若完全用电行驶总费用为 $20$ 元。已知完全用油行驶每千米的费用比完全用电行驶每千米的费用多 $0.5$ 元。（1）求完全用电行驶每千米的费用是多少元？（2）某司机采用油电混合方式从甲地驶往乙地，若要求总费用不超过 $50$ 元，则至少需要完全用电行驶多少千米？",
+    "options": [],
+    "images": [],
+    "answer": "（1）0.2 元/千米；（2）至少需要完全用电行驶 40 千米",
+    "explanation": "解：（1）设完全用电行驶每千米的费用为 $x$ 元，则完全用油每千米费用为 $(x + 0.5)$ 元。根据甲、乙两地总路程相等列分式方程：\n$\\frac{70}{x + 0.5} = \\frac{20}{x}$\n方程两边同乘 $x(x + 0.5)$ 得：$70x = 20(x + 0.5)$，解得 $50x = 10 \\implies x = 0.2$。\n检验：当 $x = 0.2$ 时，$x(x + 0.5) = 0.14 \\neq 0$，是原分式方程的解。故完全用电每千米费用为 $0.2$ 元。\n（2）由（1）知完全用油每千米 $0.7$ 元，甲、乙两地总路程为 $\\frac{20}{0.2} = 100\\text{ km}$。设完全用电行驶 $m\\text{ km}$，则用油行驶 $(100 - m)\\text{ km}$，列不等式：\n$0.2m + 0.7(100 - m) \\le 50 \\implies 70 - 0.5m \\le 50 \\implies 0.5m \\ge 20 \\implies m \\ge 40$。\n答：至少需要完全用电行驶 $40$ 千米。",
+    "consolidation_tip": "分式方程应用题标准动作：列式解出未知数后**必须写“检验”一行**，否则北京期末阅卷必扣 1 分步骤分！",
+    "difficulty": 3,
+    "score": 6,
+    "paper_code": "PAPER_MATH_1209_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_03"
+    ],
+    "prone_error_tag_codes": [
+      "INCOMPLETE_STEPS",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1209_013",
+    "subject": "数学",
+    "question_type": "short_answer",
+    "stem": "如图所示，从边长为 $a$ 的大正方形中剪掉一个边长为 $b$ 的小正方形（图1），然后将剩余阴影部分拼成一个长方形（图2）。（1）写出图1到图2能验证的乘法公式等式；（2）应用该公式简便计算：$2024^2 - 2023\\times 2025$；（3）应用该公式计算：$9\\times (10 + 1)(10^2 + 1)(10^4 + 1)(10^8 + 1)(10^{16} + 1) - 10^{32}$。",
+    "options": [],
+    "images": [
+      "/uploads/exam_media/math_1209_q23_sqdiff.png"
+    ],
+    "answer": "（1）a²-b²=(a+b)(a-b)；（2）1；（3）-1",
+    "explanation": "（1）图1阴影面积为 $a^2 - b^2$，图2长方形长为 $(a+b)$、宽为 $(a-b)$，故验证等式为 $a^2 - b^2 = (a + b)(a - b)$。\n（2）$2024^2 - 2023\\times 2025 = 2024^2 - (2024 - 1)(2024 + 1) = 2024^2 - (2024^2 - 1) = 1$。\n（3）破题关键是将首项系数 $9$ 改写为 $(10 - 1)$ 触发“多米诺连锁平方差”：\n原式 $= (10 - 1)(10 + 1)(10^2 + 1)(10^4 + 1)(10^8 + 1)(10^{16} + 1) - 10^{32}$\n$= (10^2 - 1)(10^2 + 1)(10^4 + 1)(10^8 + 1)(10^{16} + 1) - 10^{32}$\n$= \\cdots = (10^{16} - 1)(10^{16} + 1) - 10^{32} = (10^{32} - 1) - 10^{32} = -1$。",
+    "consolidation_tip": "连锁平方差引信技巧：见 $(x+1)(x^2+1)(x^4+1)\\cdots$，立刻凑或把前面数字拆成“$(x-1)$”一路连锁消到底！",
+    "difficulty": 4,
+    "score": 6,
+    "paper_code": "PAPER_MATH_1209_26",
+    "knowledge_point_codes": [
+      "MATH_8A_14_03"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1215_001",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "据电影票房平台数据，国产动画电影《哪吒之魔童闹海》观影人次突破 $300000000$，成为中国影史首部观影人次破 $3$ 亿的电影。将 $300000000$ 用科学记数法表示为（  ）",
+    "options": [
+      "A. $3\\times 10^7$",
+      "B. $3\\times 10^8$",
+      "C. $3\\times 10^9$",
+      "D. $30\\times 10^7$"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "科学记数法形式为 $a\\times 10^n$（其中 $1 \\le |a| < 10$，$n$ 为整数）。$300000000$ 共 $9$ 位整数，$a = 3$，$n = 9 - 1 = 8$，故表示为 $3\\times 10^8$（$1$ 亿 $= 10^8$），选 B。",
+    "consolidation_tip": "大数科学记数法锚点：$1$ 万 $= 10^4$，$1$ 亿 $= 10^8$，系数 $a$ 必须满足 $1 \\le |a| < 10$！",
+    "difficulty": 1,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1215_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_01"
+    ],
+    "prone_error_tag_codes": [
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1215_002",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "若 $3 \\times 3^{2m} \\times 3^{3m} = 3^{11}$，则 $m$ 的值为（  ）",
+    "options": [
+      "A. $2$",
+      "B. $3$",
+      "C. $4$",
+      "D. $5$"
+    ],
+    "images": [],
+    "answer": "A",
+    "explanation": "注意第一个因数 $3 = 3^1$，指数为 $1$（绝不是 $0$）！由同底数幂乘法法则得：$3^{1 + 2m + 3m} = 3^{11}$，即 $1 + 5m = 11 \\implies 5m = 10 \\implies m = 2$，选 A。",
+    "consolidation_tip": "同底数幂相乘头号陷阱：单独的数字或字母 $a$ 头顶隐含指数“$1$”（$a = a^1$），相加指数时绝不能漏加 $1$！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1215_26",
+    "knowledge_point_codes": [
+      "MATH_8A_14_01"
+    ],
+    "prone_error_tag_codes": [
+      "CALCULATION_SLIP",
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_MATH_1215_003",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "把多项式 $x^3 - 4x$ 分解因式，正确且彻底的结果是（  ）",
+    "options": [
+      "A. $x(x^2 - 4x)$",
+      "B. $x(x + 4)(x - 4)$",
+      "C. $x(x + 2)(x - 2)$",
+      "D. $x(x^2 - 4)$"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "因式分解遵循“一提二套三彻底”：第一步先提取公因式 $x$ 得 $x(x^2 - 4)$（若停在 D 项则因未分解彻底而不得分！）；第二步括号内的 $x^2 - 4 = x^2 - 2^2$ 继续用平方差公式分解为 $(x + 2)(x - 2)$，最终结果为 $x(x + 2)(x - 2)$，选 C。",
+    "consolidation_tip": "因式分解三步检：一提公因式，二套平方差/完全平方，三查每个括号里还有没有二次平方差（停在 $x(x^2-4)$ 必丢分）！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1215_26",
+    "knowledge_point_codes": [
+      "MATH_8A_14_04"
+    ],
+    "prone_error_tag_codes": [
+      "INCOMPLETE_STEPS",
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_MATH_1215_004",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "某农业合作社春耕期间采购了 A、B 两种型号无人驾驶农耕机器。已知每台 A 型机器的进价比每台 B 型机器进价的 $2$ 倍少 $0.7$ 万元；采购相同数量的 A、B 两种型号机器，分别花费了 $21$ 万元和 $12.6$ 万元。若设每台 B 型机器的进价为 $x$ 万元，根据题意可列分式方程为（  ）",
+    "options": [
+      "A. $12.6x = 21(2x - 0.7)$",
+      "B. $\\frac{21}{x} = \\frac{12.6}{2x - 0.7}$",
+      "C. $\\frac{21}{2x - 0.7} = \\frac{12.6}{x}$",
+      "D. $\\frac{21}{x} = 2\\times \\frac{12.6}{x} - 0.7$"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "设每台 B 型机器进价为 $x$ 万元，则每台 A 型机器进价为 $(2x - 0.7)$ 万元。由“数量 $=$ 总花费 $\\div$ 单价”及“采购相同数量”可得：A 型采购数量为 $\\frac{21}{2x - 0.7}$，B 型采购数量为 $\\frac{12.6}{x}$，故列方程为 $\\frac{21}{2x - 0.7} = \\frac{12.6}{x}$，选 C。",
+    "consolidation_tip": "列分式方程对位检验：分子是 A 的总价（$21$），分母就必须是 A 的单价（$2x-0.7$），切勿张冠李戴交叉放错！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1215_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_03"
+    ],
+    "prone_error_tag_codes": [
+      "MISREAD_CONDITION"
+    ]
+  },
+  {
+    "code": "Q_MATH_1215_005",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "要使多项式乘积 $(6x - m)(3x + 1)$ 的展开结果中不含 $x$ 的一次项，则常数 $m$ 的值等于（  ）",
+    "options": [
+      "A. $2$",
+      "B. $3$",
+      "C. $0$",
+      "D. $-2$"
+    ],
+    "images": [],
+    "answer": "A",
+    "explanation": "按多项式乘多项式法则展开并合并同类项：\n$(6x - m)(3x + 1) = 18x^2 + 6x - 3mx - m = 18x^2 + (6 - 3m)x - m$。\n结果中“不含 $x$ 的一次项”即合并后 $x$ 一次项的系数为 $0$：$6 - 3m = 0$，解得 $m = 2$，选 A。",
+    "consolidation_tip": "多项式展开“不含某次项”模板：先展开合并同类项，再令该次项的括号系数等于 $0$（注意带准 $-3m$ 的负号）！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1215_26",
+    "knowledge_point_codes": [
+      "MATH_8A_14_02"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1215_006",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "若把分式 $\\frac{a + b}{3ab}$ 中的 $a$ 和 $b$ 都扩大为原来的 $3$ 倍，则该分式的值（  ）",
+    "options": [
+      "A. 扩大为原来的 $3$ 倍",
+      "B. 扩大为原来的 $9$ 倍",
+      "C. 缩小为原来的 $\\frac{1}{3}$",
+      "D. 保持不变"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "将 $a, b$ 分别替换为 $3a, 3b$ 代入原分式：\n$\\frac{3a + 3b}{3 \\cdot (3a) \\cdot (3b)} = \\frac{3(a + b)}{9 \\cdot 3ab} = \\frac{1}{3} \\cdot \\frac{a + b}{3ab}$。\n可见分子是一次齐次式（扩大 $3$ 倍），分母是二次单项式（扩大 $3\\times 3 = 9$ 倍），约分后整个分式的值缩小为原来的 $\\frac{1}{3}$，选 C。",
+    "consolidation_tip": "分式字母同扩 $k$ 倍防错：别凭感觉猜“不变”！老老实实把 $a\\to 3a, b\\to 3b$ 带括号代进去约分看系数！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1215_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_02"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1215_007",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "下列四个分式中，属于最简分式的是（  ）",
+    "options": [
+      "A. $\\frac{3xy^2}{x^2}$",
+      "B. $\\frac{x^2}{y}$",
+      "C. $\\frac{x - 1}{x^2 - 1}$",
+      "D. $\\frac{x - 1}{1 - x}$"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "分子与分母没有公因式的分式叫最简分式。A项分子分母有公因式 $x$，可约分为 $\\frac{3y^2}{x}$；C项分母 $x^2-1=(x+1)(x-1)$ 与分子有公因式 $(x-1)$，可约分为 $\\frac{1}{x+1}$；D项分母 $1-x = -(x-1)$，约分后等于 $-1$；只有 B 项 $\\frac{x^2}{y}$ 分子分母无任何公因式，是最简分式。",
+    "consolidation_tip": "判最简分式先分解分母：当心平方差 $(x^2-1)$ 与互为相反数 $(x-1)$ 和 $(1-x)$ 都能约分！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1215_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_02"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_MATH_1215_008",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "如图所示，从边长为 $a$ 的大正方形中剪掉一个边长为 $b$ 的小正方形，将剩余阴影部分沿虚线剪开拼成右边的矩形。根据这一图形面积变化过程写出的正确恒等式是（  ）",
+    "options": [
+      "A. $(a - b)^2 = a^2 - 2ab + b^2$",
+      "B. $a(a - b) = a^2 - ab$",
+      "C. $(a - b)^2 = a^2 - b^2$",
+      "D. $a^2 - b^2 = (a + b)(a - b)$"
+    ],
+    "images": [
+      "/uploads/exam_media/math_1215_q15_sqdiff.png"
+    ],
+    "answer": "D",
+    "explanation": "左图阴影部分面积等于大正方形面积减去小正方形面积，即 $a^2 - b^2$；右图拼成的矩形长为 $(a + b)$，宽为 $(a - b)$，面积为 $(a + b)(a - b)$。由剪拼前后面积相等得 $a^2 - b^2 = (a + b)(a - b)$，选 D。",
+    "consolidation_tip": "数形结合验公式：大正方形挖角小正方形拼长方形→必对应平方差公式 $a^2-b^2=(a+b)(a-b)$！",
+    "difficulty": 1,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1215_26",
+    "knowledge_point_codes": [
+      "MATH_8A_14_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_MATH_1215_009",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "若多项式 $x^2 + 2(m + 1)x + 16$ 是一个完全平方式，则实数 $m$ 的值为____。",
+    "options": [],
+    "images": [],
+    "answer": "3或-5",
+    "explanation": "因为首项为 $x^2$，末项为 $16 = 4^2$，所以完全平方式可能是 $(x + 4)^2 = x^2 + 8x + 16$ 或 $(x - 4)^2 = x^2 - 8x + 16$！\n因此中间一次项系数满足 $2(m + 1) = \\pm 8 \\implies m + 1 = \\pm 4$：\n①当 $m + 1 = 4$ 时，$m = 3$；\n②当 $m + 1 = -4$ 时，$m = -5$。\n故 $m$ 的值为 $3$ 或 $-5$（只写 $3$ 漏掉 $-5$ 会直接丢分！）。",
+    "consolidation_tip": "完全平方式求中间项参数警报：$a^2 \\pm 2ab + b^2$ 中间正负皆可，列式必写“$\\pm 2ab$”，必出两个解！",
+    "difficulty": 3,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1215_26",
+    "knowledge_point_codes": [
+      "MATH_8A_14_03"
+    ],
+    "prone_error_tag_codes": [
+      "INCOMPLETE_STEPS",
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_MATH_1215_010",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "已知 $x + y = 8$，$xy = 15$，则代数式 $x^2y + xy^2$ 的值为____。",
+    "options": [],
+    "images": [],
+    "answer": "120",
+    "explanation": "无需解方程求 $x, y$，直接对所求式提取公因式 $xy$：$x^2y + xy^2 = xy(x + y)$。将 $xy = 15$、$x + y = 8$ 整体代入得 $15 \\times 8 = 120$。",
+    "consolidation_tip": "已知 $x+y$ 与 $xy$ 求对称式：先提公因式或配方转化为 $(x+y)$ 与 $xy$ 的组合，整体代入快准稳！",
+    "difficulty": 1,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1215_26",
+    "knowledge_point_codes": [
+      "MATH_8A_14_04"
+    ],
+    "prone_error_tag_codes": [
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1215_011",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "如果实数 $a$ 满足 $|2020 - a| + \\sqrt{a - 2021} = a$，那么代数式 $a - 2020^2$ 的值是____。",
+    "options": [],
+    "images": [],
+    "answer": "2021",
+    "explanation": "破题关键是挖掘二次根式的隐含定义域！因为 $\\sqrt{a - 2021}$ 在实数范围内有意义，所以被开方数 $a - 2021 \\ge 0 \\implies a \\ge 2021$。由此可知 $2020 - a < 0$，去绝对值号得 $|2020 - a| = a - 2020$！\n代入原方程：$(a - 2020) + \\sqrt{a - 2021} = a$，两边消去 $a$ 得 $\\sqrt{a - 2021} = 2020$，两边平方得 $a - 2021 = 2020^2$，移项即得 $a - 2020^2 = 2021$！",
+    "consolidation_tip": "绝对值与二次根式同框：第一步必先由“根号内 $\\ge 0$”锁死字母范围，直接脱掉绝对值外衣消元！",
+    "difficulty": 4,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1215_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_04"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "INCOMPLETE_STEPS"
+    ]
+  },
+  {
+    "code": "Q_MATH_1215_012",
+    "subject": "数学",
+    "question_type": "short_answer",
+    "stem": "解分式方程：$\\frac{1}{x - 2} + 3 = \\frac{1 - x}{2 - x}$。",
+    "options": [],
+    "images": [],
+    "answer": "原分式方程无解（x=2 是增根）",
+    "explanation": "解：先将右端分母 $(2 - x)$ 变形为 $-(x - 2)$：$\\frac{1}{x - 2} + 3 = \\frac{x - 1}{x - 2}$。\n方程两边同乘最简公分母 $(x - 2)$ 去分母（注意常数项 $3$ 必须同乘 $(x-2)$！）：\n$1 + 3(x - 2) = x - 1$\n去括号得：$1 + 3x - 6 = x - 1 \\implies 2x = 4 \\implies x = 2$。\n检验：当 $x = 2$ 时，最简公分母 $x - 2 = 2 - 2 = 0$，因此 $x = 2$ 是增根，应舍去！\n所以原分式方程无解。",
+    "consolidation_tip": "本题浓缩分式方程三大生死关：①$\\frac{1-x}{2-x}=\\frac{x-1}{x-2}$ 变号；②常数 $+3$ 勿忘乘公分母；③算出 $x=2$ 必验分母 $=0$ 判“无解”！",
+    "difficulty": 3,
+    "score": 5,
+    "paper_code": "PAPER_MATH_1215_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_03"
+    ],
+    "prone_error_tag_codes": [
+      "INCOMPLETE_STEPS",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1216_001",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "下列每组数分别表示三根木棒的长度，将它们首尾顺次连接后，能够摆成三角形的一组是（  ）",
+    "options": [
+      "A. $1,\\ 2,\\ 1$",
+      "B. $1,\\ 2,\\ 2$",
+      "C. $1,\\ 2,\\ 3$",
+      "D. $1,\\ 2,\\ 4$"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "判定三条线段能否组成三角形，只需检验“较短两边之和是否严格大于最长边”：A项 $1 + 1 = 2$（不能）；B项较短两边 $1 + 2 = 3 > 2$（能组成等腰三角形！）；C项 $1 + 2 = 3$（不能）；D项 $1 + 2 = 3 < 4$（不能）。故选 B。",
+    "consolidation_tip": "三边关系快检法：挑出最短两根相加，必须**严格大于**（$>$，等于也不行！）最长那根才能围成三角形！",
+    "difficulty": 1,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1216_26",
+    "knowledge_point_codes": [
+      "MATH_8A_11_01"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_MATH_1216_002",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "下列分式变形中，恒成立且正确的是（  ）",
+    "options": [
+      "A. $\\frac{b}{a} = \\frac{b + 1}{a + 1}$",
+      "B. $\\frac{a + 2b}{b} = a + 2$",
+      "C. $\\frac{b}{a} = \\frac{b^2}{a^2}$",
+      "D. $\\frac{b}{a} = \\frac{ab}{a^2}$"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "A项分子分母同加常数 $1$ 不符合分式基本性质（如 $\\frac{1}{2}\\neq\\frac{2}{3}$，A错）；B项约分不能只约分子中的某一项，$\\frac{a+2b}{b}=\\frac{a}{b}+2\\neq a+2$（B错）；C项当 $b=0$ 时成立，但当 $b=-1, a=1$ 时左式为 $-1$、右式为 $+1$，分子分母同平方会改变符号和数值（C错）；D项左式 $\\frac{b}{a}$ 已隐含分母 $a \\neq 0$，根据分式基本性质分子分母同乘不为 $0$ 的 $a$ 得 $\\frac{ab}{a^2}$，恒成立（D正确）。",
+    "consolidation_tip": "分式性质避坑：同加减常数必错，只约多项式某一项必错，同平方必错；左式分母已有 $a$ 则天然隐含 $a\\neq 0$ 可同乘 $a$！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1216_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_02"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_MATH_1216_003",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "“破晓”是我国复旦大学科研团队研制的超高速皮秒闪存器件，其擦写速度提升至 $400$ 皮秒，实现了亚纳秒级操作。已知 $1$ 皮秒等于 $1\\times 10^{-12}$ 秒，那么 $400$ 皮秒用科学记数法表示为（  ）",
+    "options": [
+      "A. $4\\times 10^{-10}$ 秒",
+      "B. $4\\times 10^{-11}$ 秒",
+      "C. $4\\times 10^{-12}$ 秒",
+      "D. $4\\times 10^{-14}$ 秒"
+    ],
+    "images": [],
+    "answer": "A",
+    "explanation": "$400$ 皮秒 $= 400 \\times 10^{-12}$ 秒 $= (4 \\times 10^2) \\times 10^{-12}$ 秒 $= 4 \\times 10^{2 + (-12)}$ 秒 $= 4 \\times 10^{-10}$ 秒！极易在指数加减时把 $-12 + 2$ 误算成 $-14$（选错 D），务必小心负指数移动方向！",
+    "consolidation_tip": "负指数科学记数法防反口诀：系数缩小 $10^2$ 倍（$400\\to 4$），幂指数就要增大 $+2$（$-12+2=-10$，绝不是 $-14$）！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1216_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_01",
+      "MATH_8A_14_01"
+    ],
+    "prone_error_tag_codes": [
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1216_004",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "如图所示，在 $\\triangle ABC$ 中，$AB = BC$。将两个完全一样的直角三角板按图示方式摆放，使它们一组较短的直角边分别贴在 $AB, BC$ 上，且这组短直角边所对的锐角顶点恰好重合于点 $P$，作射线 $BP$ 交 $AC$ 于点 $D$。则下列结论错误的是（  ）",
+    "options": [
+      "A. $AB = 2AD$",
+      "B. $AD = DC$",
+      "C. $\\angle ABD = \\angle CBD$",
+      "D. $\\angle BDA = 90^{\\circ}$"
+    ],
+    "images": [
+      "/uploads/exam_media/math_1216_q6_triangles.png"
+    ],
+    "answer": "A",
+    "explanation": "设两块相同三角板较短直角边分别落在 $AB$ 的点 $E$ 处和 $BC$ 的点 $F$ 处，则 $\\angle PEB = \\angle PFB = 90^{\\circ}$，且两块相同三角板的另一直角边相等即 $PE = PF$。在 $\\text{Rt}\\triangle PEB$ 与 $\\text{Rt}\\triangle PFB$ 中，斜边 $BP = BP$，直角边 $PE = PF$，由 $\\text{HL}$（或角平分线判定定理：到角两边距离相等的点在角平分线上）得 $BP$ 平分 $\\angle ABC$，即 $\\angle ABD = \\angle CBD$（C正确）。又在等腰 $\\triangle ABC$ 中 $AB = BC$，由等腰三角形“三线合一”知顶角平分线 $BD$ 同时是底边 $AC$ 上的中线和高，故 $AD = DC$ 且 $\\angle BDA = 90^{\\circ}$（B、D均正确）。而 $\\angle ABC$ 未必是 $60^{\\circ}$，$\\angle A$ 未必是 $60^{\\circ}$，故 $AB = 2AD$ 不一定成立（A错误）。",
+    "consolidation_tip": "双同三角板顶角重合于 $P$ → 到两边垂线段相等 → 射线 $BP$ 必是角平分线，遇等腰三角形立即触发“三线合一”！",
+    "difficulty": 3,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1216_26",
+    "knowledge_point_codes": [
+      "MATH_8A_12_02",
+      "MATH_8A_13_03"
+    ],
+    "prone_error_tag_codes": [
+      "MISREAD_CONDITION",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_MATH_1216_005",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "《四元玉鉴》是我国元代著名数学专著，书中记载：“今有绫、罗共三丈，各值钱八百九十六文。只云绫、罗各一尺共值钱一百二十文。问绫、罗尺价各几何？”译文：现有绫布和罗布总长共 $3$ 丈（$1$ 丈 $= 10$ 尺），绫布与罗布分别全部售出后均收入 $896$ 文；绫布和罗布各售出一尺共收入 $120$ 文。若设绫布长 $x$ 尺，根据题意可列分式方程为（  ）",
+    "options": [
+      "A. $\\frac{896}{30 - x} - 120 = \\frac{896}{x}$",
+      "B. $120 - \\frac{896}{x} = \\frac{896}{30 - x}$",
+      "C. $120 + \\frac{896}{x} = \\frac{896}{30 + x}$",
+      "D. $\\frac{896}{x} = \\frac{896}{30 - x} + 120$"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "总长 $3$ 丈 $= 30$ 尺，设绫布长 $x$ 尺，则罗布长 $(30 - x)$ 尺。因为两者全部售出均得 $896$ 文，所以绫布每尺单价为 $\\frac{896}{x}$ 文，罗布每尺单价为 $\\frac{896}{30 - x}$ 文。由“各一尺共值钱 $120$ 文”得 $\\frac{896}{x} + \\frac{896}{30 - x} = 120$，移项变形即为 $120 - \\frac{896}{x} = \\frac{896}{30 - x}$，选 B。",
+    "consolidation_tip": "古算分式题两步：①先换算古制单位（$3$ 丈 $=30$ 尺）；②列完主等式 $A+B=120$ 后注意对比选项中的移项等价变形！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1216_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_03"
+    ],
+    "prone_error_tag_codes": [
+      "MISREAD_CONDITION",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1216_006",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "如图所示，在 $\\triangle ABC$ 中，$\\angle ACB = 90^{\\circ}$，$CD$ 是斜边 $AB$ 上的高，$\\angle A = 30^{\\circ}$，则斜边 $AB$ 与线段 $BD$ 的数量关系是 $AB =$____$BD$（填数字倍数）。",
+    "options": [],
+    "images": [
+      "/uploads/exam_media/math_1216_q12_rt30.png"
+    ],
+    "answer": "4",
+    "explanation": "两次连续应用“含 $30^{\\circ}$ 角的直角三角形性质”：\n①在 $\\text{Rt}\\triangle ABC$ 中，$\\angle ACB = 90^{\\circ}$，$\\angle A = 30^{\\circ}$，故 $BC = \\frac{1}{2}AB$，且 $\\angle B = 60^{\\circ}$；\n②在 $\\text{Rt}\\triangle BCD$ 中，$\\angle BDC = 90^{\\circ}$，$\\angle B = 60^{\\circ}$，故 $\\angle BCD = 30^{\\circ}$，从而 $BD = \\frac{1}{2}BC = \\frac{1}{4}AB$，即 $AB = 4BD$（顺便可知 $AD = 3BD$）。",
+    "consolidation_tip": "$30^{\\circ}\\text{-}60^{\\circ}\\text{-}90^{\\circ}$ 直角三角形斜边作高母题结论：$BD : BC : AB = 1 : 2 : 4$，且斜边被高分成 $BD : AD = 1 : 3$！",
+    "difficulty": 2,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1216_26",
+    "knowledge_point_codes": [
+      "MATH_8A_13_04"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_MATH_1216_007",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "如图所示，在等腰 $\\triangle ABC$ 中，$AB = AC$，底边 $BC = 6$，$\\triangle ABC$ 的面积为 $27$。线段 $AB$ 的垂直平分线 $EF$ 分别交 $AB, AC$ 于点 $E, F$。若点 $D$ 为 $BC$ 的中点，点 $G$ 为直线 $EF$ 上的动点，则 $\\triangle BDG$ 周长的最小值为____。",
+    "options": [],
+    "images": [
+      "/uploads/exam_media/math_1216_q15_min_perim.png"
+    ],
+    "answer": "12",
+    "explanation": "$\\triangle BDG$ 的周长 $= BD + BG + DG$。其中 $D$ 是 $BC$ 中点，故定长 $BD = \\frac{1}{2}BC = 3$。连接 $AD, AG$：因为直线 $EF$ 是线段 $AB$ 的垂直平分线，点 $A$ 与点 $B$ 关于 $EF$ 对称，故对 $EF$ 上任意动点 $G$ 恒有 $BG = AG$！\n于是 $BG + DG = AG + DG \\ge AD$（当点 $A, G, D$ 三点共线，即 $G$ 为 $AD$ 与 $EF$ 交点时取等号）。\n又因 $AB = AC$ 且 $D$ 为 $BC$ 中点，由“三线合一”知 $AD \\perp BC$，由面积 $S_{\\triangle ABC} = \\frac{1}{2} BC \\cdot AD = 27$ 得 $\\frac{1}{2}\\times 6 \\cdot AD = 27 \\implies AD = 9$！\n故 $\\triangle BDG$ 周长的最小值为 $BD + AD = 3 + 9 = 12$。",
+    "consolidation_tip": "中垂线动点周长最小模板：①先剥离定边 $BD=3$；②用中垂线性质把 $BG$ 换成 $AG$，令 $AG+DG=AD$（底边高）；③别忘最后加回定边 $BD$！",
+    "difficulty": 4,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1216_26",
+    "knowledge_point_codes": [
+      "MATH_8A_13_05",
+      "MATH_8A_13_02"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "INCOMPLETE_STEPS"
+    ]
+  },
+  {
+    "code": "Q_MATH_1216_008",
+    "subject": "数学",
+    "question_type": "short_answer",
+    "stem": "甲、乙二人在公园健身步道从同一起点同时出发健走至同一终点，全程为 $2$ 公里。设甲“一半路程”以速度 $a$ 行走、“另一半路程”以速度 $b$ 行走，全程用时 $t_1$；乙“一半时间”以速度 $a$ 行走、“另一半时间”以速度 $b$ 行走，全程用时 $t_2$（其中 $a > 0, b > 0$ 且 $a \\neq b$）。（1）用含 $a, b$ 的最简分式表示 $t_1 - t_2$；（2）判断甲、乙谁先到达终点，并说明理由。",
+    "options": [],
+    "images": [],
+    "answer": "（1）(a-b)²/[ab(a+b)]；（2）乙首先到达终点",
+    "explanation": "解：（1）全程 $2$ 公里，甲前 $1$ 公里速度为 $a$、后 $1$ 公里速度为 $b$，故 $t_1 = \\frac{1}{a} + \\frac{1}{b} = \\frac{a + b}{ab}$；\n乙前 $\\frac{t_2}{2}$ 时间速度为 $a$、后 $\\frac{t_2}{2}$ 时间速度为 $b$，由 $\\frac{t_2}{2}a + \\frac{t_2}{2}b = 2$ 解得 $t_2 = \\frac{4}{a + b}$。\n作差通分：$t_1 - t_2 = \\frac{a + b}{ab} - \\frac{4}{a + b} = \\frac{(a + b)^2 - 4ab}{ab(a + b)} = \\frac{a^2 - 2ab + b^2}{ab(a + b)} = \\frac{(a - b)^2}{ab(a + b)}$。\n（2）因为 $a > 0, b > 0$ 且 $a \\neq b$，所以分子 $(a - b)^2 > 0$，分母 $ab(a + b) > 0$，故 $t_1 - t_2 > 0$，即 $t_1 > t_2$。乙所用时间更短，因此乙首先到达终点。",
+    "consolidation_tip": "分式比大小必用“作差通分+配完全平方”：$(a+b)^2 - 4ab = (a-b)^2 > 0$（当 $a\\neq b$ 时，半时平均速度永远快于半程平均速度）！",
+    "difficulty": 4,
+    "score": 5,
+    "paper_code": "PAPER_MATH_1216_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_02",
+      "MATH_8A_14_03"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1216_009",
+    "subject": "数学",
+    "question_type": "short_answer",
+    "stem": "已知 $3x^2 + 3x - 2 = 0$，求代数式 $\\left(x - 1 - \\frac{1}{x - 1}\\right) \\div \\frac{x - 2}{3x^2 - 3}$ 的值。",
+    "options": [],
+    "images": [],
+    "answer": "2",
+    "explanation": "解：先将括号内整式 $(x - 1)$ 通分为 $\\frac{(x - 1)^2}{x - 1}$，并将除式分母因式分解：\n原式 $= \\frac{(x - 1)^2 - 1}{x - 1} \\cdot \\frac{3(x^2 - 1)}{x - 2}$\n$= \\frac{x^2 - 2x + 1 - 1}{x - 1} \\cdot \\frac{3(x + 1)(x - 1)}{x - 2}$\n$= \\frac{x(x - 2)}{x - 1} \\cdot \\frac{3(x + 1)(x - 1)}{x - 2}$\n$= 3x(x + 1) = 3x^2 + 3x$。\n因为 $3x^2 + 3x - 2 = 0$，移项得 $3x^2 + 3x = 2$，所以原代数式的值为 $2$。",
+    "consolidation_tip": "整式减分式通分诀窍：把 $(x-1)$ 看作 $\\frac{(x-1)^2}{x-1}$，化简到底必露出已知方程左边的结构 $3x^2+3x$ 整体替换！",
+    "difficulty": 3,
+    "score": 5,
+    "paper_code": "PAPER_MATH_1216_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_02",
+      "MATH_8A_14_04"
+    ],
+    "prone_error_tag_codes": [
+      "CALCULATION_SLIP",
+      "STRATEGY_BLOCK"
+    ]
+  },
+  {
+    "code": "Q_MATH_1216_010",
+    "subject": "数学",
+    "question_type": "short_answer",
+    "stem": "某农业公司有 A、B 两种型号的无人植保机。资料显示：一台 A 型机比一台 B 型机平均每小时少喷洒 $2$ 公顷农田，且一台 A 型机喷洒 $40$ 公顷农田所用时间与一台 B 型机喷洒 $50$ 公顷农田所用时间相等。公司现接到订单，要求每小时至少喷洒 $175$ 公顷农田。若同时使用 A、B 两种型号的无人植保机各 $10$ 台，能否满足订单需求？请通过计算说明理由。",
+    "options": [],
+    "images": [],
+    "answer": "能满足订单需求（A型每小时8公顷，B型每小时10公顷，各10台每小时共喷洒180公顷≥175公顷）",
+    "explanation": "解：设一台 B 型无人植保机平均每小时喷洒 $x$ 公顷农田，则一台 A 型机平均每小时喷洒 $(x - 2)$ 公顷。依题意列分式方程：\n$\\frac{40}{x - 2} = \\frac{50}{x}$\n方程两边同乘 $x(x - 2)$ 得：$40x = 50(x - 2)$，解得 $10x = 100 \\implies x = 10$。\n检验：当 $x = 10$ 时，$x(x - 2) = 80 \\neq 0$，所以 $x = 10$ 是原分式方程的解。\n则一台 A 型机每小时喷洒 $10 - 2 = 8$ 公顷。\n使用 A、B 各 $10$ 台每小时总喷洒量为：$10\\times 8 + 10\\times 10 = 180$（公顷）。\n因为 $180 > 175$，所以能够满足订单需求。",
+    "consolidation_tip": "决策型应用题三步曲：列分式方程求单机效率 → **写检验** → 算总效率与 $175$ 比大小后明确答“能满足”！",
+    "difficulty": 3,
+    "score": 6,
+    "paper_code": "PAPER_MATH_1216_26",
+    "knowledge_point_codes": [
+      "MATH_8A_15_03"
+    ],
+    "prone_error_tag_codes": [
+      "INCOMPLETE_STEPS",
+      "EXPRESSION_GAP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1216_011",
+    "subject": "数学",
+    "question_type": "short_answer",
+    "stem": "【新定义探究：智慧数】如果一个正整数能表示为两个正整数的平方差，那么称这个正整数为“智慧数”。小明从小到大逐一列举：$3 = 2^2 - 1^2$，$5 = 3^2 - 2^2$，$7 = 4^2 - 3^2$，$8 = 3^2 - 1^2$，$9 = 5^2 - 4^2$，$11 = 6^2 - 5^2$，…… 已知除 $1$ 外所有正奇数都是“智慧数”（$2k+1=(k+1)^2-k^2$）。（1）小明按从小到大列举的第 $8$ 个“智慧数”是多少？（2）证明：除 $4$ 外，所有能被 $4$ 整除的正整数都是“智慧数”；（3）直接写出用含正整数 $k$ 的式子表示除 $1, 2, 4$ 外的其他非“智慧数”。",
+    "options": [],
+    "images": [],
+    "answer": "（1）13；（2）见解析（4(k+1)=(k+2)²-k²）；（3）4k+2（k是正整数）",
+    "explanation": "（1）紧接 $11$（第6个）往后逐个排查正整数：$12 = 4^2 - 2^2 = 16 - 4$，故第 7 个“智慧数”是 $12$（极易漏数偶智慧数 $12$ 而误填 $15$！）；接下来 $13 = 7^2 - 6^2$，故第 8 个“智慧数”是 $13$！\n（2）证明：设除 $4$ 外能被 $4$ 整除的正整数为 $4(k + 1)$（其中 $k$ 是正整数）。\n因为 $(k + 2)^2 - k^2 = (k + 2 + k)(k + 2 - k) = (2k + 2)\\times 2 = 4(k + 1)$，\n又因为 $k$ 是正整数，所以 $k + 2$ 和 $k$ 均为正整数，因此除 $4$ 外所有能被 $4$ 整除的正整数都是“智慧数”。\n（3）因两正整数 $m+n$ 与 $m-n$ 奇偶性必相同，其乘积要么是奇数、要么是 $4$ 的倍数，绝不可能被 $4$ 除余 $2$，故除 $1, 2, 4$ 外的所有非“智慧数”为 $6, 10, 14, \\dots$，通式为 $4k + 2$（$k$ 为正整数）。",
+    "consolidation_tip": "平方差数论规律：两整数和与差同奇同偶→智慧数＝“$\\ge 3$ 的全体奇数”$+$“$\\ge 8$ 的 $4$ 的倍数”；形如 $4k+2$ 的数绝非平方差！",
+    "difficulty": 5,
+    "score": 7,
+    "paper_code": "PAPER_MATH_1216_26",
+    "knowledge_point_codes": [
+      "MATH_8A_14_04",
+      "MATH_8A_14_03"
+    ],
+    "prone_error_tag_codes": [
+      "INCOMPLETE_STEPS",
+      "STRATEGY_BLOCK"
+    ]
+  },
+  {
+    "code": "Q_MATH_1216_012",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "【新定义：阶关联点】在平面直角坐标系 $xOy$ 中，对于点 $P(a, b)$ 和图形 $W$，若图形 $W$ 上存在点 $Q(c, d)$，使得 $\\begin{cases} a = c \\\\ b + d = 2m \\end{cases}$，则称点 $P$ 是图形 $W$ 的“$m$ 阶关联点”。已知点 $B(2, -3)$，若点 $P$ 是点 $B$ 的“$2$ 阶关联点”，则点 $P$ 的坐标为____。",
+    "options": [],
+    "images": [],
+    "answer": "(2,7)",
+    "explanation": "将点 $B(c, d) = (2, -3)$ 及阶数 $m = 2$ 代入“$m$ 阶关联点”定义方程组：\n$\\begin{cases} a = 2 \\\\ b + (-3) = 2\\times 2 = 4 \\end{cases} \\implies \\begin{cases} a = 2 \\\\ b = 7 \\end{cases}$。\n（几何本质：点 $P(a, b)$ 与点 $Q(c, d)$ 横坐标相同、纵坐标中点为 $m$，即关于水平直线 $y = m$ 对称！）故点 $P$ 的坐标为 $(2, 7)$。",
+    "consolidation_tip": "“$b+d=2m$”几何破译：中点纵坐标 $\\frac{b+d}{2}=m$，即图形关于水平直线 $y=m$ 作轴对称！",
+    "difficulty": 3,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1216_26",
+    "knowledge_point_codes": [
+      "MATH_8A_13_01"
+    ],
+    "prone_error_tag_codes": [
+      "CALCULATION_SLIP",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_MATH_1223_006",
+    "subject": "数学",
+    "question_type": "single_choice",
+    "stem": "如图所示，在 $\\triangle ABC$ 中，$AB = AC$，顶角 $\\angle BAC = 45^{\\circ}$，点 $D$ 是底边 $BC$ 的中点，连接 $AD$；过点 $B$ 作 $BE \\perp AC$ 于点 $E$，交 $AD$ 于点 $F$。给出下面四个结论：①$\\angle ACB = 65^{\\circ}$；②$CE = EF$；③$AB = BE + EC$；④$\\angle BAC = 2\\angle CBE$。上述结论中，所有正确结论的序号是（  ）",
+    "options": [
+      "A. ①②",
+      "B. ③④",
+      "C. ②③④",
+      "D. ①②③"
+    ],
+    "images": [
+      "/uploads/exam_media/math_1223_q8_iso45.png"
+    ],
+    "answer": "C",
+    "explanation": "逐一严密推导：\n①因 $AB=AC, \\angle BAC=45^{\\circ}$，故底角 $\\angle ACB = \\frac{180^{\\circ}-45^{\\circ}}{2} = 67.5^{\\circ} \\neq 65^{\\circ}$（①错误，立排A、D！）；\n④在 $\\text{Rt}\\triangle BEC$ 中，$\\angle BEC = 90^{\\circ}$，故 $\\angle CBE = 90^{\\circ} - \\angle ACB = 90^{\\circ} - 67.5^{\\circ} = 22.5^{\\circ}$，于是 $\\angle BAC = 45^{\\circ} = 2\\angle CBE$（④正确）；\n③在 $\\text{Rt}\\triangle AEB$ 中，$\\angle AEB = 90^{\\circ}$，$\\angle BAE = 45^{\\circ}$，故 $\\triangle AEB$ 是等腰直角三角形，得 $AE = BE$！又因锐角三角形高脚 $E$ 在线段 $AC$ 上，故 $AB = AC = AE + EC = BE + EC$（③正确）；\n②由等腰 $\\triangle ABC$ 三线合一知 $AD$ 平分 $\\angle BAC$，故 $\\angle EAF = \\frac{1}{2}\\times 45^{\\circ} = 22.5^{\\circ} = \\angle CBE$。在 $\\triangle AEF$ 与 $\\triangle BEC$ 中，$\\angle AEF = \\angle BEC = 90^{\\circ}$，$AE = BE$，$\\angle EAF = \\angle EBC$，故 $\\triangle AEF \\cong \\triangle BEC\\ (\\text{ASA})$，得 $EF = CE$（②正确）。综上选 C。",
+    "consolidation_tip": "$45^{\\circ}$ 顶角等腰三角形腰上作高母题：天然隐藏一个等腰直角 $\\triangle AEB$（$AE=BE$），立出 $\\text{ASA}$ 全等 $\\triangle AEF\\cong\\triangle BEC$！",
+    "difficulty": 4,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1223_26",
+    "knowledge_point_codes": [
+      "MATH_8A_12_03",
+      "MATH_8A_13_03"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1223_009",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "如图所示为我国古代数学家赵爽注解《周髀算经》时给出的“赵爽弦图”：四个全等的直角三角形围成一个大正方形 $ABCD$，中间空出部分是一个小正方形 $EFGH$。若大正方形边长 $AB = 10$，直角三角形较短直角边 $AF = 6$，则中间小正方形 $EFGH$ 的面积为____。",
+    "options": [],
+    "images": [
+      "/uploads/exam_media/math_1223_q13_zhaoshuang.png"
+    ],
+    "answer": "4",
+    "explanation": "在直角三角形 $\\triangle AFB$ 中，斜边 $AB = 10$，一条直角边 $AF = 6$，由勾股数（或面积关系 $BF^2 = 10^2 - 6^2 = 64$）得较长直角边 $BF = 8$。由四个直角三角形全等知 $AE = BF = 8$，故中间小正方形的边长 $EF = AE - AF = 8 - 6 = 2$，因此小正方形 $EFGH$ 的面积为 $2^2 = 4$（也可由大正方形面积减去 $4$ 个直角三角形面积验证：$10^2 - 4\\times\\frac{1}{2}\\times 6\\times 8 = 100 - 96 = 4$）。",
+    "consolidation_tip": "赵爽弦图双算法：①边长差法 $S_{\\text{小}}=(b-a)^2=(8-6)^2=4$；②面积割补法 $S_{\\text{小}}=c^2-4\\times\\frac{1}{2}ab=100-96=4$ 互相验算！",
+    "difficulty": 3,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1223_26",
+    "knowledge_point_codes": [
+      "MATH_8A_12_04"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1223_011",
+    "subject": "数学",
+    "question_type": "fill_blank",
+    "stem": "如图所示，在 $\\triangle ABC$ 中，$\\angle CAB = 60^{\\circ}$，$AB = 6$（$AC > 2$），点 $F$ 是边 $AB$ 上一点且 $AF = 2$，$AD$ 是 $\\triangle ABC$ 的角平分线，点 $E$ 是线段 $AD$ 上的动点，连接 $EF, EB$。则 $EF + EB$ 的最小值是____。",
+    "options": [],
+    "images": [
+      "/uploads/exam_media/math_1223_q16_bisector_min.png"
+    ],
+    "answer": "2√7（或 2\\sqrt{7}）",
+    "explanation": "角平分线是天然的对称轴！在边 $AC$ 上截取 $AF' = AF = 2$，连接 $EF', BF'$。因为 $AD$ 平分 $\\angle CAB$，故 $\\triangle AEF \\cong \\triangle AEF'\\ (\\text{SAS})$，得 $EF = EF'$。\n于是 $EF + EB = EF' + EB \\ge BF'$（当 $E$ 为线段 $BF'$ 与 $AD$ 交点时取最小值 $BF'$）。\n在 $\\triangle ABF'$ 中，$AB = 6$，$AF' = 2$，$\\angle BAF' = 60^{\\circ}$：过点 $F'$ 作 $F'H \\perp AB$ 于点 $H$。在 $\\text{Rt}\\triangle AHF'$ 中，$\\angle BAF' = 60^{\\circ} \\implies \\angle AF'H = 30^{\\circ}$，故 $AH = \\frac{1}{2}AF' = 1$，$F'H = \\sqrt{2^2 - 1^2} = \\sqrt{3}$；则 $BH = AB - AH = 6 - 1 = 5$。在 $\\text{Rt}\\triangle BHF'$ 中，$BF' = \\sqrt{BH^2 + F'H^2} = \\sqrt{5^2 + (\\sqrt{3})^2} = \\sqrt{28} = 2\\sqrt{7}$。",
+    "consolidation_tip": "角平分线将军饮马：在角另一边截取等长线段 $AF'=AF$ 翻折过去，遇 $60^{\\circ}$ 夹角立刻作垂线拆出含 $30^{\\circ}$ 的直角三角形求长！",
+    "difficulty": 4,
+    "score": 3,
+    "paper_code": "PAPER_MATH_1223_26",
+    "knowledge_point_codes": [
+      "MATH_8A_13_05",
+      "MATH_8A_13_04"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "CALCULATION_SLIP"
+    ]
+  },
+  {
+    "code": "Q_MATH_1223_014",
+    "subject": "数学",
+    "question_type": "short_answer",
+    "stem": "如图所示，线段 $AD$ 与 $BC$ 相交于点 $E$，已知 $AE = DE$，$AB \\parallel CD$。求证：$BE = CE$。",
+    "options": [],
+    "images": [
+      "/uploads/exam_media/math_1223_q20_parallel.png"
+    ],
+    "answer": "见解析（由 AB∥CD 得 ∠A=∠D，结合对顶角 ∠AEB=∠DEC 及 AE=DE 证 △AEB≌△DEC (ASA)，故 BE=CE）",
+    "explanation": "证明：$\\because AB \\parallel CD$，\n$\\therefore \\angle A = \\angle D$（两直线平行，内错角相等）。\n在 $\\triangle AEB$ 和 $\\triangle DEC$ 中，\n$\\begin{cases} \\angle A = \\angle D \\\\ AE = DE \\\\ \\angle AEB = \\angle DEC\\text{（对顶角相等）} \\end{cases}$\n$\\therefore \\triangle AEB \\cong \\triangle DEC\\ (\\text{ASA})$。\n$\\therefore BE = CE$（全等三角形的对应边相等）。",
+    "consolidation_tip": "几何证明规范拿满分：大括号三条件按“角—边—角”顺序严格对齐（边 $AE=DE$ 写在两角中间才叫 $\\text{ASA}$，否则是 $\\text{AAS}$）！",
+    "difficulty": 2,
+    "score": 5,
+    "paper_code": "PAPER_MATH_1223_26",
+    "knowledge_point_codes": [
+      "MATH_8A_12_01"
+    ],
+    "prone_error_tag_codes": [
+      "EXPRESSION_GAP"
+    ]
+  },
+  {
+    "code": "Q_CHN_DEC_001",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "阅读北京标志生物宣传册文段：“每年5月到11月，北京的公园和街头随处可见盛开的月季，丰 yú 的花朵在绿叶的 yìng chèn 下显得格外娇艳，这花团锦簇的图景成为了美好北京的一个标志。月季因花开不断，有‘长春花’的美誉，上溯到明代……”下列对按拼音写汉字和加点字读音判断完全正确的一项是（  ）",
+    "options": [
+      "A. “丰 yú”指饱满丰盈，按拼音所写汉字应为“丰萸”",
+      "B. “yìng chèn”是映照衬托的意思，按拼音所写汉字应为“应衬”",
+      "C. “花团锦簇”形容五彩缤纷、十分华丽的景象，“簇”应读作“cù”",
+      "D. “上溯”是“从现在往以前推”的意思，“溯”应读作“shuò”"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "A项“丰腴（yú）”从“月（肉）”字旁，形容体态丰满或花朵饱满，而“茱萸”的“萸”指植物名（A错）；B项映照衬托应写作“映衬”（日字旁表光影映照），不能写“应衬”（B错）；C项“花团锦簇”中的“簇”读四声 cù（切勿读成 zú，C正确）；D项“上溯、追溯、溯流而上”中的“溯”统读平舌音 sù，绝不读翘舌音 shuò（D错）。",
+    "consolidation_tip": "高频音形四锚点：丰**腴**（月旁）、**映**衬（日旁）、花团锦**簇**（cù）、追**溯**（平舌 sù，非 shuò）！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_DEC_BASE_26",
+    "knowledge_point_codes": [
+      "CHN_8A_01_01"
+    ],
+    "prone_error_tag_codes": [
+      "MEMORY_DECAY",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_CHN_DEC_002",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "审定下面文段方框处依次应填入的标点符号，最恰当的一项是（  ）\n“上溯到明代，那时的诗人张新就曾赞美它‘一年长占四时春【①】由于这种花期长【②】适应性强的自然属性与北京市民坚韧、包容的精神气质相契合，一直以来，月季深受市民们喜爱。”",
+    "options": [
+      "A. ① ’。  ② 、",
+      "B. ① 。’  ② 、",
+      "C. ① ’。  ② ，",
+      "D. ① 。’  ② ，"
+    ],
+    "images": [],
+    "answer": "A",
+    "explanation": "①处引用的诗句“一年长占四时春”充当“赞美它”的宾语成分，属于不独立成句的局部引用，因此句末句号必须放在后引号的**外面**（排除B、D）；②处“花期长”与“适应性强”是并列的偏正/主谓短语共同充当“自然属性”的定语，句内并列定语之间停顿较短，应使用**顿号（、）**（排除C），故选 A。",
+    "consolidation_tip": "引语句号位置铁律：引文只是作者一句话里的局部成分（无冒号领起）→ 先关引号再点句号（`”。`）！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_DEC_BASE_26",
+    "knowledge_point_codes": [
+      "CHN_8A_02_02"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_CHN_DEC_003",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "阅读北京古槐文段：“人们看到槐树，熟悉温馨的场景就会浮现眼前，【慷慨激昂】的思绪不禁涌上心头：胡同中槐树苍郁，街巷间槐花幽香，道两边往来的路人【络绎不绝】，大树旁嬉戏的孩子【朝气蓬勃】，树下邻家老大爷悠然自得地喝茶下棋，巷口志愿者大妈【和颜悦色】地为人指路……”文段中加方括号的四个成语使用不恰当的一项是（  ）",
+    "options": [
+      "A. 慷慨激昂",
+      "B. 络绎不绝",
+      "C. 朝气蓬勃",
+      "D. 和颜悦色"
+    ],
+    "images": [],
+    "answer": "A",
+    "explanation": "“慷慨激昂”形容精神振奋、情绪激昂、充满正气（多用于抗敌演讲、英雄壮举等激越场景）；而文段明确点出“熟悉温馨的场景”“老大爷悠然自得喝茶下棋”，整体氛围舒缓温情、恬淡闲适，用“慷慨激昂”修饰思绪与语境基调严重冲突（A不当）。其余三项均准确贴切。",
+    "consolidation_tip": "成语辨析必查“氛围色彩匹配”：温馨闲适的胡同记忆不能配“慷慨激昂”的壮烈词！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_DEC_BASE_26",
+    "knowledge_point_codes": [
+      "CHN_8A_01_02"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MISREAD_CONDITION"
+    ]
+  },
+  {
+    "code": "Q_CHN_DEC_004",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "阅读文段：“北京雨燕主要以捕食蚊蝇等害虫为生，每只雨燕单日可捕食近万只害虫，有效减少城市虫害，所以说，北京雨燕还是研究生物防治的天然标尺。”加点词“标尺”在《现代汉语词典》中的义项为“比喻衡量、判断事物的标准”。下列对“标尺”在本文中具体意思的解释，最准确的一项是（  ）",
+    "options": [
+      "A. 用于测量雨燕体长的有刻度的尺子",
+      "B. 衡量生物防虫效果的标准",
+      "C. 判断古建筑珍稀物种保护级别的标准",
+      "D. 测量城市害虫繁殖速度的尺子"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "解释语境比喻词必须将词典中的“衡量、判断事物的标准”与前文因果句“单日捕食近万只害虫，有效减少城市虫害，所以是研究生物防治的天然标尺”合并还原，即“衡量生物防虫（生物防治）效果的标准”，选 B（A、D误取尺子本义，C偷换成了古建筑物种保护）。",
+    "consolidation_tip": "语境释词公式：词典比喻核心词（衡量的标准）$+$ 前一句“所以”前的具体事件（生物防虫效果）！",
+    "difficulty": 1,
+    "score": 2,
+    "paper_code": "PAPER_CHN_DEC_BASE_26",
+    "knowledge_point_codes": [
+      "CHN_8A_01_03"
+    ],
+    "prone_error_tag_codes": [
+      "MISREAD_CONDITION"
+    ]
+  },
+  {
+    "code": "Q_CHN_DEC_005",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "阅读“感受长征正气”文段：“长征途中处处可见的印记讲述着【可歌可泣】的故事：峭壁累累弹痕见证了红军【艰苦卓绝】的奋斗历程；支前雕塑诉说着军民【同舟共济】的鱼水深情；长征沿线的山间村落，红色歌谣【美不胜收】，成为独特的诗意音符……”文段中成语使用不恰当的一项是（  ）",
+    "options": [
+      "A. 可歌可泣",
+      "B. 艰苦卓绝",
+      "C. 同舟共济",
+      "D. 美不胜收"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "“美不胜收”中的“收”指眼收（看不过来），专指美好的**视觉景观或陈列的艺术品**太多，眼睛看不过来；而句中修饰的对象是“红色歌谣”（听觉音乐作品），感官适用对象错误，故选 D。",
+    "consolidation_tip": "成语感官对象防混：“美不胜收”只管眼睛看（美景/展品），绝不能修饰耳朵听的“歌谣/乐曲”！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_DEC_BASE_26",
+    "knowledge_point_codes": [
+      "CHN_8A_01_02"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_CHN_DEC_006",
+    "subject": "语文",
+    "question_type": "fill_blank",
+    "stem": "【理解性默写】《孟子·得道多助，失道寡助》中，与“多助之至，天下顺之”形成鲜明对比，指出“失道”君主众叛亲离最终下场的句子是：“____，____。”",
+    "options": [],
+    "images": [],
+    "answer": "寡助之至，亲戚畔之",
+    "explanation": "注意与“多助之至，天下顺之”句式严格对举的是“寡助之至，亲戚畔之”！其中“畔”是通假字（同“叛”，背叛），默写时必须写原文通假字“畔”，写成“叛”按中考标准计零分！",
+    "consolidation_tip": "通假字默写一级警报：“亲戚**畔**之”左边是“田”字旁（畔），千万不能顺手写成背叛的“叛”！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_DEC_BASE_26",
+    "knowledge_point_codes": [
+      "CHN_8A_03_02",
+      "CHN_8A_05_01"
+    ],
+    "prone_error_tag_codes": [
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_DEC_007",
+    "subject": "语文",
+    "question_type": "fill_blank",
+    "stem": "【理解性默写】李清照在《渔家傲（天接云涛连晓雾）》开篇展现了一幅辽阔壮美的海天相接图景，为全词奇情壮采奠定基调的两句是：“____，____。”",
+    "options": [],
+    "images": [],
+    "answer": "天接云涛连晓雾，星河欲转千帆舞",
+    "explanation": "词的开篇“天接云涛连晓雾，星河欲转千帆舞”描写梦中海天相接、云涛翻滚、银河欲转、千帆飞舞的宏伟景象，打破了李清照婉约词风，充满豪放浪漫主义气魄。注意“晓雾”“千帆舞”字形。",
+    "consolidation_tip": "《渔家傲》两大名句对位：问“海天壮阔起兴”填“天接云涛连晓雾，星河欲转千帆舞”；问“怀才不遇嗟叹”填“我报路长嗟日暮，学诗谩有惊人句”（注意言字旁“谩”）！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_DEC_BASE_26",
+    "knowledge_point_codes": [
+      "CHN_8A_03_02"
+    ],
+    "prone_error_tag_codes": [
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_DEC_008",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "下列各组文言语句中，四个“之”字或加点词的意思和用法**全都不相同**的一项是（  ）",
+    "options": [
+      "A. 乃**以**宗正刘礼为将军 / **以**备胡 / 静**以**修身 / 固国不**以**山溪之险",
+      "B. 已而**之**细柳军 / 不闻天子**之**诏 / 环而攻**之**而不胜 / 何陋**之**有",
+      "C. 上自劳**军** / **军**霸上 / **军**中不得驱驰 / 孤**军**奋战",
+      "D. **居**无何 / **居**天下之广居 / 面山而**居** / **居**高临下"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "逐项核查：\nB项四个“之”完全不同：①“已而之细柳军”（动词，到、往）；②“不闻天子之诏”（结构助词，的）；③“环而攻之”（代词，代指那座城）；④“何陋之有”（宾语前置的标志，不译）——四者词性与用法截然不同（B正确）！\nA项“以备胡”与“静以修身”均表目的连词“来、用来”；C项“劳军、军中、孤军”中的“军”均为名词“军队/军营”（仅“军霸上”为动词驻军）；D项“居天下之广居（前一个居）”与“面山而居”均为动词“居住”。",
+    "consolidation_tip": "八上文言“之”字四大金刚：动词“到”（之细柳军/往之女家）、助词“的”、代词“他/它”、结构标志（宾语前置“何陋之有”或主谓取消独立性“丈夫之冠/汝之不惠”）！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_CHN_DEC_BASE_26",
+    "knowledge_point_codes": [
+      "CHN_8A_05_02",
+      "CHN_8A_05_01"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_DEC_009",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "下列对《周亚夫军细柳》语句的翻译和内容理解，全都正确的一项是（  ）",
+    "options": [
+      "A. “军士吏被甲，锐兵刃，彀弓弩，持满。” 翻译：军中官兵都穿戴盔甲，刀出鞘（磨快兵刃），张开弓弩并拉满。 理解：细柳营将士常备不懈、严阵以待，可见军队训练有素，周亚夫治军有方。",
+      "B. “天子为动，改容式车。使人称谢：‘皇帝敬劳将军。’” 翻译：汉文帝认为很感动，表情变得严肃庄重，扶着车前横木俯身表敬意，派使臣道谢说：“皇帝敬重地慰劳将军。”",
+      "C. “曩者霸上、棘门军，若儿戏耳，其将固可袭而虏也。” 理解：通过汉文帝的语言提到霸上、棘门驻军，从正面直接描写了周亚夫恪尽职守的真将军形象。",
+      "D. “壁门士吏谓从属车骑曰：‘将军约，军中不得驱驰。’” 理解：守门官兵故意刁难天子车队，表现了细柳军官兵不知变通、傲慢无礼的特点。"
+    ],
+    "images": [],
+    "answer": "A",
+    "explanation": "A项“被”同“披”（穿戴），“锐”使动/形容刀锋锐利出鞘，“彀”张开，翻译和理解均准确无误（A正确）；B项有两处硬伤：“天子为动”是被动句“天子被（他）感动”而非“认为很感动”，“称谢”是古今异义词“向人致意、告知”而非现代汉语“道谢”（B错）；C项写霸上、棘门军“若儿戏耳”是通过对比从**侧面（反衬）**烘托周亚夫，绝非正面直接描写（C错）；D项表现的是军令如山、治军严明而非傲慢无礼（D错）。",
+    "consolidation_tip": "《周亚夫军细柳》三大必考陷阱：“被甲”（同披）、“称谢”（向人致意，非道谢）、霸上棘门是“侧面反衬”（非正面描写）！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_CHN_DEC_BASE_26",
+    "knowledge_point_codes": [
+      "CHN_8A_05_02"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_BNDS_001",
+    "subject": "语文",
+    "question_type": "fill_blank",
+    "stem": "【直接默写】白头搔更短，____。（杜甫《春望》）",
+    "options": [],
+    "images": [],
+    "answer": "浑欲不胜簪",
+    "explanation": "出自杜甫《春望》尾联“白头搔更短，浑欲不胜簪”（“浑”意为简直，“簪”为束发发簪）。注意“浑”是三点水（切勿写成“混”），“簪”上部是两个竹字头加两个“旡/兂”、下部是“日”（切勿写错笔画）！",
+    "consolidation_tip": "《春望》尾联头号易错字：“**浑**欲不胜**簪**”——三点水“浑”（简直），竹字头“簪”（发簪）闭卷写三遍！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_BNDS_2019",
+    "knowledge_point_codes": [
+      "CHN_8A_03_01"
+    ],
+    "prone_error_tag_codes": [
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_BNDS_002",
+    "subject": "语文",
+    "question_type": "fill_blank",
+    "stem": "【理解性默写】李贺在《雁门太守行》尾联中，借用战国燕昭王筑台招贤的典故，抒发将士们浴血奋战、誓死报国壮志的诗句是：“____，____。”",
+    "options": [],
+    "images": [],
+    "answer": "报君黄金台上意，提携玉龙为君死",
+    "explanation": "燕昭王曾筑“黄金台”置千金于台上延揽天下贤士，“玉龙”代指宝剑。尾联“报君黄金台上意，提携玉龙为君死”用典抒怀，将全诗悲壮激昂的报国情怀推向最高潮。注意“携”右下部是“乃”不是“及”。",
+    "consolidation_tip": "见《雁门太守行》“用典抒报国之志”立锁定尾联：“黄金台”（燕昭王典故）对“玉龙”（宝剑），注意“提**携**”右边写法！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_BNDS_2019",
+    "knowledge_point_codes": [
+      "CHN_8A_03_02",
+      "CHN_8A_04_01"
+    ],
+    "prone_error_tag_codes": [
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_BNDS_003",
+    "subject": "语文",
+    "question_type": "short_answer",
+    "stem": "阅读孟浩然《宿建德江》：“移舟泊烟渚，日暮客愁新。野旷天低树，江清月近人。”诗中哪一个字直接抒发了诗人的情感？请结合后两句景物描写，简要赏析景物是怎样表现诗人情感的。",
+    "options": [],
+    "images": [],
+    "answer": "“愁”字直接抒情。“野旷天低树”描绘原野空旷无垠、远天比近树更低垂的苍茫暮色，正衬出诗人旅途孤寂渺小；“江清月近人”写江水清澈，水中月影仿佛主动与舟中人亲近，以明月之伴反衬出诗人漂泊异乡、无人相伴的孤寂羁旅愁思。",
+    "explanation": "第一问抓诗眼直接答“愁”字（1分）；第二问遵循“描画面+点衬托手法+析情感”三步：三四句工整对仗，“野旷天低树”以原野苍茫空旷烘托孤寂无依，“江清月近人”以水中孤月似与人亲近的温情画面反衬客居他乡的孤独思乡之愁。",
+    "consolidation_tip": "古诗借景抒情三步答：①抓诗眼（“愁”）；②译绘画面特征（旷野低树苍茫、清江孤月亲人）；③点手法与情感（正衬+反衬羁旅孤寂之愁）！",
+    "difficulty": 3,
+    "score": 4,
+    "paper_code": "PAPER_CHN_BNDS_2019",
+    "knowledge_point_codes": [
+      "CHN_8A_04_02"
+    ],
+    "prone_error_tag_codes": [
+      "EXPRESSION_GAP",
+      "INCOMPLETE_STEPS"
+    ]
+  },
+  {
+    "code": "Q_CHN_BNDS_004",
+    "subject": "语文",
+    "question_type": "short_answer",
+    "stem": "联读《孟子·富贵不能淫》与文天祥《从容就义》（“天祥将出狱，即为绝笔自赞……其词曰：‘孔曰成仁，孟云取义；惟其义尽，所以仁至。’……临刑，从容谓吏曰：‘吾事毕矣。’问市人孰为南北，南面再拜就死”）。回答：（1）《富贵不能淫》中景春认为公孙衍、张仪是大丈夫的理由是什么（用原文回答）？（2）“居天下之广居，立天下之正位，行天下之大道”中的“广居”“大道”分别喻指儒家的什么核心理念？（3）文天祥面对屠刀南面再拜从容就义的事迹，集中印证了孟子大丈夫标准中的哪一句话？",
+    "options": [],
+    "images": [],
+    "answer": "（1）一怒而诸侯惧，安居而天下熄；（2）“广居”喻指“仁”，“大道”喻指“义”；（3）威武不能屈",
+    "explanation": "（1）直接提取景春原话：“一怒而诸侯惧，安居而天下熄”（以权势威慑诸侯作为标准）。\n（2）孟子三喻严格对应儒家核心三德：“广居”喻指“仁”，“正位”喻指“礼”，“大道”喻指“义”（恰与文天祥衣带赞“孔曰成仁，孟云取义”完美互证）。\n（3）文天祥面对元军刑场生死威逼毫不屈服、向南拜谢故国从容赴死，正是“威武不能屈”的光辉写照。",
+    "consolidation_tip": "孟子大丈夫三喻必背对位：广居→**仁**，正位→**礼**，大道→**义**；生死刑场不低头对应“威武不能屈”！",
+    "difficulty": 3,
+    "score": 3,
+    "paper_code": "PAPER_CHN_BNDS_2019",
+    "knowledge_point_codes": [
+      "CHN_8A_05_01"
+    ],
+    "prone_error_tag_codes": [
+      "MEMORY_DECAY",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_CHN_BNDS_005",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "阅读《中国的桃花文化》语段：“桃花源作为中国文人的精神栖息之所，世世代代吸引着文士，形成了他们的‘桃花源情结’。【他们并非不是不知道桃花源之不可寻】，他们寻找桃花源，几乎与屈原《天问》一样，上升为一种探索宇宙、社会和人生哲学的思维模式。”画线句因多重否定不当导致语意弄反，下列修改方案中**不正确**的一项是（  ）",
+    "options": [
+      "A. 他们并非不知道桃花源之不可寻",
+      "B. 他们并不是不知道桃花源之不可寻",
+      "C. 他们并非知道桃花源之不可寻",
+      "D. 他们知道桃花源之不可寻"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "先根据上下文确定作者本意：文人**明知道**虚幻的桃花源在现实中找不到，却依然作为精神追求去追寻（本意应为**肯定**“他们知道”）。原句“并非（1）不是（2）不知道（3）”连用了 **3 个（奇数个）否定词**，负负得正再乘负＝否定（变成了“他们不知道”），故原句病在多了一个否定词。\n验证各选项否定词个数：A项“并非（1）不（2）知道”＝2个否定词（肯定，对）；B项“并不是（1）不（2）知道”＝2个否定词（肯定，对）；D项0个否定词（肯定，对）；唯独 C 项“并非（1）知道”只有 **1 个否定词**，意思仍是“他们不知道”，依然与文意相反！选 C。",
+    "consolidation_tip": "多重否定病句算术法：圈出“非、不、无、莫、勿”逐个数个数——**偶数个否定＝肯定，奇数个否定＝否定**（反问句再额外算 1 个否定）！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_CHN_BNDS_2019",
+    "knowledge_point_codes": [
+      "CHN_8A_02_01"
+    ],
+    "prone_error_tag_codes": [
+      "CALCULATION_SLIP",
+      "MISREAD_CONDITION"
+    ]
+  },
+  {
+    "code": "Q_CHN_BNDS_006",
+    "subject": "语文",
+    "question_type": "short_answer",
+    "stem": "在黄永玉《平常的沈从文》中写道：特殊年代开完批斗会后，沈从文揭下别人用浆糊刷在他背上的“打倒反共文人沈从文”标语看了一眼，说道：“那书法太不像话了，在我的背上贴这么蹩脚的书法，真难为情！他原来应该好好练一练的！”请指出这句话体现的人物语言特色，并分析其表达效果。",
+    "options": [],
+    "images": [],
+    "answer": "语言特色：幽默风趣、轻松调侃（大度豁达）。表达效果：面对人格羞辱与人生苦难，沈从文不关注标语的恶意攻击，反而以审美眼光调侃写字人书法蹩脚，以幽默化解屈辱、淡化苦难，生动凸显了他从容潇洒、超然坚韧的君子人格力量。",
+    "explanation": "赏析传记人物个性化语言分两步：①概括语言风格词（幽默、诙谐、自嘲调侃、豁达从容）；②结合残酷处境与语言内容对比分析人物形象（身处批斗屈辱中却只点评对方字写得不好看，举重若轻，呼应前文“沈从文对待苦难的态度十分潇洒”“要从容啊”，彰显内心的尊严、豁达与坚韧）。",
+    "consolidation_tip": "苦难传记幽默语言赏析公式：点风格（幽默自嘲/举重若轻）$+$ 处境反差（以调侃化解屈辱、淡化苦难）$+$ 树人格（从容豁达、超然坚韧）！",
+    "difficulty": 3,
+    "score": 4,
+    "paper_code": "PAPER_CHN_BNDS_2019",
+    "knowledge_point_codes": [
+      "CHN_8A_06_03"
+    ],
+    "prone_error_tag_codes": [
+      "EXPRESSION_GAP"
+    ]
+  },
+  {
+    "code": "Q_CHN_HD_001",
+    "subject": "语文",
+    "question_type": "fill_blank",
+    "stem": "【文学文化常识与多音字】“载人航天飞船”中“载”的正确读音是____；我国历史上从不缺少披荆斩棘的开创者，西汉史学家司马迁所著的《____》（填书名，不加书名号）是我国第一部纪传体通史，八年级上册课文《周亚夫军细柳》便选自该书。",
+    "options": [],
+    "images": [],
+    "answer": "zài；史记",
+    "explanation": "“载人航天”意为承载着航天员飞行，表“装载、承载”时读四声 zài（“记载、刊载、一年半载”才读三声 zǎi）；司马迁撰写的《史记》记载了从黄帝到汉武帝约三千年的历史，是我国第一部纪传体通史，《周亚夫军细柳》节选自《史记·绛侯周勃世家》。",
+    "consolidation_tip": "“载”字秒分口诀：拿纸笔记录/年月读三声 **zǎi**（记载/三年五载）；拿车船装东西读四声 **zài**（载人航天/满载而归）！",
+    "difficulty": 1,
+    "score": 2,
+    "paper_code": "PAPER_CHN_HD_2022",
+    "knowledge_point_codes": [
+      "CHN_8A_01_01",
+      "CHN_8A_03_03"
+    ],
+    "prone_error_tag_codes": [
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_HD_002",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "在下面“神话故事会”总结语段的横线处依次填入标点符号，最恰当的一项是（  ）\n“中国传统文化离不开神话，神话是人类对无穷天宇的最初想象【①】”老师总结说【②】神话，让诗词歌赋意蕴深长。了解神话，才能欣赏‘女娲炼石补天处，石破天惊逗秋雨’的音乐之美；了解神话，才能体会‘霍如羿射九日落，矫如群帝骖龙翔’的舞蹈之美【③】了解神话，才能理解‘夸父但追红日走，陈抟偏占白云眠’的色彩之美……”",
+    "options": [
+      "A. ① 。  ② ，“  ③ 。",
+      "B. ① ，  ② ：“  ③ ；",
+      "C. ① 。  ② ，“  ③ ；",
+      "D. ① ，  ② ：“  ③ 。"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "本题考查引语标点与复句分号的经典组合：①处前句独立完整总述神话地位，引文内部句末应填句号`。`；②处“老师总结说”插在同一个老师前后两段直接引语的**中间**，按国家标点规范，“某某说”在引语中间时，“说”后必须用**逗号**加前引号`，“`（绝不能用冒号`：“`！排除B、D）；③处前后三个“了解神话，才能……”构成排比并列分句，且分句内部已用逗号且第一、二分句间已示范用了分号，故③处必用**分号**`；`（排除A），选 C。",
+    "consolidation_tip": "“某某说”三位置标点铁律：说在前用冒号（`说：“……`）；**说在引语中间用逗号**（`……”某说，“……`）；说在最后用句号（`……”某说。`）！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_CHN_HD_2022",
+    "knowledge_point_codes": [
+      "CHN_8A_02_02"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_CHN_HD_003",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "中国大国重器与航天器的命名与远古神话息息相关。小天为此编写了一副对联，在上下联横线处填入词语，对仗最工整恰当的一项是（  ）\n上联：羲和追日，__①__指路，神舟__②__；\n下联：嫦娥探月，__③__传书，天问赴星河。",
+    "options": [
+      "A. ①北斗  ②游宇宙  ③鸿雁",
+      "B. ①北斗  ②宇宙游  ③鸿雁",
+      "C. ①鸿雁  ②游太空  ③北斗",
+      "D. ①鸿雁  ②太空游  ③北斗"
+    ],
+    "images": [],
+    "answer": "A",
+    "explanation": "先看文化常识搭配：“北斗”是我国自主卫星导航系统，故“北斗指路”；“鸿雁”是我国天基通信卫星系统且化用“鸿雁传书”典故，故“鸿雁传书”（锁定①北斗、③鸿雁，排除C、D）。再看对联词性与短语结构对仗：下联末三字“赴星河”是【动词“赴”＋名词“星河”】构成的**动宾短语**，因此上联对应位置②必须同样选【动词“游”＋名词“宇宙”】的**动宾短语“游宇宙”**（而且“宙”为仄声四声，符合上联仄声收尾、“河”平声收尾的平仄规则；B项“宇宙游”是主谓/偏正且平声收尾，失对），故选 A。",
+    "consolidation_tip": "北京中考对联秒杀三步：一配常识语义（北斗指路/鸿雁传书）→ 二对齐短语结构（动宾“游宇宙”对动宾“赴星河”）→ 三验“仄起平收”！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_CHN_HD_2022",
+    "knowledge_point_codes": [
+      "CHN_8A_02_03"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE",
+      "INCOMPLETE_STEPS"
+    ]
+  },
+  {
+    "code": "Q_CHN_HD_004",
+    "subject": "语文",
+    "question_type": "fill_blank",
+    "stem": "【理解性默写】李贺《雁门太守行》首联中，“____”一句借阳光照射铠甲闪烁金光来显示守城将士严阵以待的高昂士气，与前句敌军黑云压城形成强烈色彩反差。",
+    "options": [],
+    "images": [],
+    "answer": "甲光向日金鳞开",
+    "explanation": "首联“黑云压城城欲摧，甲光向日金鳞开”中，第一句写敌军兵临城下如乌云压顶，第二句“甲光向日金鳞开”借日光下守军铠甲如金色鱼鳞般闪耀，彰显守军临危不惧、严阵以待的凛然士气。注意题干限定“一句”，只填“甲光向日金鳞开”，且“鳞”是鱼字旁！",
+    "consolidation_tip": "审题看清“一句”还是“两句”！注意“金**鳞**开”的“鳞”左边是鱼字旁，右边上面是“米”下面是“舛”！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_HD_2022",
+    "knowledge_point_codes": [
+      "CHN_8A_03_02",
+      "CHN_8A_03_01"
+    ],
+    "prone_error_tag_codes": [
+      "MISREAD_CONDITION",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_HD_005",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "“山”在古典诗歌中常作为文人远离尘嚣的“诗意栖居地”，如陶渊明《饮酒（其五）》“采菊东篱下，悠然见南山”中的“南山”，以及李白《山中问答》“问余何意栖碧山，笑而不答心自闲”中的“碧山”。下列诗句中的“山”也具有这种“隐逸诗意栖居地”意蕴的一项是（  ）",
+    "options": [
+      "A. 客路青山外，行舟绿水前。（王湾《次北固山下》）",
+      "B. 空山新雨后，天气晚来秋。（王维《山居秋暝》）",
+      "C. 君问归期未有期，巴山夜雨涨秋池。（李商隐《夜雨寄北》）",
+      "D. 不闻爷娘唤女声，但闻燕山胡骑鸣啾啾。（《木兰诗》）"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "陶渊明“南山”与李白“碧山”均承载着归隐自然、恬淡闲适的栖居情怀。A项“客路青山外”中的“青山”是游子羁旅行舟途经之山；B项王维《山居秋暝》“空山新雨后”描写诗人隐居终南山辋川别业雨后空明清幽的秋景，正是文人理想中的诗意栖居之山（B符合）；C项“巴山”是诗人滞留巴蜀思念亲人的羁旅凄苦之地；D项“燕山”是边塞征战之地。",
+    "consolidation_tip": "古诗“山”意象四分类：南山/碧山/空山（王维）→隐逸闲适；青山（客路）/巴山→羁旅乡愁；燕山/阴山/天山→边塞征战！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_HD_2022",
+    "knowledge_point_codes": [
+      "CHN_8A_04_02"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_CHN_HD_006",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "下列各组含《富贵不能淫》词句的选项中，四个加点字的意思**完全相同**的一项是（  ）",
+    "options": [
+      "A. 是**焉**得为大丈夫乎 / 且**焉**置土石 / **焉**知非福 / 心不在**焉**",
+      "B. 贫贱不能**移** / 愚公**移**山 / **移**花接木 / 斗转星**移**",
+      "C. **得**志，与民由之 / 军中不**得**驱驰 / **得**道多助 / 成败**得**失",
+      "D. 以顺**为**正者 / 以人**为**本 / 四海**为**家 / 画地**为**牢"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "A项四个“焉”依次为：怎么（反问副词）/ 哪里（疑问代词）/ 怎么 / 兼词“于此、在这里”（不同）；\nB项“贫贱不能移”中的“移”是使动用法“使……改变、动摇（节操）”，而后三个“移”是搬动、移动位置（不同）；\nC项四个“得”依次为：实现 / 能够、允许 / 施行、奉行 / 得到、收获（不同）；\nD项“以顺为正（以顺从作为准则）”“以人为本（以人作为根本）”“四海为家（把四海作为家）”“画地为牢（画地作为牢狱）”中的“为”全都解释为“**作为、当作**”（D完全相同）。",
+    "consolidation_tip": "成语联动考文言实词法：把每个字代入“以……为……”结构验证，“以顺为正”与“以人为本”语法结构100%同构，“为”皆作“作为”！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_CHN_HD_2022",
+    "knowledge_point_codes": [
+      "CHN_8A_05_01"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_HD_007",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "下列对《孟子·富贵不能淫》语句的翻译和文意理解，**有误**的一项是（  ）",
+    "options": [
+      "A. “公孙衍、张仪岂不诚大丈夫哉？” 译：公孙衍、张仪难道不是真正的大丈夫吗？ 理解：景春用反问句流露出对纵横家权倾诸侯威势的羡慕与推崇。",
+      "B. “往之女家，必敬必戒，无违夫子！” 译：到了你的夫家，一定要恭敬、小心谨慎，不要违背你的丈夫！ 理解：孟子以此正面类比，阐明真正的“大丈夫”也应该顺应君王的意愿，辅佐君王建立霸业。",
+      "C. “居天下之广居，立天下之正位，行天下之大道。” 译：住进天下最宽广的住宅——仁，站在天下最正确的位置——礼，走着天下最光明的道路——义。 理解：排比句式气势磅礴，确立了大丈夫讲仁德、守礼法、合道义的根本准则。",
+      "D. “得志，与民由之；不得志，独行其道。” 理解：无论身处顺境还是逆境，大丈夫都始终坚守自己的仁义正道，不随波逐流。"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "B项翻译无误，但对孟子论证意图的理解完全颠倒！紧接着这句母亲嫁女训词，孟子尖锐指出“以顺为正者，妾妇之道也”——孟子是用出嫁女子无条件顺从丈夫的“妾妇之道”作**反面讽刺类比**，一针见血地揭露公孙衍、张仪之流只是毫无仁义原则、曲意顺从诸侯权贵意志往上爬的小人，绝不是肯定大丈夫应顺从君王意愿！故选 B。",
+    "consolidation_tip": "《富贵不能淫》核心论证防反：孟子引“妾妇之道（以顺为正）”是为了**辛辣讽刺**公孙衍、张仪曲意逢迎无原则，与真正的大丈夫形成正反对比！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_HD_2022",
+    "knowledge_point_codes": [
+      "CHN_8A_05_01"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MISREAD_CONDITION"
+    ]
+  },
+  {
+    "code": "Q_CHN_HD_008",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "鲁迅与文学史家评价法布尔《昆虫记》具有“科学与文学完美结合”的独特魅力。比较下面三段描写“豌豆象”的文字，最符合《昆虫记》原著这一风格特点的一项是（  ）",
+    "options": [
+      "A. 豌豆象，为鞘翅目，豆象科。长椭圆形，黑色，触角基部4节，前、中足胫节、跗节为褐色或浅褐色；头具刻点，背淡褐色毛。危害豌豆、扁豆等。",
+      "B. 豌豆象在最近的那颗豆粒上安顿下来。我用放大镜观察它，同时观察它的豌豆地球。它在豌豆球面上垂直地挖出一个井坑。我曾看见过一些幼虫半个身子下到井坑中去，后半身则在井坑外边蹬踢加力。一会儿，幼虫不见了，钻进了自个儿的家中。",
+      "C. 豌豆象小小的一团，趴着直打呵欠：“今天的太阳也太毒了，都没办法让人工作啦。得啦！不用工作了，先睡一觉吧。”豌豆象一边这么嘟囔着，一边就钻进叶子底下睡大觉啦！",
+      "D. 以上三段文字均出自《昆虫记》原著，都体现了科学与文学的完美结合。"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "A项是昆虫分类学辞典式的纯客观说明文，科学严谨但毫无文学色彩；C项是虚构昆虫开口说话偷懒的低幼童话故事，违背了法布尔野外实证的科学真实性；B项既有“我用放大镜观察它”“垂直地挖出一个井坑、后半身蹬踢加力”的**真实野外科学观察实录**（科学性），又将豌豆比作“它的豌豆地球”、将钻豆称为“安顿下来”“钻进了自个儿的家中”，饱含**拟人化温情与生动文学笔触**（文学性），完美契合《昆虫记》原著风格！选 B。",
+    "consolidation_tip": "辨识《昆虫记》真原著语段双标尺：一有“放大镜/野外实验真实习性细节”（排纯童话编造），二有“拟人化温情谐趣笔墨”（排干巴词条）！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_HD_2022",
+    "knowledge_point_codes": [
+      "CHN_8A_06_01"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_CHN_HD_009",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "阅读中国古代织机科普文段：“①原始腰机结构简单，用手提方式分经纱，能织简单几何花纹，效率较低；②春秋战国出现踏板织机，用脚踏板控制综片升降使经纱分层，织工腾出手投梭打纬，这种织机多用于平纹素织物的织制，生产效率和质量比原始腰机大大提高；③汉代出现提花织机，将提花规律贮存在综片综线上循环织造复杂花纹，后发展出束综提花机（花楼机），可织造每处循环达十余米、单体花样巨大繁复的云锦妆花织物，其打孔控制原理还启发了贾卡提花机与19世纪早期计算机程序存储技术。”依据文意，下列说法**有误**的一项是（  ）",
+    "options": [
+      "A. 原始腰机结构简单，完全依靠人力手提分纱，生产效率相对低下",
+      "B. 踏板织机解放了织工双手，生产效率较高，能够大批量织造花纹巨大复杂的云锦织物",
+      "C. 束综提花机（花楼机）结构精密，能够织造单体花样巨大、花纹循环繁复的织物",
+      "D. 中国古代提花织机的程序贮存思想凝聚着劳动人民智慧，对近代世界纺织与早期计算机技术有所启发"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "比对原文第②处明确写道：踏板织机“多用于**平纹素织物**的织制”；而“织造花纹巨大复杂的云锦妆花织物”是第③处**束综提花机（花楼机）**的功能！B项把“束综提花机”的功能张冠李戴安到了“踏板织机”头上，故选 B。",
+    "consolidation_tip": "科技说明文选择题高频陷阱——“张冠李戴”：出现并列演进的几种技术（腰机/踏板机/多综机/束综机）时，务必逐一定位核对各自适用范围！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_HD_2022",
+    "knowledge_point_codes": [
+      "CHN_8A_06_02"
+    ],
+    "prone_error_tag_codes": [
+      "MISREAD_CONDITION"
+    ]
+  },
+  {
+    "code": "Q_CHN_HD_010",
+    "subject": "语文",
+    "question_type": "short_answer",
+    "stem": "在穆涛记叙作家贾平凹的散文中，依次写了：①贾平凹凭记录乡土中国变迁、手写115万字四易其稿的《秦腔》获茅盾文学奖却淡然说“就是天空晴朗，没啥”；②他对一生乡村教书早逝的父亲和伯父深怀悲悯孝心，写信说《秦腔》写的是父老乡亲的事，“对得起亡去的父亲和伯父”；③他用脚丈量商洛七县写《商州三录》带火家乡，看到家乡社火孩子扮演自己时泪流满面哽咽说“我还没给家乡做过什么呢”；④结尾点明“始终用中国人的视角看中国这片土地上发生的事情，这便是质朴而深情的贾平凹30多年创作长盛不衰的重要原因”。若从【A.孝子贾平凹】【B.贾平凹与《秦腔》】【C.乡土的贾平凹】中选一个作为全文标题，应选哪一项？请结合全文说明理由。",
+    "options": [],
+    "images": [],
+    "answer": "选 C（《乡土的贾平凹》）。理由：①内容统摄性强：文章追溯了贾平凹30多年立足中国乡土的创作历程（《满月儿》《商州三录》《秦腔》均以乡村土地和农民为观测目标），A、B仅概括局部段落；②契合人物形象：贾平凹对父辈、对故乡商洛父老饱含赤子深情，为人手写创作、淡泊质朴，尽显乡土本色；③点明全文主旨：呼应结尾“始终用中国人的视角看中国这片土地上发生的事情”这一创作长盛不衰的根本原因。",
+    "explanation": "北京期末散文“最佳标题选择与理由”必按【内容概括面（排片面A/B）＋人物性格精神＋文章结尾主旨】三层作答：A项只涵盖悼念父伯局部，B项只涵盖《秦腔》开头三段，唯有C项“乡土”二字贯穿其全部代表作题材、质朴深情的赤子人格与文章结句核心主旨。",
+    "consolidation_tip": "最佳标题理由满分三段式：①统摄全文主要内容（排局部片面项）；②凸显人物核心品格；③揭示/呼应文章结尾主旨句！",
+    "difficulty": 4,
+    "score": 4,
+    "paper_code": "PAPER_CHN_HD_2022",
+    "knowledge_point_codes": [
+      "CHN_8A_06_03"
+    ],
+    "prone_error_tag_codes": [
+      "INCOMPLETE_STEPS",
+      "EXPRESSION_GAP"
+    ]
+  },
+  {
+    "code": "Q_CHN_DC_001",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "阅读杭州亚运非遗展板前言：“亚运会将亚洲各国和地区紧密联系到了一起，让**翘**首以盼的‘亚洲命运共同体’更加真切可感。也正是通过这项盛事，亚洲多姿多彩的文化得以【章显】……一个现代之城如何在守正创新中再现马可·波罗笔下记**载**的‘世界最富丽名贵之城’。杭州努力向世界展示了一个欣欣向荣的中国，让世界与之【联结】。”下列对字音字形的修改判断，**错误**的一项是（  ）",
+    "options": [
+      "A. “翘首以盼”的“翘”此处应读为“qiáo”",
+      "B. “章显”有错别字，应写为“彰显”",
+      "C. “记载”的“载”此处应读为“zǎi”",
+      "D. “联结”有错别字，应写为“联节”"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "A项“翘”表“抬起（头）”时读二声 qiáo（翘首以盼、翘楚；仅口语“翘尾巴”读四声 qiào，A正确）；B项“彰显”意为鲜明地显示，从“彡”作“彰”（B正确）；C项“记载”表文字记录读三声 zǎi（C正确）；D项“联结”意为联络结合在一起（让世界与之联结），书写完全正确，根本不存在“联节”一词，故D项判断错误，选 D。",
+    "consolidation_tip": "反向设问警惕：原文本来写对的词（如“联结”“恪守”）常被命题人故意挑刺说“应改为××”，认准词义根基不被带偏！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_DC_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_01_01"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_DC_002",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "阅读亚运村非遗展区文段：“走进亚运村，非遗陈列区前的宾客总是【摩肩接踵】。一条长达60米的‘中华龙’风筝【精妙绝伦】……典雅的瓷器、精美的扇子，设计者【自出心裁】。很多宾客对其中一把巨大的西湖绸伞印象尤为深刻，它【顶天立地】，设计奇巧，制作精细，将伞与丝绸有机结合。”文段中成语使用**不恰当**的一项是（  ）",
+    "options": [
+      "A. 摩肩接踵",
+      "B. 精妙绝伦",
+      "C. 自出心裁",
+      "D. 顶天立地"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "A项“摩肩接踵”形容人多拥挤，连续不断（符合宾客众多）；B项“精妙绝伦”形容工艺精细巧妙无与伦比（符合龙风筝）；C项“自出心裁”出自课文《中国石拱桥》《苏州园林》，指出于自己心中的设计构思（符合设计者）；D项“顶天立地”形容形象高大、气概豪迈雄伟（专用于形容英雄人物的气概精神），用来形容展厅里一把“巨大的西湖绸伞”属于望文生义、适用对象错误！选 D。",
+    "consolidation_tip": "望文生义重灾区：“顶天立地”只赞英雄豪杰气概，绝不形容雨伞/柱子个头高大！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_DC_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_01_02"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_CHN_DC_003",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "综合实践课程结束时，四位同学在展板上写下留言。下列留言中**没有使用修辞方法**的一项是（  ）",
+    "options": [
+      "A. 非遗文化展厅中的宋代山水画穿过曲折的廊桥，灵动、婀娜地向宾朋款步而来，散发着迷人的光芒。",
+      "B. “丝、茶、瓷、印、伞、扇”这些传统文化的名片，全方位、多角度地呈现非物质文化遗产的底蕴。",
+      "C. 跟着缙云剪纸非遗传承人学剪牡丹花，竟然轻轻松松就能剪出一朵朵立体的牡丹，简直是太神奇了！",
+      "D. 这场亚洲体育文化交流盛会向世界展现了中国的勃勃生机，是推动文明互鉴的一把“金钥匙”。"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "A项赋予静态“宋代山水画”以人的动作姿态“婀娜地向宾朋款步而来”，运用了**拟人**修辞；B项将“丝、茶、瓷、印、伞、扇”比作“传统文化的名片”，运用了**比喻（暗喻）**修辞；D项将“亚洲体育文化交流盛会”比作推动文明互鉴的“金钥匙”，运用了**比喻（暗喻）**修辞；C项只是直白记叙体验剪纸的轻松感受与赞叹（“简直太神奇了”是一般感叹句，未构成比喻、拟人或夸张），没有使用修辞方法，选 C。",
+    "consolidation_tip": "辨析暗喻别漏看：句中没有“像/仿佛”，但用“是/成了/这些××（名片、金钥匙）”把甲物说成乙物，就是标准**暗喻**！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_DC_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_02_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MISREAD_CONDITION"
+    ]
+  },
+  {
+    "code": "Q_CHN_DC_004",
+    "subject": "语文",
+    "question_type": "fill_blank",
+    "stem": "【“树”意象跨篇目专题默写】每一棵树都是古诗文中的风景：《黄鹤楼》中树与日光构成“①____，芳草萋萋鹦鹉洲”的明丽画面；《与朱元思书》中树叶枝条带来“②____，有时见日”的光影变化；王绩《野望》中树与山渲染出“③____，山山唯落晖”的萧瑟孤寂；郦道元《三峡》中“④____，悬泉瀑布，飞漱其间”展现出险峰之上古柏的坚韧顽强。",
+    "options": [],
+    "images": [],
+    "answer": "①晴川历历汉阳树；②疏条交映；③树树皆秋色；④绝巘多生怪柏",
+    "explanation": "北京期末最新趋势“意象统整跨篇目默写”：①崔颢《黄鹤楼》“晴川历历汉阳树”；②吴均《与朱元思书》“横柯上蔽，在昼犹昏；疏条交映，有时见日”（注意“疏”右半部首笔不是横折）；③王绩《野望》“树树皆秋色，山山唯落晖”；④郦道元《三峡》“绝巘多生怪柏”（注意“巘”左边是“山”、右边是“獻”，专指极高的山峰！）。",
+    "consolidation_tip": "《三峡》《与朱元思书》最难写二字：“**疏**条交映”（右旁下有匕首点）、“绝**巘**多生怪柏”（山＋獻，极高的山峰）！",
+    "difficulty": 3,
+    "score": 4,
+    "paper_code": "PAPER_CHN_DC_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_03_02",
+      "CHN_8A_03_01"
+    ],
+    "prone_error_tag_codes": [
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_DC_005",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "对比阅读杜甫《春望》与白居易《钱塘湖春行》两首唐代五言律诗，下列理解和赏析**错误**的一项是（  ）",
+    "options": [
+      "A. 杜诗偶句“深、心、金、簪（古音）”押韵；白诗“低、泥、蹄、堤”一韵到底，音律和谐流畅",
+      "B. 两首诗颈联上下句均对仗工整，如杜诗“烽火连三月”对“家书抵万金”，白诗“乱花渐欲迷人眼”对“浅草才能没马蹄”",
+      "C. 杜诗由远及近，将家国破碎的宏大悲痛渗透到自身白发；白诗以孤山寺至白沙堤的游踪为序，描绘一路早春所见",
+      "D. 两首诗均描写唐代国都的春景：杜诗写春天残破的国都乱草丛生，白诗写早春国都西湖的风光明媚"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "A、B、C三项从律诗押韵、颈联对仗、写景顺序角度赏析均准确无误；D项犯了历史地理常识错误：杜甫《春望》写于安史之乱沦陷中的唐代国都**长安**（“国破山河在，城春草木深”）；而白居易《钱塘湖春行》是其任杭州刺史时描写**杭州西湖**（钱塘湖）的早春美景，杭州在唐代是江南州郡（南宋才称临安行在），绝非唐代国都！故选 D。",
+    "consolidation_tip": "双诗对比防常识暗雷：《春望》“城春”是唐都**长安**；《钱塘湖春行》是**杭州西湖**（非唐代国都）！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_CHN_DC_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_04_01",
+      "CHN_8A_04_02"
+    ],
+    "prone_error_tag_codes": [
+      "MISREAD_CONDITION",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_DC_006",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "学习《生于忧患，死于安乐》后，归纳一词多义现象。下列选项中三个加点字的意思**都不相同**的一项是（  ）",
+    "options": [
+      "A. 斯**是**陋室 / 一身**是**胆 / 天将降大任于**是**人也",
+      "B. **曾**不若孀妻弱子 / **曾**几何时 / **曾**益其所不能",
+      "C. 国恒**亡** / 名存实**亡** / 河曲智叟**亡**以应",
+      "D. 见其**发**矢十中八九 / 百**发**百中 / 征于色，**发**于声，而后喻"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "逐项核对字义：\nA项前两个“是”均为判断动词“是”（仅第三个“是”为代词“这、这样的”）；\nB项三个“曾”意思全都不相同：①“曾不若孀妻弱子”（副词，加强否定语气，“连……都……”）；②“曾几何时”（副词，“曾经、才”，指时间过去没多久）；③“曾益其所不能”（通假字，同“增”，增加）——三者截然不同（B正确）！\nC项“国恒亡”与“名存实亡”中的“亡”均为“灭亡、消亡”（第三个同“无”）；\nD项“发矢”与“百发百中”中的“发”均为“发射（箭）”（第三个为显露、流露）。",
+    "consolidation_tip": "八上两大“曾”字必背区分：《愚公移山》“**曾**不能损/曾不若”读 zēng（副词“连……都”）；《生于忧患》“**曾**益”读 zēng（通“增”，增加）！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_CHN_DC_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_05_01"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_DC_007",
+    "subject": "语文",
+    "question_type": "short_answer",
+    "stem": "【名著阅读·我是荐书官】学校图书馆开展“我是荐书官”活动，请你从《昆虫记》《红星照耀中国》中任选一部，围绕“不一样的生活，一样的精彩”主题写一段荐书语（要求：结合书中具体人物/昆虫事迹与你的现实学习生活实际，100字左右）。",
+    "options": [],
+    "images": [],
+    "answer": "示例一（选《昆虫记》）：我推荐《昆虫记》。书中写蝉的幼虫在黑暗地下潜伏四年，才钻出地面在阳光下尽情高歌五周，用漫长隐忍换来生命极致的绽放。身处校园的我们拥有充裕的青春时光，虽与昆虫生命形态不同，但只要同样专注执着、不懈耕耘，也能活出一样精彩的生命！\n示例二（选《红星照耀中国》）：我推荐《红星照耀中国》。书中记录朱德少年时在四川乡村一边挑水放牛劳作、一边刻苦夜读追寻救国真理，还有长征路上乐观坚毅的“红小鬼”。如今我们生活在和平优渥的教室里安心读书，虽时代境遇不同，但坚守理想、奋发拼搏的青春同样精彩！",
+    "explanation": "满分 6 分采分结构：①明确亮出推荐书名（《昆虫记》或《红星照耀中国》）；②精准叙述书中 1 个真实具体细节（2分，如蝉地下四年地上五周、圣甲虫滚粪球、螳螂筑巢，或周恩来、朱德、彭德怀、红小鬼长征细节，严禁空泛套话）；③联系自身和平年代学生生活实际作对比（1分，“不一样的生活”）；④扣住共同奋斗精神升华“一样的精彩”（2分）＋语言流畅（1分）。",
+    "consolidation_tip": "北京名著小作文满分四格卡：【亮书名】＋【1个原著硬核细节】＋【联自身现实处境（不一样）】＋【扣共同精神主题（一样精彩）】！",
+    "difficulty": 3,
+    "score": 6,
+    "paper_code": "PAPER_CHN_DC_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_06_01"
+    ],
+    "prone_error_tag_codes": [
+      "INCOMPLETE_STEPS",
+      "EXPRESSION_GAP"
+    ]
+  },
+  {
+    "code": "Q_CHN_DC_008",
+    "subject": "语文",
+    "question_type": "short_answer",
+    "stem": "在吴思敬回忆散文《菜厂胡同7号：我的80年代》中，作者记叙自己在王府井旁13平方米无暖气的陋室里购书苦读、与诗人学者喝茶即兴朗诵诗歌、灯下拼搏十个月写出诗歌教材的岁月：①第④段特意宕开一笔写“我妻子回忆，有一次她下班回来，推着自行车刚一进院，就听到我房间里传出的高声朗诵声，进门发现是任洪渊在朗读他的新作”，这样写有何妙处？②结尾第⑧段说“如今菜厂胡同7号院已不复存在。但在我看来，菜厂胡同7号没有消失”，请解释“不复存在”与“没有消失”各自的含义及表达作用。",
+    "options": [],
+    "images": [],
+    "answer": "①妻子回忆的妙处：通过第三人称亲历者（妻子）的视角从侧面烘托出作者与友人在陋室中交流、朗诵诗歌时喧闹而热烈的场景氛围，增强了回忆的真实感与画面感，侧面展现精神生活的丰盈，引发读者共鸣。\n②矛盾句含义与作用：“不复存在”指随着王府井城市建设，菜厂胡同7号院实体建筑已被拆除的客观事实；“没有消失”指20世纪80年代那段清贫却炽热奋斗、谈笑有鸿儒的精神记忆永远鲜活保存在作者心底。看似矛盾对立的表述形成张力，更加深沉强烈地凸显了作者对那段青春岁月的深切怀念与珍视。",
+    "explanation": "本题考查北京散文阅读两大经典母题：\n①“宕开一笔写他人（妻子/旁观者）视角”＝**侧面烘托**（写出未进屋先闻高声朗诵的热烈忘我状态）＋**增强真实感/感染力**；\n②“看似矛盾结尾句（不复存在 vs 没有消失）”＝先拆表层物质实体义（院落拆迁消失）＋再拆深层精神情感义（热烈记忆永驻心间）＋点艺术效果（在矛盾反差中强化眷恋怀念之情）。",
+    "consolidation_tip": "散文两大母题秒杀词：插写旁人耳闻目睹必答“**侧面烘托**＋真实可感”；结尾“不在了却没消失”必答“**物质实体消逝 vs 精神记忆永存**，反差凸显挚爱怀念”！",
+    "difficulty": 4,
+    "score": 6,
+    "paper_code": "PAPER_CHN_DC_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_06_03"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "EXPRESSION_GAP"
+    ]
+  },
+  {
+    "code": "Q_CHN_CY_001",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "阅读“走近中国国家公园”主题开篇语：“从雪域高原的三江源头到南海之滨的热带雨林，从白山黑水的虎豹栖息地到碧水丹霞的武夷胜景……千山（jìng）____秀，草木葱茏；万壑争流，鸟兽灵动……感受惊喜**悄**然而生！”横线处填写汉字与加点字注音全都正确的一项是（  ）",
+    "options": [
+      "A. 竟  悄然（qiǎo）",
+      "B. 竟  悄然（qiāo）",
+      "C. 竞  悄然（qiǎo）",
+      "D. 竞  悄然（qiāo）"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "“千山竞秀，万壑争流”中“竞”与下句“争”相对仗，意为“竞争、竞相展示秀美”（立字头下面是“兄”，切勿写成完毕/竟然的“竟”！）；“悄”只有叠词“悄悄”读一声 qiāo，而在“悄然、悄无声息、悄怆幽邃”中统读三声 **qiǎo**！故选 C。",
+    "consolidation_tip": "满分铁律：与“万壑争流”对仗必写竞争的“**竞**”（中间有口非日）；“**悄**然/悄怆”永远读三声 **qiǎo**（只有叠词“悄悄”读一声）！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_CY_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_01_01"
+    ],
+    "prone_error_tag_codes": [
+      "MEMORY_DECAY",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_CHN_CY_002",
+    "subject": "语文",
+    "question_type": "fill_blank",
+    "stem": "【句子主干法诊治病句】阅读材料句：“在这 5 个国家公园里，庇护着近 30% 的陆域国家重点保护野生动植物。”提取该句主干发现只有谓语和宾语“庇护动植物”，存在成分残缺（缺主语）的语病。请写出最简洁的修改意见：____。",
+    "options": [],
+    "images": [],
+    "answer": "删去“在”和“里”（或改为：这5个国家公园庇护着近30%的陆域国家重点保护野生动植物）",
+    "explanation": "句首滥用介词结构“在……里”把原本作主语的“这 5 个国家公园”淹没成了状语，导致全句没有主语！最简洁规范的改法是直接删去介词“在”和方位词“里”，让“这 5 个国家公园”恢复为主语。",
+    "consolidation_tip": "病句头号杀手“介词吞主语”：句首一见“在……里/中”“通过……使……”“随着……让……”，立刻删掉一边介词放出真主语！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_CY_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_02_01"
+    ],
+    "prone_error_tag_codes": [
+      "FORMULA_MISUSE"
+    ]
+  },
+  {
+    "code": "Q_CHN_CY_003",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "阅读国家公园生灵文段：“可可西里雌性藏羚羊轻捷跃起，仿佛在湖边【翩翩起舞】；大熊猫国家公园里摇头晃脑的大熊猫、‘卖萌’的黄喉貂、迁徙的四川羚牛，用灵动和可爱【惟妙惟肖】地诉说着家园的美好；东北虎豹国家公园里高树与低树【俯仰生姿】；武夷山国家公园里虫鸣鸟叫、草木清香，令人【心旷神怡】。”文段中四字词语使用**不恰当**的一项是（  ）",
+    "options": [
+      "A. 翩翩起舞",
+      "B. 惟妙惟肖",
+      "C. 俯仰生姿",
+      "D. 心旷神怡"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "“惟妙惟肖”（出自课文《中国石拱桥》形容卢沟桥石刻狮子）意思是“描写、模仿或雕塑得极其逼真传神”。它的使用前提是必须有“人工艺术刻画或模仿某原型”！而句中写的是大自然中**真实活着的大熊猫、黄喉貂本身**，真动物自己活动不存在“模仿得像不像”，属典型适用对象错误，选 B。",
+    "consolidation_tip": "八上第一高频成语“惟妙惟肖”边界：卢沟桥**石刻狮子**、青铜**仙鹤雕塑**能用“惟妙惟肖”；森林里**真熊猫、真小鸟**绝不能用！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_CY_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_01_02"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_CHN_CY_004",
+    "subject": "语文",
+    "question_type": "fill_blank",
+    "stem": "【拟写新闻标题】请为下面这则消息拟写一个标题（不超过 15 个字）：\n“2023年8月19日，在第二届国家公园论坛开幕式上，国家林草局正式发布了中国国家公园标识。标识由地球、山、水、人和汉字书法等元素构成，连绵的山构成汉字‘众’，寓意众人携手保护自然资源，展现了生态功能和文化价值的有机融合。”",
+    "options": [],
+    "images": [],
+    "answer": "中国国家公园标识正式发布（或：国家林草局发布中国国家公园标识）",
+    "explanation": "拟写消息标题直抓第一句**导语**核心主谓宾：“国家林草局发布了中国国家公园标识”（15字）或以受事为主语“中国国家公园标识正式发布”（12字）。删去具体日期“2023年8月19日”与会议背景状语，写完后务必一个字一个字数清字数（$\\le 15$ 字）！",
+    "consolidation_tip": "新闻拟标题两步满分开锁：①抓第一句导语提主干“谁＋干了什么”（删时间地点背景）；②动笔数清字数严防超限！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_CY_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_02_04"
+    ],
+    "prone_error_tag_codes": [
+      "CALCULATION_SLIP",
+      "EXPRESSION_GAP"
+    ]
+  },
+  {
+    "code": "Q_CHN_CY_005",
+    "subject": "语文",
+    "question_type": "short_answer",
+    "stem": "现代作家郁达夫评价杜甫《春望》颈联“烽火连三月，家书抵万金”时赞叹：“一纸家书抵万金，少陵此语感人深。”请结合全诗背景，谈谈你对“家书抵万金”一句的理解与情感赏析。",
+    "options": [],
+    "images": [],
+    "answer": "“家书抵万金”运用夸张手法，极言战乱之中一封家书价值胜过万金，足见家书的极其难得与珍贵。安史之乱战火连绵不断，音信隔绝，一纸家书承载着远方妻儿亲人的生死安危；诗人借这人人共情的一封家书，将国家战祸动荡与百姓骨肉离散连接在一起，真挚深沉地表达了诗人忧国伤时、思家念亲的悲痛情怀。",
+    "explanation": "按北京朝阳统考阅卷细则（3分）：①解释诗句表层意思与手法（1分：夸张，战火连绵音讯断绝，家书极其难得珍贵，关乎亲人生死）；②分析深层情感（2分：将国破战祸与家庭民生相连，传达出“忧国伤时”与“思亲念家”交织的深沉情感，答全“忧国”和“思家”两面得满分！）。",
+    "consolidation_tip": "《春望》赏析采分双核：一要点明“夸张（极言战乱音信难得珍贵）”，二要双答“**忧国伤时＋思家念亲**”（只答思乡漏答忧国必扣分）！",
+    "difficulty": 3,
+    "score": 3,
+    "paper_code": "PAPER_CHN_CY_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_04_01"
+    ],
+    "prone_error_tag_codes": [
+      "INCOMPLETE_STEPS",
+      "EXPRESSION_GAP"
+    ]
+  },
+  {
+    "code": "Q_CHN_CY_006",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "《三峡》用凝练生动的四字格描绘了三峡多姿的山水风光，并与李白《早发白帝城》同写三峡猿声。下列对《三峡》语句及写景寓情的理解，**完全正确**的一项是（  ）",
+    "options": [
+      "A. “重岩叠嶂”——描写层层叠叠的悬崖峭壁，作者意在表现三峡地形错综复杂、难以辨认方向的特点",
+      "B. “素湍绿潭”——描写江水缓缓流动泛起白色清波、潭深水碧，给三峡春冬增添了一分沉静安详之美",
+      "C. “清荣峻茂”——四字分写“水清、树荣、山高、草盛”，凝练勾勒出春冬三峡秀美雅致、意趣横生的山水画卷",
+      "D. 郦道元写“高猿长啸，属引凄异”与李白写“两岸猿声啼不住，轻舟已过万重山”，均借猿声抒发了羁旅悲凄之情"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "A项“重岩叠嶂，隐天蔽日”意在突出三峡两岸山峰**高耸陡峭、连绵不断、遮天蔽日**的特点，而非“地形错综复杂难辨方向”（A错）；\nB项“湍”的意思是**急流**，“素湍”指激起白色浪花的急流（动态奔涌），与静态深沉的“绿潭”动静相映，说“江水缓缓流动”完全译错“湍”字（B错）！\nC项“清荣峻茂”承接上文四物：水清、树荣（茂盛）、山高（峻）、草盛（茂），四字一字一景，精准凝练（C完全正确）；\nD项郦道元写秋猿哀鸣表现三峡秋景的**凄婉悲凉**，而李白遇赦东归写猿声啼不住烘托的是轻舟飞驰的**欢快畅快**之情，情感截然相反（D错）。",
+    "consolidation_tip": "《三峡》两处高频丢分点：“素**湍**”是激起白浪的**急流**（绝非缓流）；同写猿声，郦道元是“悲凄”，李白《早发白帝城》是遇赦“畅快”！",
+    "difficulty": 3,
+    "score": 2,
+    "paper_code": "PAPER_CHN_CY_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_05_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_CY_007",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "阅读博物馆国宝说明文段：\n【材料二】“出土于殷墟妇好墓的鸮尊……尊是古代的盛酒器。它身高将近半米，头微昂，双翅并拢，用两足和下垂的尾部构成三个支撑点稳稳站立。鸮尊__①__。有专家认为商代人把鸮推崇为战神鸟，是克敌制胜的象征；也有专家认为商代人把鸮看作地位和权力的象征……”\n【材料三】“马王堆汉墓狸猫纹漆盘画有100多只狸猫。研究人员推测，狸猫纹图的出现__②__与汉朝席地分餐、防鼠偷吃的饮食习惯相关。”\n在①②两处依次填入语句，衔接与语言准确性最恰当的一项是（  ）",
+    "options": [
+      "A. ①不仅承载着商代文化的记忆，而且是造型独特的酒器    ②可能",
+      "B. ①不仅承载着商代文化的记忆，而且是造型独特的酒器    ②一定",
+      "C. ①不仅是造型独特的酒器，而且承载着商代文化的记忆    ②可能",
+      "D. ①不仅是造型独特的酒器，而且承载着商代文化的记忆    ②一定"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "①处是承上启下的过渡句：上文刚刚具体描摹了妇好鸮尊“昂头并翅、三点支撑站立”的**独特酒器造型**，下文紧接着展开专家对其商代战神鸟、权力象征的**文化内涵**阐释。按照“承上（造型独特酒器）→启下（承载商代文化记忆）”以及由器物表层到文化深层的递进逻辑，必选“不仅是造型独特的酒器，而且承载着商代文化的记忆”（排除A、B）；\n②处前有明确提示词“研究人员**推测**”，说明尚属学术推断而非定论，为体现说明文语言的严谨准确性，必选表或然的“可能”（排除D），选 C。",
+    "consolidation_tip": "过渡句填空铁律：“不仅 A（紧贴上文刚写完的内容），而且 B（引出下文马上要写的内容）”；见“推测/估计”必配“可能/或许”！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_CY_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_06_02",
+      "CHN_8A_02_03"
+    ],
+    "prone_error_tag_codes": [
+      "STRATEGY_BLOCK",
+      "MISREAD_CONDITION"
+    ]
+  },
+  {
+    "code": "Q_CHN_CY_008",
+    "subject": "语文",
+    "question_type": "fill_blank",
+    "stem": "【古诗文默写】郦道元在《三峡》中侧面烘托三峡两岸山高岭连、遮天蔽日的经典名句是：“自非亭午夜分，____。”",
+    "options": [],
+    "images": [],
+    "answer": "不见曦月",
+    "explanation": "“自非亭午夜分，不见曦月”意为如果不是正午和半夜，就看不见太阳和月亮（“曦”指日光，这里指太阳）。从侧面极力烘托出三峡重岩叠嶂、隐天蔽日的险峻高耸。注意“曦”左边是“日”字旁（切勿写成“夕”），右边上面是“羊”、中间是“禾”、下面是“戈”相关笔画！",
+    "consolidation_tip": "《三峡》默写头号易错字：“不见**曦**月”的“曦”指日光，左边必是“日”字旁，绝不能写成“夕月”！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_CY_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_03_01",
+      "CHN_8A_05_03"
+    ],
+    "prone_error_tag_codes": [
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_CY_009",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "结合《三峡》“两岸连山，略无**阙**处”与苏轼《记承天寺夜游》“**但**少闲人如吾两人者耳”等八上写景文言名篇，下列对加点文言词语的解释**完全正确**的一项是（  ）",
+    "options": [
+      "A. “略无阙处”中的“阙”读 què，指宫殿城楼；“但少闲人”中的“但”意为“但是”",
+      "B. “略无阙处”中的“阙”同“缺”，指空隙、缺口；“但少闲人”中的“但”是古今异义词，意为“只是”",
+      "C. “略无阙处”中的“略无”意为“稍微没有”；“但少闲人”中的“闲人”指无所事事的懒人",
+      "D. “自非亭午夜分”中的“自”意为“自从”；“月色入户，欣然起行”中的“户”指窗户"
+    ],
+    "images": [],
+    "answer": "B",
+    "explanation": "A、B项：“略无阙处”中“略无”意为“完全没有”（C错），“阙”是通假字，同“缺”，读 quē，意为空隙、缺口（A错）；《记承天寺夜游》“但少闲人如吾两人者耳”中“但”是古今异义副词，意为“**只是、不过**”（绝不能按现代汉语译成转折连词“但是”！A错、B正确），“闲人”指具有闲情雅致、不汲汲于名利的人（C错）；D项“自非”的“自”意为“如果”，“月色入户”的“户”指门（D错）。",
+    "consolidation_tip": "八上写景文言双必考：“略无**阙**处”通“缺”（空隙缺口）；“**但**少闲人/但微颔之”的“但”永远译作“**只是**”（绝非“但是”）！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_CY_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_05_03"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION",
+      "MEMORY_DECAY"
+    ]
+  },
+  {
+    "code": "Q_CHN_XC_001",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "阅读北京中轴线博物馆“文物探鸟”文段：“春秋莲鹤方壶双层**镂**雕莲瓣盖上立有一只展翅欲飞的仙鹤……据记**载**，复杂青铜器常使用失蜡法、分铸法。西汉彩绘雁鱼青铜釭灯背部的灯罩可转动开合，以便调节灯光方向和防 yù（  ）来风；雁腹内盛清水，灯烟经雁颈‘suì（  ）道’溶入水中减少污染。”下列对字音和字形判断**全部正确**的一项是（  ）",
+    "options": [
+      "A. “镂雕”的“镂”读作“lóu”，“防 yù”应写为“防御”",
+      "B. “镂雕”的“镂”读作“lòu”，“防 yù”应写为“防卸”",
+      "C. “记载”的“载”读作“zǎi”，“suì 道”应写为“隧道”",
+      "D. “记载”的“载”读作“zài”，“suì 道”应写为“邃道”"
+    ],
+    "images": [],
+    "answer": "C",
+    "explanation": "逐字核查：①“镂雕、镌镂”中的“镂”读四声 **lòu**（切勿因右旁“娄”误读二声 lóu，排除A）；②“防御”的“御”左边是双人旁“彳”、中间是“卸”的左半加“卩”，意为抵挡，绝不能写成拆卸的“卸”（排除B）；③“记载”表文字记录读三声 **zǎi**；④中空通道应写作左耳旁“**隧**道”（“深邃”的“邃”是穴宝盖，形容深远，排除D）。故 C 全部正确。",
+    "consolidation_tip": "八上西城东城海淀三区同考高频字：雕**镂**（lòu，四声！）、防**御**（双人旁非卸）、**隧**道（左耳旁非穴宝盖邃）、记**载**（zǎi）！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_XC_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_01_01"
+    ],
+    "prone_error_tag_codes": [
+      "MEMORY_DECAY",
+      "CONCEPT_CONFUSION"
+    ]
+  },
+  {
+    "code": "Q_CHN_XC_002",
+    "subject": "语文",
+    "question_type": "single_choice",
+    "stem": "为上题青铜器文段两处横线选填成语：“莲鹤方壶双层镂雕莲瓣盖上立有一只展翅欲飞的仙鹤，铸造得__①__……西汉彩绘雁鱼青铜釭灯灯烟经雁颈溶入腹内清水中减少污染，这样的设计达到了器物形式与功能的完美统一，堪称__②__。”最恰当的一项是（  ）",
+    "options": [
+      "A. ①入木三分    ②妙手偶得",
+      "B. ①入木三分    ②巧妙绝伦",
+      "C. ①惟妙惟肖    ②妙手偶得",
+      "D. ①惟妙惟肖    ②巧妙绝伦"
+    ],
+    "images": [],
+    "answer": "D",
+    "explanation": "①处形容青铜铸造的仙鹤艺术形象栩栩如生、模仿真鹤极其逼真：“入木三分”专指书法笔力刚劲或议论分析深刻，不能形容雕塑逼真；“惟妙惟肖”专指刻画模仿得十分逼真（锁定C、D）；\n②处形容雁鱼青铜釭灯兼顾造型美观与环保吸烟的精巧工业设计：“妙手偶得”（出自茅盾《白杨礼赞》）专指文学素养深厚的人偶然间得到佳句妙词，不能形容器物构造；“巧妙绝伦”（出自《中国石拱桥》）指方法或技术灵巧高明、超乎寻常，完美契合器物设计（选 D）。",
+    "consolidation_tip": "八上课文源生成语对决：“入木三分”管书法与评论，“妙手偶得”管诗文灵感；雕塑逼真用“惟妙惟肖”，器物桥灯精巧用“巧妙绝伦”！",
+    "difficulty": 2,
+    "score": 2,
+    "paper_code": "PAPER_CHN_XC_2024",
+    "knowledge_point_codes": [
+      "CHN_8A_01_02"
+    ],
+    "prone_error_tag_codes": [
+      "CONCEPT_CONFUSION"
+    ]
+  }
+]

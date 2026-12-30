@@ -1,0 +1,90 @@
+[
+  {
+    "code": "CONCEPT_CONFUSION",
+    "name": "概念混淆",
+    "category": "认知理解",
+    "color": "#EF4444",
+    "icon": "Warning",
+    "severity_weight": 1.35,
+    "memory_interval_factor": 0.85,
+    "recommended_intervals": "1天 → 3天 → 7天 → 14天 → 30天",
+    "coach_advice": "通过正反例对比与边界辨析题打破模糊记忆（如实像与虚像、液化与凝华、最简分式与因式分解），必须用变式真题对比练替代原题重做，切忌死记硬背。"
+  },
+  {
+    "code": "MISREAD_CONDITION",
+    "name": "审题不清",
+    "category": "审题习惯",
+    "color": "#F97316",
+    "icon": "View",
+    "severity_weight": 1.15,
+    "memory_interval_factor": 0.95,
+    "recommended_intervals": "1天 → 4天 → 9天 → 18天 → 30天",
+    "coach_advice": "养成“动笔圈画题干限定词”的肌肉记忆（如“不正确”“完全通过大桥”“完全在隧道内”“不重合”），选答前停顿2秒反向核对题干问法与物理量单位。"
+  },
+  {
+    "code": "FORMULA_MISUSE",
+    "name": "公式定理误用",
+    "category": "方法迁移",
+    "color": "#F59E0B",
+    "icon": "Operation",
+    "severity_weight": 1.3,
+    "memory_interval_factor": 0.85,
+    "recommended_intervals": "1天 → 3天 → 7天 → 15天 → 30天",
+    "coach_advice": "不仅要熟记公式形态，更要卡死定理成立的前提边界（如SSA不能证三角形全等、分式分子分母同乘整式须不为0、全程平均速度必须用总路程除以总时间）。"
+  },
+  {
+    "code": "CALCULATION_SLIP",
+    "name": "计算粗心",
+    "category": "运算执行",
+    "color": "#3B82F6",
+    "icon": "EditPen",
+    "severity_weight": 1.1,
+    "memory_interval_factor": 1.05,
+    "recommended_intervals": "2天 → 6天 → 15天 → 30天",
+    "coach_advice": "复习间隔可适当拉长，但每次复验必须分区规范书写草稿纸；遇到分式去分母变号、负整数指数幂、科学记数法小数位数与km/h换算m/s时强制逆向验算一步。"
+  },
+  {
+    "code": "STRATEGY_BLOCK",
+    "name": "思维卡壳/缺辅助线",
+    "category": "思维建模",
+    "color": "#8B5CF6",
+    "icon": "Compass",
+    "severity_weight": 1.4,
+    "memory_interval_factor": 0.8,
+    "recommended_intervals": "1天 → 3天 → 6天 → 14天 → 28天",
+    "coach_advice": "建立初二核心母题“条件→辅助线/模型”条件反射：见折线和最小作轴对称（将军饮马），见角平分线或中点想截长补短/倍长中线，见无量筒测密度想标记补水等体积代换。"
+  },
+  {
+    "code": "INCOMPLETE_STEPS",
+    "name": "步骤漏解/忘验根",
+    "category": "严谨推理",
+    "color": "#EC4899",
+    "icon": "DocumentChecked",
+    "severity_weight": 1.25,
+    "memory_interval_factor": 0.9,
+    "recommended_intervals": "1天 → 3天 → 7天 → 15天 → 30天",
+    "coach_advice": "牢记初二高频“防漏双保险”：①解分式方程写完解后立刻检验最简公分母是否为0；②等腰三角形无图求角、完全平方式求参、全等格点坐标必须分类讨论并用三边关系排伪。"
+  },
+  {
+    "code": "MEMORY_DECAY",
+    "name": "记忆遗忘",
+    "category": "记忆提取",
+    "color": "#14B8A6",
+    "icon": "Clock",
+    "severity_weight": 1.2,
+    "memory_interval_factor": 0.75,
+    "recommended_intervals": "12小时 → 2天 → 5天 → 12天 → 25天",
+    "coach_advice": "针对古诗文易错字、文言通假与一词多义、字音字形、名著细节及物理常数，采用高频短耗时“闭卷主动默写检索”（Testing Effect），前3天加密复现阻断艾宾浩斯陡降区。"
+  },
+  {
+    "code": "EXPRESSION_GAP",
+    "name": "答题表达欠规范",
+    "category": "规范表达",
+    "color": "#6366F1",
+    "icon": "ChatLineSquare",
+    "severity_weight": 1.15,
+    "memory_interval_factor": 0.9,
+    "recommended_intervals": "1天 → 4天 → 8天 → 16天 → 30天",
+    "coach_advice": "严格对齐北京中考阅卷采分点句式：物理控制变量结论必写“在……相同时，……越……，……越……”；语文古诗文与散文赏析必按“手法/炼字+画面特征+情感主旨”三段式作答。"
+  }
+]

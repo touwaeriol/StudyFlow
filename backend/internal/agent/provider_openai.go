@@ -129,7 +129,7 @@ func runOpenAIProvider(
 		})
 	}
 
-	httpClient := &http.Client{Timeout: 65 * time.Second}
+	httpClient := &http.Client{Timeout: 110 * time.Second}
 	allSteps := make([]dto.AgentToolCallStepDTO, 0)
 	allCards := make([]dto.AgentActionCardDTO, 0)
 	stepCounter := 0

@@ -90,6 +90,14 @@ const providerPresets: ProviderPreset[] = [
     ai_anthropic_version: '2023-06-01',
   },
   {
+    label: 'CodingPlus GPT-6.3-Astra',
+    tag: '推荐 · OpenAI 协议',
+    ai_provider: 'openai',
+    ai_base_url: 'https://api.codingplus.ai/',
+    ai_model: 'gpt-6.3-astra',
+    ai_auth_mode: 'auto',
+  },
+  {
     label: 'OpenAI GPT-4o-mini / GPT-4.1',
     tag: 'OpenAI 协议',
     ai_provider: 'openai',

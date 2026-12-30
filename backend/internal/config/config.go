@@ -1,6 +1,7 @@
 package config
 
 import (
+	"bufio"
 	"os"
 	"strconv"
 	"strings"
@@ -31,6 +32,7 @@ type Config struct {
 }
 
 func Load() Config {
+	loadDotEnvFiles("./.env", "../.env")
 	maxSteps, err := strconv.Atoi(getEnv("AI_MAX_TOOL_STEPS", "6"))
 	if err != nil || maxSteps < 1 || maxSteps > 12 {
 		maxSteps = 6
@@ -69,4 +71,30 @@ func getEnv(key, fallback string) string {
 		return v
 	}
 	return fallback
+}
+
+func loadDotEnvFiles(paths ...string) {
+	for _, p := range paths {
+		f, err := os.Open(p)
+		if err != nil {
+			continue
+		}
+		scanner := bufio.NewScanner(f)
+		for scanner.Scan() {
+			line := strings.TrimSpace(scanner.Text())
+			if line == "" || strings.HasPrefix(line, "#") {
+				continue
+			}
+			idx := strings.IndexByte(line, '=')
+			if idx <= 0 {
+				continue
+			}
+			k := strings.TrimSpace(line[:idx])
+			v := strings.Trim(strings.TrimSpace(line[idx+1:]), `"'`)
+			if k != "" && strings.TrimSpace(os.Getenv(k)) == "" {
+				_ = os.Setenv(k, v)
+			}
+		}
+		_ = f.Close()
+	}
 }

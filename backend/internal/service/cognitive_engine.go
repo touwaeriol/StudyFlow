@@ -183,6 +183,19 @@ func (s *CognitiveService) GetOrInitSettings() model.SystemSetting {
 		st.AITemperature = 0.3
 		dirty = true
 	}
+	if strings.TrimSpace(st.AIAPIKey) == "" && strings.TrimSpace(s.Cfg.AIAPIKey) != "" {
+		st.AIAPIKey = strings.TrimSpace(s.Cfg.AIAPIKey)
+		if strings.TrimSpace(s.Cfg.AIBaseURL) != "" {
+			st.AIBaseURL = strings.TrimSpace(s.Cfg.AIBaseURL)
+		}
+		if strings.TrimSpace(s.Cfg.AIModel) != "" {
+			st.AIModel = strings.TrimSpace(s.Cfg.AIModel)
+		}
+		if strings.TrimSpace(s.Cfg.AIProvider) != "" {
+			st.AIProvider = strings.ToLower(strings.TrimSpace(s.Cfg.AIProvider))
+		}
+		dirty = true
+	}
 	if dirty {
 		_ = s.DB.Save(&st).Error
 	}
@@ -1047,11 +1060,11 @@ func (s *CognitiveService) callOpenAICompatibleAdvisor(ctx context.Context, st m
 			{"role": "system", "content": "你是一位温暖鼓励型的初中认知记忆科学导师，请用一句话（60字以内）给初二学生给出今日错题记忆巩固建议。"},
 			{"role": "user", "content": fmt.Sprintf("学生当前错题库共%d题，今日到期需巩固%d题，当前平均记忆留存率%.1f%%，主攻初二物理透镜、数学分式与语文古诗文。", totalItems, dueCount, retention)},
 		},
-		"max_tokens":  120,
+		"max_tokens":  240,
 		"temperature": 0.7,
 	}
 	b, _ := json.Marshal(reqBody)
-	reqCtx, cancel := context.WithTimeout(ctx, 8*time.Second)
+	reqCtx, cancel := context.WithTimeout(ctx, 25*time.Second)
 	defer cancel()
 
 	req, err := http.NewRequestWithContext(reqCtx, http.MethodPost, endpoint, bytes.NewReader(b))

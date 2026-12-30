@@ -274,6 +274,7 @@ func (h *Handler) CreateMistake(c *gin.Context) {
 		CustomStem          string   `json:"custom_stem"`
 		CustomType          string   `json:"custom_type"`
 		CustomOptions       []string `json:"custom_options"`
+		CustomImages        []string `json:"custom_images"`
 		CustomAnswer        string   `json:"custom_answer"`
 		CustomExplanation   string   `json:"custom_explanation"`
 		MyWrongAnswer       string   `json:"my_wrong_answer"`
@@ -316,13 +317,28 @@ func (h *Handler) CreateMistake(c *gin.Context) {
 		if qType == "" {
 			qType = "single_choice"
 		}
+		cleanImages := make([]string, 0, len(req.CustomImages))
+		for _, img := range req.CustomImages {
+			img = strings.TrimSpace(strings.ReplaceAll(img, "\\", "/"))
+			if img == "" {
+				continue
+			}
+			if !strings.HasPrefix(img, "/uploads/") && !strings.HasPrefix(img, "http://") && !strings.HasPrefix(img, "https://") && !strings.HasPrefix(img, "data:image/") {
+				if strings.HasPrefix(img, "uploads/") {
+					img = "/" + img
+				} else {
+					img = "/uploads/" + strings.TrimLeft(img, "/")
+				}
+			}
+			cleanImages = append(cleanImages, img)
+		}
 		q = model.Question{
 			Code:             fmt.Sprintf("Q_CUSTOM_U%d_%d", userID, time.Now().UnixNano()),
 			Subject:          subj,
 			QuestionType:     qType,
 			Stem:             stem,
 			OptionsJSON:      model.EncodeStringSlice(req.CustomOptions),
-			ImagesJSON:       "[]",
+			ImagesJSON:       model.EncodeStringSlice(cleanImages),
 			Answer:           strings.TrimSpace(req.CustomAnswer),
 			Explanation:      strings.TrimSpace(req.CustomExplanation),
 			ConsolidationTip: "结合错因反思定期完成闭卷变式复验。",

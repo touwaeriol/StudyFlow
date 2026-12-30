@@ -192,6 +192,7 @@ type AgentMessage struct {
 	ConversationID  uint      `gorm:"index;not null"`
 	Role            string    `gorm:"size:32;not null;default:'user'"`
 	Content         string    `gorm:"type:text;not null;default:''"`
+	AttachmentsJSON string    `gorm:"column:attachments_json;type:text;not null;default:'[]'"`
 	ToolCallsJSON   string    `gorm:"column:tool_calls_json;type:text;not null;default:'[]'"`
 	ActionCardsJSON string    `gorm:"column:action_cards_json;type:text;not null;default:'[]'"`
 	Provider        string    `gorm:"size:32;not null;default:''"`

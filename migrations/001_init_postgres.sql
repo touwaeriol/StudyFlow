@@ -226,6 +226,7 @@ CREATE TABLE IF NOT EXISTS agent_messages (
     conversation_id BIGINT NOT NULL REFERENCES agent_conversations(id) ON DELETE CASCADE,
     role VARCHAR(32) NOT NULL DEFAULT 'user',
     content TEXT NOT NULL DEFAULT '',
+    attachments_json TEXT NOT NULL DEFAULT '[]',
     tool_calls_json TEXT NOT NULL DEFAULT '[]',
     action_cards_json TEXT NOT NULL DEFAULT '[]',
     provider VARCHAR(32) NOT NULL DEFAULT '',

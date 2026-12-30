@@ -14,12 +14,14 @@ const BuiltinPlannerModelName = "StudyFlow-Cognitive-Planner-v2"
 func runBuiltinPlanner(
 	ctx context.Context,
 	userPrompt string,
+	attachments []dto.AgentAttachmentDTO,
+	docContext string,
 	execCtx ExecContext,
 	registry *ToolRegistry,
 	hooks StreamHooks,
 ) (ProviderRunResult, error) {
-	allSteps := make([]dto.AgentToolCallStepDTO, 0, 4)
-	allCards := make([]dto.AgentActionCardDTO, 0, 2)
+	allSteps := make([]dto.AgentToolCallStepDTO, 0, 5)
+	allCards := make([]dto.AgentActionCardDTO, 0, 3)
 	stepNum := 0
 
 	callTool := func(name string, args map[string]any) map[string]any {
@@ -37,8 +39,36 @@ func runBuiltinPlanner(
 	}
 
 	scene := strings.TrimSpace(execCtx.Scene)
-	pLower := strings.ToLower(userPrompt)
-	detectedSubj := detectSubjectFromPrompt(userPrompt)
+	combinedInput := userPrompt + "\n" + docContext
+	pLower := strings.ToLower(combinedInput)
+	detectedSubj := detectSubjectFromPrompt(combinedInput)
+
+	var md strings.Builder
+	if len(attachments) > 0 {
+		md.WriteString("### 📎 多模态附件智能解析概览\n\n")
+		for _, att := range attachments {
+			md.WriteString(fmt.Sprintf("- **《%s》**（`%s` · %s）\n", att.Name, att.Ext, att.ParseSummary))
+			if strings.TrimSpace(att.ExtractedText) != "" {
+				md.WriteString(fmt.Sprintf("  > 提取摘要：*%s*\n", TruncateRunes(strings.ReplaceAll(strings.TrimSpace(att.ExtractedText), "\n", " "), 150)))
+			}
+		}
+		md.WriteString("\n")
+
+		// If user explicitly asks to record/save uploaded file or image into mistake notebook in builtin mode
+		if strings.Contains(userPrompt, "录入错题") || strings.Contains(userPrompt, "记入错题") || strings.Contains(userPrompt, "加入错题") || strings.Contains(userPrompt, "收入错题") {
+			stemText := strings.TrimSpace(attachments[0].ExtractedText)
+			if stemText == "" {
+				stemText = fmt.Sprintf("【图片错题《%s》】%s", attachments[0].Name, strings.TrimSpace(userPrompt))
+			}
+			callTool("record_mistake_to_notebook", map[string]any{
+				"subject":          firstNonEmptyStr(detectedSubj, "物理"),
+				"stem":             TruncateRunes(stemText, 600),
+				"why_wrong":        "通过 AI 多模态附件上传录入，待结合管理后台多模态视觉大模型补充细粒度 OCR 批注。",
+				"error_tag_codes":  []string{"CONCEPT_CONFUSION"},
+				"image_urls":       execCtx.UploadedImageURLs,
+			})
+		}
+	}
 
 	// Infer specialized scene from prompt keywords if generic coach_chat
 	if scene == "" || scene == "coach_chat" {
@@ -57,8 +87,6 @@ func runBuiltinPlanner(
 			scene = "profile_audit"
 		}
 	}
-
-	var md strings.Builder
 
 	switch scene {
 	case "mistake_diagnosis":

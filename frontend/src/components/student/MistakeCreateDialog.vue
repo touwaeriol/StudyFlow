@@ -1,10 +1,16 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
-import { Search, Check } from '@element-plus/icons-vue'
-import { bankApi, mistakeApi } from '@/api'
+import { Search, Check, Picture, Close, Loading } from '@element-plus/icons-vue'
+import { agentApi, bankApi, mistakeApi } from '@/api'
 import { useAuthStore } from '@/stores/auth'
-import type { ErrorTagDTO, KnowledgePointDTO, MistakeDTO, QuestionDTO } from '@/types/api'
+import type {
+  AgentAttachmentDTO,
+  ErrorTagDTO,
+  KnowledgePointDTO,
+  MistakeDTO,
+  QuestionDTO,
+} from '@/types/api'
 import MathText from '@/components/common/MathText.vue'
 import SubjectPill from './SubjectPill.vue'
 import { getQuestionTypeLabel } from './uiHelpers'
@@ -36,6 +42,13 @@ const bankSubject = ref('')
 const bankKeyword = ref('')
 const bankQuestions = ref<QuestionDTO[]>([])
 const selectedQuestion = ref<QuestionDTO | null>(null)
+
+// Custom entry image upload / paste state
+const customImages = ref<AgentAttachmentDTO[]>([])
+const uploadingImages = ref(false)
+const isImgDragOver = ref(false)
+const customImgInputRef = ref<HTMLInputElement | null>(null)
+const customImageUrls = computed(() => customImages.value.map((img) => img.url))
 
 const reflectionTemplates = [
   '审题时漏看了关键限定条件，导致方向选反',
@@ -117,6 +130,89 @@ function appendTemplate(tpl: string) {
   form.why_wrong = form.why_wrong ? `${form.why_wrong}；${tpl}` : tpl
 }
 
+async function uploadCustomImageFiles(rawFiles: File[]) {
+  const imgFiles = rawFiles.filter(
+    (f) => f.type.startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp)$/i.test(f.name || '')
+  )
+  if (imgFiles.length === 0) {
+    ElMessage.warning('请选择或粘贴图片格式的错题截图（PNG / JPG / WebP）')
+    return
+  }
+  const normalized = imgFiles.map((f, idx) => {
+    if (!f.name || f.name === 'image.png' || f.name === 'blob') {
+      const ext = f.type.split('/')[1] || 'png'
+      const ts = new Date().toTimeString().slice(0, 8).replace(/:/g, '')
+      return new File([f], `错题截图_${ts}_${idx + 1}.${ext}`, { type: f.type || 'image/png' })
+    }
+    return f
+  })
+
+  uploadingImages.value = true
+  try {
+    const uploaded = await agentApi.uploadFiles(normalized)
+    customImages.value = [...customImages.value, ...uploaded.filter((u) => u.kind === 'image' || u.url)]
+    ElMessage.success(`已上传 ${uploaded.length} 张错题原图`)
+  } finally {
+    uploadingImages.value = false
+  }
+}
+
+function triggerCustomImagePick() {
+  customImgInputRef.value?.click()
+}
+
+function onCustomImgInputChange(e: Event) {
+  const input = e.target as HTMLInputElement
+  if (input.files && input.files.length > 0) {
+    void uploadCustomImageFiles(Array.from(input.files))
+  }
+  input.value = ''
+}
+
+function handleCustomImgDrop(e: DragEvent) {
+  e.preventDefault()
+  isImgDragOver.value = false
+  if (e.dataTransfer?.files?.length) {
+    void uploadCustomImageFiles(Array.from(e.dataTransfer.files))
+  }
+}
+
+function handleCustomPaste(e: ClipboardEvent) {
+  const cd = e.clipboardData
+  if (!cd) return
+  const files: File[] = []
+  if (cd.items && cd.items.length > 0) {
+    for (let i = 0; i < cd.items.length; i++) {
+      const item = cd.items[i]
+      if (item.kind === 'file') {
+        const f = item.getAsFile()
+        if (f && (f.type.startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp)$/i.test(f.name))) {
+          files.push(f)
+        }
+      }
+    }
+  }
+  if (files.length === 0 && cd.files && cd.files.length > 0) {
+    for (let i = 0; i < cd.files.length; i++) {
+      const f = cd.files[i]
+      if (f.type.startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp)$/i.test(f.name)) {
+        files.push(f)
+      }
+    }
+  }
+  if (files.length > 0) {
+    const hasText = Array.from(cd.types || []).includes('text/plain') && cd.getData('text/plain').trim().length > 0
+    if (!hasText) {
+      e.preventDefault()
+    }
+    void uploadCustomImageFiles(files)
+  }
+}
+
+function removeCustomImage(idx: number) {
+  customImages.value.splice(idx, 1)
+}
+
 function resetForm() {
   form.subject = '物理'
   form.custom_type = 'single_choice'
@@ -132,6 +228,7 @@ function resetForm() {
   form.error_tag_codes = []
   form.knowledge_point_codes = []
   form.severity = 2
+  customImages.value = []
 }
 
 watch(
@@ -158,8 +255,8 @@ async function handleSubmit() {
       return
     }
   } else {
-    if (!form.custom_stem.trim()) {
-      ElMessage.warning('请填写错题题干内容（支持 $LaTeX$ 公式）')
+    if (!form.custom_stem.trim() && customImages.value.length === 0) {
+      ElMessage.warning('请填写错题题干内容（支持 $LaTeX$ 公式）或上传/粘贴错题截图')
       return
     }
     if (!form.custom_answer.trim()) {
@@ -196,9 +293,16 @@ async function handleSubmit() {
     const created = await mistakeApi.create({
       question_id: activeTab.value === 'bank' ? selectedQuestion.value?.id : undefined,
       subject: activeTab.value === 'bank' ? selectedQuestion.value!.subject : form.subject,
-      custom_stem: activeTab.value === 'custom' ? form.custom_stem.trim() : undefined,
+      custom_stem:
+        activeTab.value === 'custom'
+          ? form.custom_stem.trim() || '（详见错题原图截图）'
+          : undefined,
       custom_type: activeTab.value === 'custom' ? form.custom_type : undefined,
       custom_options: activeTab.value === 'custom' ? customOptions : undefined,
+      custom_images:
+        activeTab.value === 'custom' && customImages.value.length > 0
+          ? customImages.value.map((img) => img.url)
+          : undefined,
       custom_answer: activeTab.value === 'custom' ? form.custom_answer.trim() : undefined,
       custom_explanation: activeTab.value === 'custom' ? form.custom_explanation.trim() : undefined,
       my_wrong_answer: form.my_wrong_answer.trim(),
@@ -295,7 +399,7 @@ async function handleSubmit() {
     </div>
 
     <!-- Tab 2: Custom Manual Entry -->
-    <div v-else class="custom-entry-section">
+    <div v-else class="custom-entry-section" @paste="handleCustomPaste">
       <div class="row-2">
         <div class="form-block">
           <label class="f-label">所属学科 *</label>
@@ -327,6 +431,61 @@ async function handleSubmit() {
         <div v-if="form.custom_stem.trim()" class="latex-preview">
           <span class="latex-preview__tag">公式排版预览：</span>
           <MathText :text="form.custom_stem" />
+        </div>
+      </div>
+
+      <!-- Mistake Image / Screenshot Upload & Ctrl+V Paste Box -->
+      <div class="form-block">
+        <label class="f-label">
+          🖼️ 错题原图 / 截图（支持点击上传、拖拽或在此处按 Ctrl+V 粘贴截图）
+        </label>
+        <input
+          ref="customImgInputRef"
+          type="file"
+          accept="image/*"
+          multiple
+          hidden
+          @change="onCustomImgInputChange"
+        />
+        <div
+          class="mistake-img-dropzone"
+          :class="{ 'is-dragover': isImgDragOver }"
+          tabindex="0"
+          @click="triggerCustomImagePick"
+          @dragover.prevent="isImgDragOver = true"
+          @dragleave.prevent="isImgDragOver = false"
+          @drop="handleCustomImgDrop"
+        >
+          <el-icon v-if="uploadingImages" class="spin-icon" :size="20"><Loading /></el-icon>
+          <el-icon v-else :size="20" color="#4F46E5"><Picture /></el-icon>
+          <span>
+            {{
+              uploadingImages
+                ? '正在上传错题截图...'
+                : '点击选择图片、拖拽图片至此，或在弹窗内直接按 Ctrl+V 粘贴截图'
+            }}
+          </span>
+        </div>
+
+        <div v-if="customImages.length > 0" class="custom-img-thumbs">
+          <div v-for="(img, idx) in customImages" :key="img.id || img.url" class="custom-img-item">
+            <el-image
+              :src="img.url"
+              :preview-src-list="customImageUrls"
+              :initial-index="idx"
+              fit="cover"
+              preview-teleported
+              class="custom-img-el"
+            />
+            <button
+              type="button"
+              class="custom-img-del"
+              title="移除图片"
+              @click.stop="removeCustomImage(idx)"
+            >
+              <el-icon><Close /></el-icon>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -708,6 +867,87 @@ async function handleSubmit() {
   padding: 18px;
   font-size: 12.5px;
   color: #94a3b8;
+}
+
+.mistake-img-dropzone {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1.5px dashed #a5b4fc;
+  background: #f5f7ff;
+  color: #4338ca;
+  font-size: 12.8px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  outline: none;
+}
+
+.mistake-img-dropzone:hover,
+.mistake-img-dropzone:focus,
+.mistake-img-dropzone.is-dragover {
+  background: #eef2ff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.custom-img-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.custom-img-item {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+.custom-img-el {
+  width: 100%;
+  height: 100%;
+}
+
+.custom-img-del {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.custom-img-del:hover {
+  background: #ef4444;
+}
+
+.spin-icon {
+  animation: sf-spin 1s linear infinite;
+}
+
+@keyframes sf-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (max-width: 720px) {

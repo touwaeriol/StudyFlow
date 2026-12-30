@@ -48,7 +48,16 @@ func applyAnthropicHeaders(req *http.Request, st model.SystemSetting) {
 	}
 }
 
-func buildAnthropicAlternatingMessages(history []AgentTurnMessage, userPrompt string) []map[string]any {
+func isAnthropicSupportedImageMime(m string) bool {
+	switch m {
+	case "image/jpeg", "image/png", "image/gif", "image/webp":
+		return true
+	default:
+		return false
+	}
+}
+
+func buildAnthropicAlternatingMessages(history []AgentTurnMessage, userPrompt string, visionImages []VisionImageInput) []map[string]any {
 	type pair struct {
 		role string
 		text string
@@ -80,12 +89,39 @@ func buildAnthropicAlternatingMessages(history []AgentTurnMessage, userPrompt st
 		cleaned = append(cleaned, pair{role: "user", text: userPrompt})
 	}
 
+	validImgBlocks := make([]map[string]any, 0, len(visionImages))
+	for _, img := range visionImages {
+		if isAnthropicSupportedImageMime(img.MimeType) && img.Base64Data != "" {
+			validImgBlocks = append(validImgBlocks, map[string]any{
+				"type": "image",
+				"source": map[string]any{
+					"type":       "base64",
+					"media_type": img.MimeType,
+					"data":       img.Base64Data,
+				},
+			})
+		}
+	}
+
 	msgs := make([]map[string]any, 0, len(cleaned)+8)
-	for _, c := range cleaned {
-		msgs = append(msgs, map[string]any{
-			"role":    c.role,
-			"content": c.text,
-		})
+	for idx, c := range cleaned {
+		isLastUser := idx == len(cleaned)-1 && c.role == "user"
+		if isLastUser && len(validImgBlocks) > 0 {
+			blocks := append([]map[string]any{}, validImgBlocks...)
+			blocks = append(blocks, map[string]any{
+				"type": "text",
+				"text": c.text,
+			})
+			msgs = append(msgs, map[string]any{
+				"role":    "user",
+				"content": blocks,
+			})
+		} else {
+			msgs = append(msgs, map[string]any{
+				"role":    c.role,
+				"content": c.text,
+			})
+		}
 	}
 	return msgs
 }
@@ -96,6 +132,7 @@ func runAnthropicProvider(
 	systemPrompt string,
 	history []AgentTurnMessage,
 	userPrompt string,
+	visionImages []VisionImageInput,
 	execCtx ExecContext,
 	registry *ToolRegistry,
 	hooks StreamHooks,
@@ -114,7 +151,7 @@ func runAnthropicProvider(
 		temp = 0.3
 	}
 
-	messages := buildAnthropicAlternatingMessages(history, userPrompt)
+	messages := buildAnthropicAlternatingMessages(history, userPrompt, visionImages)
 
 	roleTools := registry.ListForRole(execCtx.CallerRole)
 	anthTools := make([]map[string]any, 0, len(roleTools))

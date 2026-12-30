@@ -16,6 +16,7 @@ type ExecContext struct {
 	EffectiveTargetUserID uint
 	MistakeID             uint
 	Scene                 string
+	UploadedImageURLs     []string
 }
 
 type ToolStartEvent struct {

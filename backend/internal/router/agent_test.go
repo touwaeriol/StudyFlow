@@ -1,9 +1,14 @@
 package router_test
 
 import (
+	"archive/zip"
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"image"
+	"image/color"
+	"image/png"
+	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -18,14 +23,14 @@ func TestAgentToolsOverviewAndBuiltinAutonomousPlanner(t *testing.T) {
 	xh := loginAs(t, env.Engine, "xiaohang", "student123")
 	adm := loginAs(t, env.Engine, "admin", "admin123")
 
-	// 1. Student sees 8 student-scoped tools; Admin sees all 10 tools
+	// 1. Student sees 9 student-scoped tools; Admin sees all 11 tools
 	stuStatus, stuTools := doJSON[dto.AgentToolsOverviewDTO](t, env.Engine, http.MethodGet, "/api/v1/agent/tools", xh.Token, nil)
-	if stuStatus != http.StatusOK || stuTools.Data.Provider != "builtin" || stuTools.Data.LiveLLMConfigured || len(stuTools.Data.Tools) != 8 {
+	if stuStatus != http.StatusOK || stuTools.Data.Provider != "builtin" || stuTools.Data.LiveLLMConfigured || len(stuTools.Data.Tools) != 9 {
 		t.Fatalf("unexpected student /agent/tools: status=%d provider=%s count=%d", stuStatus, stuTools.Data.Provider, len(stuTools.Data.Tools))
 	}
 	admStatus, admTools := doJSON[dto.AgentToolsOverviewDTO](t, env.Engine, http.MethodGet, "/api/v1/agent/tools", adm.Token, nil)
-	if admStatus != http.StatusOK || len(admTools.Data.Tools) != 10 {
-		t.Fatalf("expected 10 tools for admin, got status=%d count=%d", admStatus, len(admTools.Data.Tools))
+	if admStatus != http.StatusOK || len(admTools.Data.Tools) != 11 {
+		t.Fatalf("expected 11 tools for admin, got status=%d count=%d", admStatus, len(admTools.Data.Tools))
 	}
 
 	// Grab one of xiaohang's mistakes
@@ -468,5 +473,301 @@ func TestAgentSSEStreamingAndRoleSecurityBoundaries(t *testing.T) {
 	if admRunStatus != http.StatusOK || len(admRunResp.Data.Message.ActionCards) == 0 || admRunResp.Data.Message.ActionCards[0].Type != "encouragement_sent" {
 		t.Fatalf("expected admin agent run to emit encouragement_sent action card, got status=%d cards=%+v",
 			admRunStatus, admRunResp.Data.Message.ActionCards)
+	}
+}
+
+func makeSyntheticPNG(w, h int) []byte {
+	img := image.NewRGBA(image.Rect(0, 0, w, h))
+	for y := 0; y < h; y++ {
+		for x := 0; x < w; x++ {
+			img.Set(x, y, color.RGBA{R: uint8((x * 3) % 255), G: uint8((y * 5) % 255), B: 180, A: 255})
+		}
+	}
+	var buf bytes.Buffer
+	_ = png.Encode(&buf, img)
+	return buf.Bytes()
+}
+
+func makeSyntheticDocxWithMathAndFigure(figPNG []byte) []byte {
+	var buf bytes.Buffer
+	zw := zip.NewWriter(&buf)
+	docXML := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+            xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+  <w:body>
+    <w:p>
+      <w:r><w:t>海淀初二数学期中压轴题：若分式</w:t></w:r>
+      <m:oMath>
+        <m:f>
+          <m:num>
+            <m:sSup><m:e><m:r><m:t>x</m:t></m:r></m:e><m:sup><m:r><m:t>2</m:t></m:r></m:sup></m:sSup>
+            <m:r><m:t>-4</m:t></m:r>
+          </m:num>
+          <m:den><m:r><m:t>x-2</m:t></m:r></m:den>
+        </m:f>
+      </m:oMath>
+      <w:r><w:t>的值为零，求实数 x 的值。</w:t></w:r>
+    </w:p>
+  </w:body>
+</w:document>`
+	fDoc, _ := zw.Create("word/document.xml")
+	_, _ = fDoc.Write([]byte(docXML))
+	fImg, _ := zw.Create("word/media/image1.png")
+	_, _ = fImg.Write(figPNG)
+	_ = zw.Close()
+	return buf.Bytes()
+}
+
+func TestMultimodalUploadDocxVisionAndMistakeRecording(t *testing.T) {
+	env := setupTestEnv(t)
+	xh := loginAs(t, env.Engine, "xiaohang", "student123")
+	adm := loginAs(t, env.Engine, "admin", "admin123")
+
+	pngBytes := makeSyntheticPNG(320, 240)
+	docxBytes := makeSyntheticDocxWithMathAndFigure(pngBytes)
+	csvBytes := []byte("科目,考点,错因\n物理,凸透镜成像,概念混淆\n数学,分式增根,步骤漏解\n")
+
+	// 1. Multipart upload of PNG + DOCX (with OMML formula & embedded figure) + CSV
+	var mpBuf bytes.Buffer
+	mw := multipart.NewWriter(&mpBuf)
+	addPart := func(filename string, data []byte) {
+		fw, err := mw.CreateFormFile("files", filename)
+		if err != nil {
+			t.Fatalf("CreateFormFile failed: %v", err)
+		}
+		_, _ = fw.Write(data)
+	}
+	addPart("lens_wrong_photo.png", pngBytes)
+	addPart("haidian_math_exam.docx", docxBytes)
+	addPart("study_notes.csv", csvBytes)
+	_ = mw.Close()
+
+	upReq := httptest.NewRequest(http.MethodPost, "/api/v1/agent/upload", &mpBuf)
+	upReq.Header.Set("Content-Type", mw.FormDataContentType())
+	upReq.Header.Set("Authorization", "Bearer "+xh.Token)
+	upRec := httptest.NewRecorder()
+	env.Engine.ServeHTTP(upRec, upReq)
+	if upRec.Code != http.StatusOK {
+		t.Fatalf("POST /agent/upload failed: status=%d body=%s", upRec.Code, upRec.Body.String())
+	}
+	var upEnv apiResp[[]dto.AgentAttachmentDTO]
+	if err := json.Unmarshal(upRec.Body.Bytes(), &upEnv); err != nil || len(upEnv.Data) != 3 {
+		t.Fatalf("unexpected upload response: err=%v count=%d", err, len(upEnv.Data))
+	}
+
+	imgAtt := upEnv.Data[0]
+	docxAtt := upEnv.Data[1]
+	csvAtt := upEnv.Data[2]
+
+	if imgAtt.Kind != "image" || !strings.Contains(imgAtt.ParseSummary, "320×240") {
+		t.Fatalf("unexpected PNG attachment parse metadata: %+v", imgAtt)
+	}
+	if docxAtt.Kind != "document" || !strings.Contains(docxAtt.ExtractedText, `\frac{x^{2}-4}{x-2}`) || len(docxAtt.PreviewImages) != 1 {
+		t.Fatalf("expected DOCX OMML LaTeX & 1 preview figure, got: %+v", docxAtt)
+	}
+	if csvAtt.Kind != "document" || !strings.Contains(csvAtt.ExtractedText, "凸透镜成像") {
+		t.Fatalf("unexpected CSV attachment parse: %+v", csvAtt)
+	}
+
+	// Also verify .xlsx (Excel XML zip) and .pdf (pure-Go stream fallback) upload parsing
+	var xlsxBuf bytes.Buffer
+	xzw := zip.NewWriter(&xlsxBuf)
+	fSS, _ := xzw.Create("xl/sharedStrings.xml")
+	_, _ = fSS.Write([]byte(`<?xml version="1.0" encoding="UTF-8"?><sst><si><t>物理期末考点</t></si><si><t>透镜成像动态规律</t></si></sst>`))
+	fSh, _ := xzw.Create("xl/worksheets/sheet1.xml")
+	_, _ = fSh.Write([]byte(`<?xml version="1.0" encoding="UTF-8"?><worksheet><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1" t="s"><v>1</v></c><c r="C1"><v>95</v></c></row></sheetData></worksheet>`))
+	_ = xzw.Close()
+
+	pdfSample := []byte("%PDF-1.4\n1 0 obj << /Length 44 >>\nstream\nBT /F1 12 Tf 72 720 Td (StudyFlow Physics Exam 2026) Tj ET\nendstream\nendobj\n%%EOF\n")
+
+	var mpBuf2 bytes.Buffer
+	mw2 := multipart.NewWriter(&mpBuf2)
+	fwX, _ := mw2.CreateFormFile("files", "scores.xlsx")
+	_, _ = fwX.Write(xlsxBuf.Bytes())
+	fwP, _ := mw2.CreateFormFile("files", "exam_paper.pdf")
+	_, _ = fwP.Write(pdfSample)
+	_ = mw2.Close()
+
+	upReq2 := httptest.NewRequest(http.MethodPost, "/api/v1/agent/upload", &mpBuf2)
+	upReq2.Header.Set("Content-Type", mw2.FormDataContentType())
+	upReq2.Header.Set("Authorization", "Bearer "+xh.Token)
+	upRec2 := httptest.NewRecorder()
+	env.Engine.ServeHTTP(upRec2, upReq2)
+	var upEnv2 apiResp[[]dto.AgentAttachmentDTO]
+	_ = json.Unmarshal(upRec2.Body.Bytes(), &upEnv2)
+	if upRec2.Code != http.StatusOK || len(upEnv2.Data) != 2 {
+		t.Fatalf("XLSX+PDF upload failed: code=%d body=%s", upRec2.Code, upRec2.Body.String())
+	}
+	if !strings.Contains(upEnv2.Data[0].ExtractedText, "透镜成像动态规律") {
+		t.Fatalf("expected XLSX sharedStrings extracted, got: %+v", upEnv2.Data[0])
+	}
+	if !strings.Contains(upEnv2.Data[1].ExtractedText, "StudyFlow Physics Exam 2026") && len(upEnv2.Data[1].PreviewImages) == 0 {
+		t.Fatalf("expected PDF text or vision page extracted, got: %+v", upEnv2.Data[1])
+	}
+
+	// Verify static serving of uploaded image URL returns 200
+	staticReq := httptest.NewRequest(http.MethodGet, imgAtt.URL, nil)
+	staticRec := httptest.NewRecorder()
+	env.Engine.ServeHTTP(staticRec, staticReq)
+	if staticRec.Code != http.StatusOK || staticRec.Body.Len() == 0 {
+		t.Fatalf("expected static /uploads GET %s to return 200, got %d", imgAtt.URL, staticRec.Code)
+	}
+
+	// 2. Verify custom mistake creation with custom_images
+	cmStatus, cmResp := doJSON[dto.MistakeDTO](t, env.Engine, http.MethodPost, "/api/v1/mistakes", xh.Token, map[string]any{
+		"subject":               "物理",
+		"custom_stem":           "如图所示，撤走近视眼镜后光屏应如何移动？",
+		"custom_type":           "single_choice",
+		"custom_options":        []string{"A. 远离", "B. 靠近"},
+		"custom_images":         []string{imgAtt.URL},
+		"custom_answer":         "B",
+		"my_wrong_answer":       "A",
+		"why_wrong":             "看图时把发散光路看反了",
+		"error_tag_codes":       []string{"DIAGRAM_ANALYSIS"},
+		"knowledge_point_codes": []string{"PHY_8A_05_02"},
+	})
+	if cmStatus != http.StatusOK || len(cmResp.Data.QuestionImages) != 1 || cmResp.Data.QuestionImages[0] != imgAtt.URL {
+		t.Fatalf("expected custom_images persisted on manual mistake, got status=%d imgs=%v", cmStatus, cmResp.Data.QuestionImages)
+	}
+
+	// 3. Test OpenAI Vision forwarding (image_url data URI) + Tool #11 record_mistake_to_notebook
+	var oaiTurn int32
+	mockVisionOAI := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var body map[string]any
+		_ = json.NewDecoder(r.Body).Decode(&body)
+		msgs, _ := body["messages"].([]any)
+		w.Header().Set("Content-Type", "application/json")
+
+		cur := atomic.AddInt32(&oaiTurn, 1)
+		if cur == 1 {
+			// Verify user message content is multimodal array containing text + image_url base64 data URI
+			lastMsg, _ := msgs[len(msgs)-1].(map[string]any)
+			parts, ok := lastMsg["content"].([]any)
+			if !ok || len(parts) < 3 {
+				t.Errorf("expected OpenAI multimodal content array with text + >=2 images (PNG + DOCX fig), got: %T len=%d", lastMsg["content"], len(parts))
+			} else {
+				p0, _ := parts[0].(map[string]any)
+				if !strings.Contains(fmt.Sprint(p0["text"]), `\frac{x^{2}-4}{x-2}`) {
+					t.Errorf("expected DOCX LaTeX text injected into user prompt, got: %v", p0["text"])
+				}
+				p1, _ := parts[1].(map[string]any)
+				imgObj, _ := p1["image_url"].(map[string]any)
+				if !strings.HasPrefix(fmt.Sprint(imgObj["url"]), "data:image/png;base64,") {
+					t.Errorf("expected data:image/png;base64,... URL, got: %.40s", fmt.Sprint(imgObj["url"]))
+				}
+			}
+
+			_, _ = w.Write([]byte(`{
+				"model": "gpt-4o-vision",
+				"choices": [{
+					"finish_reason": "tool_calls",
+					"message": {
+						"role": "assistant",
+						"content": null,
+						"tool_calls": [{
+							"id": "call_rec_1",
+							"type": "function",
+							"function": {
+								"name": "record_mistake_to_notebook",
+								"arguments": "{\"subject\":\"数学\",\"question_type\":\"fill_blank\",\"stem\":\"若分式 $\\\\frac{x^2-4}{x-2}=0$，则 $x=$______。\",\"standard_answer\":\"-2\",\"explanation\":\"分子为0且分母不为0，排除2得-2。\",\"my_wrong_answer\":\"±2\",\"why_wrong\":\"漏查分母不为0\",\"error_tag_codes\":[\"MISREAD_CONDITION\"],\"knowledge_point_codes\":[\"MATH_8A_15_01\"]}"
+							}
+						}]
+					}
+				}]
+			}`))
+			return
+		}
+
+		_, _ = w.Write([]byte(`{
+			"model": "gpt-4o-vision",
+			"choices": [{
+				"finish_reason": "stop",
+				"message": {
+					"role": "assistant",
+					"content": "已通过视觉识题与 Word 公式解析，将分式错题自动录入你的错题本！"
+				}
+			}]
+		}`))
+	}))
+	defer mockVisionOAI.Close()
+
+	_, _ = doJSON[dto.SystemSettingsDTO](t, env.Engine, http.MethodPut, "/api/v1/admin/settings", adm.Token, map[string]any{
+		"ai_provider": "openai",
+		"ai_base_url": mockVisionOAI.URL,
+		"ai_model":    "gpt-4o-vision",
+		"ai_api_key":  "sk-vision-oai-test",
+		"ai_enabled":  true,
+	})
+
+	vrStatus, vrResp := doJSON[dto.AgentRunResponseDTO](t, env.Engine, http.MethodPost, "/api/v1/agent/run", xh.Token, dto.AgentRunRequestDTO{
+		Prompt:      "帮我识别上传的图片和Word试卷错题，并直接录入错题本！",
+		Attachments: []dto.AgentAttachmentDTO{imgAtt, docxAtt},
+	})
+	if vrStatus != http.StatusOK || len(vrResp.Data.Message.ActionCards) != 1 || vrResp.Data.Message.ActionCards[0].Type != "mistake_recorded" {
+		t.Fatalf("expected mistake_recorded action card from multimodal OpenAI run, got status=%d msg=%s cards=%+v",
+			vrStatus, vrResp.Message, vrResp.Data.Message.ActionCards)
+	}
+	recordedMistakeID := vrResp.Data.Message.ActionCards[0].MistakeID
+	type mDetail struct {
+		Mistake dto.MistakeDTO `json:"mistake"`
+	}
+	_, recDetail := doJSON[mDetail](t, env.Engine, http.MethodGet, fmt.Sprintf("/api/v1/mistakes/%d", recordedMistakeID), xh.Token, nil)
+	if len(recDetail.Data.Mistake.QuestionImages) == 0 || recDetail.Data.Mistake.QuestionImages[0] != imgAtt.URL {
+		t.Fatalf("expected record_mistake_to_notebook to auto-bind uploaded image URL, got: %+v", recDetail.Data.Mistake.QuestionImages)
+	}
+
+	// Confirm GET /agent/sessions/:id returns persisted user attachments
+	type convDetail struct {
+		Messages []dto.AgentMessageDTO `json:"messages"`
+	}
+	_, cDet := doJSON[convDetail](t, env.Engine, http.MethodGet, fmt.Sprintf("/api/v1/agent/sessions/%d", vrResp.Data.Session.ID), xh.Token, nil)
+	if len(cDet.Data.Messages) < 2 || len(cDet.Data.Messages[0].Attachments) != 2 {
+		t.Fatalf("expected 2 persisted attachments on user message in conversation history, got: %+v", cDet.Data.Messages)
+	}
+
+	// 4. Test Anthropic Vision forwarding (type="image", source.type="base64") with empty prompt auto-fill
+	mockVisionAnth := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var body map[string]any
+		_ = json.NewDecoder(r.Body).Decode(&body)
+		msgs, _ := body["messages"].([]any)
+		if len(msgs) == 0 {
+			t.Error("expected messages in Anthropic request")
+		} else {
+			uMsg, _ := msgs[0].(map[string]any)
+			blocks, ok := uMsg["content"].([]any)
+			if !ok || len(blocks) < 2 {
+				t.Errorf("expected Anthropic multimodal content blocks (image + text), got: %T", uMsg["content"])
+			} else {
+				b0, _ := blocks[0].(map[string]any)
+				if b0["type"] != "image" {
+					t.Errorf("expected first Anthropic block type='image', got %v", b0["type"])
+				}
+			}
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{
+			"id": "msg_vis_1",
+			"model": "claude-sonnet-4-5-20250929",
+			"role": "assistant",
+			"stop_reason": "end_turn",
+			"content": [{"type": "text", "text": "Claude 已成功识别上传的物理光路图片！"}]
+		}`))
+	}))
+	defer mockVisionAnth.Close()
+
+	_, _ = doJSON[dto.SystemSettingsDTO](t, env.Engine, http.MethodPut, "/api/v1/admin/settings", adm.Token, map[string]any{
+		"ai_provider": "anthropic",
+		"ai_base_url": mockVisionAnth.URL,
+		"ai_model":    "claude-sonnet-4-5-20250929",
+		"ai_api_key":  "sk-vision-anth-test",
+		"ai_enabled":  true,
+	})
+
+	avStatus, avResp := doJSON[dto.AgentRunResponseDTO](t, env.Engine, http.MethodPost, "/api/v1/agent/run", xh.Token, dto.AgentRunRequestDTO{
+		Prompt:      "", // empty prompt with image attachment must auto-fill cleanly!
+		Attachments: []dto.AgentAttachmentDTO{imgAtt},
+	})
+	if avStatus != http.StatusOK || !strings.Contains(avResp.Data.Message.Content, "Claude 已成功识别") {
+		t.Fatalf("Anthropic vision run failed: status=%d msg=%s", avStatus, avResp.Message)
 	}
 }

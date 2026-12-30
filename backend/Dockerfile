@@ -8,7 +8,7 @@ COPY . .
 RUN go build -trimpath -ldflags="-s -w" -o /out/studyflow-server ./cmd/server
 
 FROM alpine:latest
-RUN apk add --no-cache ca-certificates tzdata wget
+RUN apk add --no-cache ca-certificates tzdata wget poppler-utils
 ENV TZ=Asia/Shanghai
 WORKDIR /app
 COPY --from=builder /out/studyflow-server /app/studyflow-server

@@ -3,6 +3,8 @@ package handler
 import (
 	"encoding/json"
 	"fmt"
+	"io"
+	"mime/multipart"
 	"net/http"
 	"strconv"
 	"strings"
@@ -18,6 +20,59 @@ import (
 func (h *Handler) GetAgentTools(c *gin.Context) {
 	role := middleware.GetUserRole(c)
 	response.OK(c, h.Agent.GetToolsOverview(role))
+}
+
+func (h *Handler) UploadAgentFiles(c *gin.Context) {
+	if err := c.Request.ParseMultipartForm(32 << 20); err != nil {
+		response.BadRequest(c, "解析上传文件表单失败: "+err.Error())
+		return
+	}
+	var fileHeaders []*multipart.FileHeader
+	if c.Request.MultipartForm != nil {
+		fileHeaders = append(fileHeaders, c.Request.MultipartForm.File["files"]...)
+		fileHeaders = append(fileHeaders, c.Request.MultipartForm.File["file"]...)
+	}
+	if len(fileHeaders) == 0 {
+		response.BadRequest(c, "请选择至少一个图片或文档文件上传")
+		return
+	}
+	if len(fileHeaders) > 10 {
+		response.BadRequest(c, "单次最多支持同时上传 10 个文件")
+		return
+	}
+
+	uploadRoot := agent.ResolveUploadRootDir(h.Cfg.UploadDir)
+	results := make([]dto.AgentAttachmentDTO, 0, len(fileHeaders))
+
+	for _, fh := range fileHeaders {
+		if fh.Size > agent.MaxUploadFileBytes {
+			response.BadRequest(c, fmt.Sprintf("文件《%s》超过 25MB 限制", fh.Filename))
+			return
+		}
+		f, err := fh.Open()
+		if err != nil {
+			response.BadRequest(c, fmt.Sprintf("读取文件《%s》失败", fh.Filename))
+			return
+		}
+		raw, rErr := io.ReadAll(io.LimitReader(f, agent.MaxUploadFileBytes+1))
+		f.Close()
+		if rErr != nil {
+			response.BadRequest(c, fmt.Sprintf("读取文件《%s》异常: %v", fh.Filename, rErr))
+			return
+		}
+		if len(raw) > agent.MaxUploadFileBytes {
+			response.BadRequest(c, fmt.Sprintf("文件《%s》超过 25MB 限制", fh.Filename))
+			return
+		}
+		att, pErr := agent.ProcessUploadedFile(c.Request.Context(), uploadRoot, fh.Filename, fh.Header.Get("Content-Type"), raw)
+		if pErr != nil {
+			response.BadRequest(c, pErr.Error())
+			return
+		}
+		results = append(results, att)
+	}
+
+	response.OK(c, results)
 }
 
 func (h *Handler) ListAgentSessions(c *gin.Context) {
@@ -77,8 +132,8 @@ func (h *Handler) RunAgent(c *gin.Context) {
 		response.BadRequest(c, "Agent 请求参数格式错误")
 		return
 	}
-	if strings.TrimSpace(req.Prompt) == "" {
-		response.BadRequest(c, "请输入提问或诊断指令")
+	if strings.TrimSpace(req.Prompt) == "" && len(req.Attachments) == 0 {
+		response.BadRequest(c, "请输入提问指令或上传待分析的图片/文档")
 		return
 	}
 
@@ -99,8 +154,8 @@ func (h *Handler) StreamAgent(c *gin.Context) {
 		response.BadRequest(c, "Agent 请求参数格式错误")
 		return
 	}
-	if strings.TrimSpace(req.Prompt) == "" {
-		response.BadRequest(c, "请输入提问或诊断指令")
+	if strings.TrimSpace(req.Prompt) == "" && len(req.Attachments) == 0 {
+		response.BadRequest(c, "请输入提问指令或上传待分析的图片/文档")
 		return
 	}
 

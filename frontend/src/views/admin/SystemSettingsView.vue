@@ -28,7 +28,7 @@ const scanningBank = ref(false)
 // Live Connection & Tool-Calling Handshake Test Result
 const testResult = ref<AIConnectionTestResultDTO | null>(null)
 
-// 10-Tool Registry State
+// Domain Tool Registry State
 const toolsOverview = ref<AgentToolsOverviewDTO | null>(null)
 const toolScopeFilter = ref<'all' | 'student' | 'admin' | 'action'>('all')
 const expandedToolSchemas = reactive<Record<string, boolean>>({})
@@ -186,7 +186,9 @@ async function loadAll(showToast = false) {
       toolsOverview.value = toolsData
     }
     if (showToast) {
-      ElMessage.success('双协议 AI Agent 参数、10大领域工具与 Casbin 策略表已同步')
+      ElMessage.success(
+        `双协议 AI Agent 参数、${toolsData?.tools?.length || 11} 项领域工具与 Casbin 策略表已同步`
+      )
     }
   } finally {
     loading.value = false
@@ -440,7 +442,7 @@ onMounted(() => {
       <div class="header-top">
         <div>
           <h1 class="page-heading">
-            🛡️ 双协议 AI Agent 引擎、十大领域工具箱与 Casbin 权限审计中台
+            🛡️ 双协议 AI Agent 引擎、自建领域工具箱 ({{ toolsOverview?.tools?.length || 11 }} Tools) 与 Casbin 权限审计中台
           </h1>
           <p class="page-subtitle">
             原生支持 OpenAI (/v1/chat/completions) 与 Anthropic (/v1/messages) 双协议多步 Tool-Calling 闭环、实时连通性握手实测、艾宾浩斯 L1–L5 记忆曲线与 RBAC 策略管控
@@ -769,12 +771,12 @@ onMounted(() => {
       </div>
     </section>
 
-    <!-- NEW SECTION: 10 Domain Tools Registry Inspector -->
+    <!-- Domain Tools Registry Inspector -->
     <section class="panel-card sf-card">
       <div class="section-head">
         <div>
           <h2 class="section-title">
-            🛠️ 自建 Agent 领域工具注册表 ({{ allTools.length || 10 }} Tools)
+            🛠️ 自建 Agent 领域工具注册表 ({{ toolsOverview?.tools?.length || 11 }} Tools)
           </h2>
           <p class="section-desc">
             供 OpenAI <code>tools</code> 与 Anthropic <code>input_schema</code> 双协议共享调用的真实数据库与认知记忆引擎工具集

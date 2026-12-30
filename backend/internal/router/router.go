@@ -94,6 +94,7 @@ func SetupRouter(dbCtx *infra.DBContext, vk *infra.ValkeyStore, cb *infra.Casbin
 
 			// Custom Dual-Protocol ReAct AI Agent Engine
 			protected.GET("/agent/tools", h.GetAgentTools)
+			protected.POST("/agent/upload", h.UploadAgentFiles)
 			protected.GET("/agent/sessions", h.ListAgentSessions)
 			protected.GET("/agent/sessions/:id", h.GetAgentSessionDetail)
 			protected.DELETE("/agent/sessions/:id", h.DeleteAgentSession)

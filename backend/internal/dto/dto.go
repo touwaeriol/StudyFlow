@@ -502,6 +502,20 @@ type AgentToolCallStepDTO struct {
 	ResultPreview string         `json:"result_preview,omitempty"`
 }
 
+type AgentAttachmentDTO struct {
+	ID            string   `json:"id"`
+	Name          string   `json:"name"`
+	Kind          string   `json:"kind"` // "image" | "document"
+	MimeType      string   `json:"mime_type"`
+	Ext           string   `json:"ext"`
+	SizeBytes     int64    `json:"size_bytes"`
+	URL           string   `json:"url"`
+	ParseStatus   string   `json:"parse_status"`
+	ParseSummary  string   `json:"parse_summary"`
+	ExtractedText string   `json:"extracted_text,omitempty"`
+	PreviewImages []string `json:"preview_images,omitempty"`
+}
+
 type AgentActionCardDTO struct {
 	Type          string `json:"type"`
 	Title         string `json:"title"`
@@ -533,6 +547,7 @@ type AgentMessageDTO struct {
 	ConversationID uint                   `json:"conversation_id"`
 	Role           string                 `json:"role"`
 	Content        string                 `json:"content"`
+	Attachments    []AgentAttachmentDTO   `json:"attachments"`
 	ToolCalls      []AgentToolCallStepDTO `json:"tool_calls"`
 	ActionCards    []AgentActionCardDTO   `json:"action_cards"`
 	Provider       string                 `json:"provider"`
@@ -542,11 +557,12 @@ type AgentMessageDTO struct {
 }
 
 type AgentRunRequestDTO struct {
-	SessionID    uint   `json:"session_id"`
-	Scene        string `json:"scene"`
-	Prompt       string `json:"prompt"`
-	MistakeID    uint   `json:"mistake_id"`
-	TargetUserID uint   `json:"target_user_id"`
+	SessionID    uint                 `json:"session_id"`
+	Scene        string               `json:"scene"`
+	Prompt       string               `json:"prompt"`
+	Attachments  []AgentAttachmentDTO `json:"attachments"`
+	MistakeID    uint                 `json:"mistake_id"`
+	TargetUserID uint                 `json:"target_user_id"`
 }
 
 type AgentRunResponseDTO struct {

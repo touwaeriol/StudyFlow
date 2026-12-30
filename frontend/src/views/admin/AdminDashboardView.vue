@@ -58,6 +58,7 @@ async function fetchDashboard(showToast = false) {
 
 const agentHealthText = computed(() => {
   const ov = agentOverview.value
+  const toolTotal = ov?.tools?.length || 11
   if (ov) {
     const proto =
       ov.provider === 'anthropic'
@@ -65,11 +66,11 @@ const agentHealthText = computed(() => {
         : ov.provider === 'openai'
         ? '🟢 OpenAI 协议'
         : `🧠 内置规划器 (预设 ${ov.configured_provider.toUpperCase()})`
-    return `${proto} · ${ov.tools?.length || 10} 工具就绪`
+    return `${proto} · ${toolTotal} 工具就绪`
   }
   return dashboard.value?.system_health?.ai_configured
-    ? 'LLM + 10工具双协议 Agent 在线'
-    : '内置认知 Agent 引擎 · 10工具在线'
+    ? `LLM + ${toolTotal}工具双协议 Agent 在线`
+    : `内置认知 Agent 引擎 · ${toolTotal}工具在线`
 })
 
 const kpiCards = computed(() => {

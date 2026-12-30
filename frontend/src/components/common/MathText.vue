@@ -24,8 +24,8 @@ function escapeHtml(raw: string): string {
 const renderedHtml = computed(() => {
   const src = props.text || ''
   if (!src) return ''
-  // Match $$...$$ or $...$
-  const regex = /(\$\$[\s\S]+?\$\$|\$[^\n$]+?\$)/g
+  // Match $$...$$, \[...\], \(...\), or $...$
+  const regex = /(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$[^\n$]+?\$)/g
   let lastIndex = 0
   let out = ''
   let match: RegExpExecArray | null
@@ -34,8 +34,21 @@ const renderedHtml = computed(() => {
       out += escapeHtml(src.slice(lastIndex, match.index)).replace(/\n/g, '<br/>')
     }
     const token = match[0]
-    const isDisplay = token.startsWith('$$')
-    const expr = isDisplay ? token.slice(2, -2) : token.slice(1, -1)
+    let isDisplay = false
+    let expr = ''
+    if (token.startsWith('$$')) {
+      isDisplay = true
+      expr = token.slice(2, -2)
+    } else if (token.startsWith('\\[')) {
+      isDisplay = true
+      expr = token.slice(2, -2)
+    } else if (token.startsWith('\\(')) {
+      isDisplay = false
+      expr = token.slice(2, -2)
+    } else {
+      isDisplay = false
+      expr = token.slice(1, -1)
+    }
     try {
       out += katex.renderToString(expr.trim(), {
         displayMode: isDisplay,

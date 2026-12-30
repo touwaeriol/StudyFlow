@@ -1131,6 +1131,255 @@ func BuildDomainToolRegistry(db *gorm.DB, vk *infra.ValkeyStore, cog *service.Co
 				}, nil
 			},
 		},
+
+		// 11. record_mistake_to_notebook (Multimodal / Conversational Mistake Capture Action Tool)
+		{
+			Name:        "record_mistake_to_notebook",
+			DisplayName: "将图片或对话中的错题录入错题本",
+			Category:    "闭环行动",
+			Scope:       "student",
+			IsAction:    true,
+			Description: "将用户上传的错题照片、试卷文档中的错题或对话中描述的错题结构化录入到错题本与优先练习清单（支持携带 LaTeX 题干公式、选项、原图 image_urls、错因标签与知识点）。",
+			InputSchema: map[string]any{
+				"type": "object",
+				"properties": map[string]any{
+					"subject": map[string]any{
+						"type":        "string",
+						"description": "学科：物理、数学、语文",
+					},
+					"question_type": map[string]any{
+						"type":        "string",
+						"description": "题型：single_choice | multi_choice | fill_blank | short_answer",
+					},
+					"stem": map[string]any{
+						"type":        "string",
+						"description": "识别或提炼出的完整题干文本（数学/物理公式使用 $LaTeX$ 格式）",
+					},
+					"options": map[string]any{
+						"type":        "array",
+						"items":       map[string]any{"type": "string"},
+						"description": "选择题选项数组，如 [\"A. ...\", \"B. ...\", \"C. ...\", \"D. ...\"]",
+					},
+					"standard_answer": map[string]any{
+						"type":        "string",
+						"description": "标准答案（选择题填字母如 D 或 BC，填空/解答题填完整答案）",
+					},
+					"explanation": map[string]any{
+						"type":        "string",
+						"description": "完整解析与分步推导过程",
+					},
+					"consolidation_tip": map[string]any{
+						"type":        "string",
+						"description": "30秒避坑口诀或核心判据小结",
+					},
+					"my_wrong_answer": map[string]any{
+						"type":        "string",
+						"description": "学生的原错答（若未知可填 '待补充' 或图片中识别出的学生手写答案）",
+					},
+					"why_wrong": map[string]any{
+						"type":        "string",
+						"description": "错因反思与思维断层诊断小结",
+					},
+					"error_tag_codes": map[string]any{
+						"type":        "array",
+						"items":       map[string]any{"type": "string"},
+						"description": "错因标签代码列表，如 [\"CONCEPT_CONFUSION\", \"MISREAD_CONDITION\", \"INCOMPLETE_STEPS\", \"MEMORY_DECAY\", \"CALCULATION_SLIP\", \"FORMULA_MISUSE\", \"DIAGRAM_ANALYSIS\"]",
+					},
+					"knowledge_point_codes": map[string]any{
+						"type":        "array",
+						"items":       map[string]any{"type": "string"},
+						"description": "关联知识点代码列表，如 [\"PHY_8A_05_02\"]",
+					},
+					"image_urls": map[string]any{
+						"type":        "array",
+						"items":       map[string]any{"type": "string"},
+						"description": "题目配图或拍照原图 URL 列表（如 [\"/uploads/chat_files/...\"]；留空时自动关联本轮上传图片）",
+					},
+					"severity": map[string]any{
+						"type":        "integer",
+						"description": "严重度 1-3（默认 2）",
+					},
+					"target_user_id": map[string]any{
+						"type":        "integer",
+						"description": "可选目标学生ID（仅管理员可用）",
+					},
+				},
+				"required": []string{"subject", "stem"},
+			},
+			Handler: func(ctx context.Context, execCtx ExecContext, rawArgs json.RawMessage) (ToolOutput, error) {
+				var args struct {
+					Subject             string   `json:"subject"`
+					QuestionType        string   `json:"question_type"`
+					Stem                string   `json:"stem"`
+					Options             []string `json:"options"`
+					StandardAnswer      string   `json:"standard_answer"`
+					Explanation         string   `json:"explanation"`
+					ConsolidationTip    string   `json:"consolidation_tip"`
+					MyWrongAnswer       string   `json:"my_wrong_answer"`
+					WhyWrong            string   `json:"why_wrong"`
+					ErrorTagCodes       []string `json:"error_tag_codes"`
+					KnowledgePointCodes []string `json:"knowledge_point_codes"`
+					ImageURLs           []string `json:"image_urls"`
+					Severity            int      `json:"severity"`
+					TargetUserID        uint     `json:"target_user_id"`
+				}
+				if err := json.Unmarshal(rawArgs, &args); err != nil {
+					return ToolOutput{}, fmt.Errorf("参数解析失败: %w", err)
+				}
+				u, err := resolveTargetUser(execCtx, args.TargetUserID)
+				if err != nil {
+					return ToolOutput{}, err
+				}
+
+				stem := strings.TrimSpace(args.Stem)
+				if stem == "" {
+					return ToolOutput{}, fmt.Errorf("错题题干 stem 不能为空")
+				}
+				subj := strings.TrimSpace(args.Subject)
+				if subj == "" {
+					subj = firstNonEmptyStr(detectSubjectFromPrompt(stem), "物理")
+				}
+				qType := strings.TrimSpace(args.QuestionType)
+				if qType == "" {
+					if len(args.Options) > 0 {
+						qType = "single_choice"
+					} else {
+						qType = "short_answer"
+					}
+				}
+
+				rawImgs := args.ImageURLs
+				if len(rawImgs) == 0 && len(execCtx.UploadedImageURLs) > 0 {
+					rawImgs = execCtx.UploadedImageURLs
+				}
+				cleanImgs := make([]string, 0, len(rawImgs))
+				seenImg := map[string]bool{}
+				for _, img := range rawImgs {
+					img = strings.TrimSpace(strings.ReplaceAll(img, "\\", "/"))
+					if img == "" {
+						continue
+					}
+					if !strings.HasPrefix(img, "/uploads/") && !strings.HasPrefix(img, "http://") && !strings.HasPrefix(img, "https://") {
+						if strings.HasPrefix(img, "uploads/") {
+							img = "/" + img
+						} else {
+							img = "/uploads/" + strings.TrimLeft(img, "/")
+						}
+					}
+					if !seenImg[img] {
+						seenImg[img] = true
+						cleanImgs = append(cleanImgs, img)
+					}
+				}
+
+				var tags []model.ErrorTag
+				if len(args.ErrorTagCodes) > 0 {
+					_ = db.Where("code IN ?", args.ErrorTagCodes).Find(&tags).Error
+				}
+				if len(tags) == 0 {
+					_ = db.Where("code = ?", "CONCEPT_CONFUSION").Find(&tags).Error
+				}
+
+				var kps []model.KnowledgePoint
+				if len(args.KnowledgePointCodes) > 0 {
+					_ = db.Where("code IN ?", args.KnowledgePointCodes).Find(&kps).Error
+				}
+				if len(kps) == 0 {
+					_ = db.Where("subject = ?", subj).Order("importance DESC, id ASC").Limit(1).Find(&kps).Error
+				}
+
+				tip := strings.TrimSpace(args.ConsolidationTip)
+				if tip == "" && len(kps) > 0 && kps[0].PitfallTip != "" {
+					tip = kps[0].PitfallTip
+				}
+				if tip == "" {
+					tip = "审题先圈隐含限定条件，完成后通过变式真题复验巩固。"
+				}
+
+				q := model.Question{
+					Code:             fmt.Sprintf("Q_AGENT_U%d_%d", u.ID, time.Now().UnixNano()),
+					Subject:          subj,
+					QuestionType:     qType,
+					Stem:             stem,
+					OptionsJSON:      model.EncodeStringSlice(args.Options),
+					ImagesJSON:       model.EncodeStringSlice(cleanImgs),
+					Answer:           strings.TrimSpace(args.StandardAnswer),
+					Explanation:      strings.TrimSpace(args.Explanation),
+					ConsolidationTip: tip,
+					Difficulty:       3,
+					Score:            2,
+					SourcePaperTitle: "AI 多模态识题录入",
+					IsCustom:         true,
+					KnowledgePoints:  kps,
+					ProneErrorTags:   tags,
+				}
+				if err := db.Create(&q).Error; err != nil {
+					return ToolOutput{}, fmt.Errorf("保存识别题目失败: %w", err)
+				}
+
+				severity := args.Severity
+				if severity < 1 || severity > 3 {
+					severity = 2
+				}
+				whyNote := strings.TrimSpace(args.WhyWrong)
+				if whyNote == "" {
+					whyNote = "由 AI 伴学教练从上传图片/文档智能识别录入，建议结合解析补充你的第一反应反思。"
+				}
+				now := time.Now()
+				nextAt := now.Add(12 * time.Hour)
+				m := model.Mistake{
+					UserID:             u.ID,
+					QuestionID:         q.ID,
+					Question:           q,
+					Subject:            subj,
+					MyWrongAnswer:      strings.TrimSpace(args.MyWrongAnswer),
+					WhyWrong:           whyNote,
+					Severity:           severity,
+					Status:             "unconquered",
+					MemoryLevel:        0,
+					PracticeCount:      1,
+					CorrectCount:       0,
+					ConsecutiveCorrect: 0,
+					InPriorityQueue:    true,
+					LastPracticedAt:    &now,
+					NextReviewAt:       &nextAt,
+					ErrorTags:          tags,
+					KnowledgePoints:    kps,
+				}
+				m.PriorityScore = service.ComputeMistakePriorityScore(m, now)
+				if err := db.Create(&m).Error; err != nil {
+					return ToolOutput{}, fmt.Errorf("录入错题本失败: %w", err)
+				}
+				if vk != nil {
+					vk.InvalidateUserCaches(ctx, u.ID)
+				}
+
+				card := &dto.AgentActionCardDTO{
+					Type:         "mistake_recorded",
+					Title:        fmt.Sprintf("已将【%s】错题录入错题本 (#%d)", subj, m.ID),
+					Description:  TruncateRunes(stem, 86),
+					Subject:      subj,
+					MistakeID:    m.ID,
+					TargetUserID: u.ID,
+				}
+				summary := fmt.Sprintf("已成功将【%s】题目结构化录入【%s】的错题本 (#%d) 并加入优先练习清单", subj, u.Nickname, m.ID)
+				if len(cleanImgs) > 0 {
+					summary += fmt.Sprintf("（附 %d 张题目原图）", len(cleanImgs))
+				}
+				return ToolOutput{
+					Data: map[string]any{
+						"recorded":         true,
+						"mistake_id":       m.ID,
+						"question_id":      q.ID,
+						"subject":          subj,
+						"in_priority_list": true,
+						"image_urls":       cleanImgs,
+					},
+					Summary:    summary,
+					ActionCard: card,
+				}, nil
+			},
+		},
 	}
 
 	return NewToolRegistry(defs)

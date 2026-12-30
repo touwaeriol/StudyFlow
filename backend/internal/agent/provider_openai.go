@@ -74,6 +74,7 @@ func runOpenAIProvider(
 	systemPrompt string,
 	history []AgentTurnMessage,
 	userPrompt string,
+	visionImages []VisionImageInput,
 	execCtx ExecContext,
 	registry *ToolRegistry,
 	hooks StreamHooks,
@@ -111,10 +112,30 @@ func runOpenAIProvider(
 			"content": h.Content,
 		})
 	}
-	messages = append(messages, map[string]any{
-		"role":    "user",
-		"content": userPrompt,
-	})
+	if len(visionImages) > 0 {
+		contentParts := make([]map[string]any, 0, 1+len(visionImages))
+		contentParts = append(contentParts, map[string]any{
+			"type": "text",
+			"text": userPrompt,
+		})
+		for _, img := range visionImages {
+			contentParts = append(contentParts, map[string]any{
+				"type": "image_url",
+				"image_url": map[string]any{
+					"url": fmt.Sprintf("data:%s;base64,%s", img.MimeType, img.Base64Data),
+				},
+			})
+		}
+		messages = append(messages, map[string]any{
+			"role":    "user",
+			"content": contentParts,
+		})
+	} else {
+		messages = append(messages, map[string]any{
+			"role":    "user",
+			"content": userPrompt,
+		})
+	}
 
 	roleTools := registry.ListForRole(execCtx.CallerRole)
 	oaiTools := make([]map[string]any, 0, len(roleTools))

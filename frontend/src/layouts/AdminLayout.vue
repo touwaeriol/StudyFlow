@@ -10,6 +10,7 @@ import {
   Refresh,
 } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
+import { agentApi } from '@/api'
 
 const route = useRoute()
 const router = useRouter()
@@ -17,6 +18,7 @@ const authStore = useAuthStore()
 
 const isCollapsed = ref(false)
 const refreshing = ref(false)
+const agentToolCount = ref(11)
 
 interface NavItem {
   path: string
@@ -25,7 +27,7 @@ interface NavItem {
   subtitle: string
 }
 
-const navItems: NavItem[] = [
+const navItems = computed<NavItem[]>(() => [
   {
     path: '/admin/dashboard',
     emoji: '📊',
@@ -54,12 +56,12 @@ const navItems: NavItem[] = [
     path: '/admin/settings',
     emoji: '🛡️',
     label: 'AI记忆引擎与权限管理',
-    subtitle: 'OpenAI/Claude·10工具·Casbin',
+    subtitle: `OpenAI/Claude·${agentToolCount.value}工具·Casbin`,
   },
-]
+])
 
 const currentNav = computed(() => {
-  return navItems.find((item) => route.path.startsWith(item.path)) || navItems[0]
+  return navItems.value.find((item) => route.path.startsWith(item.path)) || navItems.value[0]
 })
 
 const currentPageTitle = computed(() => {
@@ -108,6 +110,16 @@ async function handleLogout() {
 onMounted(() => {
   if (authStore.isLoggedIn) {
     authStore.refreshProfile()
+    agentApi
+      .getTools()
+      .then((res) => {
+        if (res?.tools?.length) {
+          agentToolCount.value = res.tools.length
+        }
+      })
+      .catch(() => {
+        // fallback 11
+      })
   }
 })
 </script>

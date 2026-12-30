@@ -5,8 +5,6 @@ import { ElMessage } from 'element-plus'
 import {
   Plus,
   Delete,
-  Promotion,
-  VideoPause,
   ArrowDown,
   ArrowRight,
   Cpu,
@@ -14,17 +12,22 @@ import {
   Aim,
   Compass,
   ChatDotRound,
+  CopyDocument,
+  RefreshRight,
 } from '@element-plus/icons-vue'
 import { agentApi } from '@/api'
 import { useAuthStore } from '@/stores/auth'
 import type {
   AgentActionCardDTO,
+  AgentAttachmentDTO,
   AgentConversationDTO,
   AgentMessageDTO,
   AgentRunRequestDTO,
   AgentToolsOverviewDTO,
 } from '@/types/api'
 import AgentMarkdown from '@/components/common/AgentMarkdown.vue'
+import RichChatComposer from '@/components/common/RichChatComposer.vue'
+import AttachmentGallery from '@/components/common/AttachmentGallery.vue'
 import AgentTracePanel, { type TraceStepView } from '@/components/student/AgentTracePanel.vue'
 import AgentActionCards from '@/components/student/AgentActionCards.vue'
 import {
@@ -39,6 +42,7 @@ interface StudioBubble {
   id: string | number
   role: 'user' | 'assistant'
   content: string
+  attachments?: AgentAttachmentDTO[]
   tool_calls: TraceStepView[]
   action_cards: AgentActionCardDTO[]
   provider?: string
@@ -68,6 +72,9 @@ const messages = ref<StudioBubble[]>([])
 // Streaming & Composer
 const streaming = ref(false)
 const inputPrompt = ref('')
+const pendingAttachments = ref<AgentAttachmentDTO[]>([])
+const composerRef = ref<InstanceType<typeof RichChatComposer> | null>(null)
+const isStageDragOver = ref(false)
 const chatViewportRef = ref<HTMLDivElement | null>(null)
 let abortCtrl: AbortController | null = null
 
@@ -175,6 +182,7 @@ function mapDtoToBubble(m: AgentMessageDTO): StudioBubble {
     id: m.id,
     role: m.role,
     content: m.content || '',
+    attachments: m.attachments || [],
     tool_calls: (m.tool_calls || []).map((t) => ({ ...t, running: false })),
     action_cards: m.action_cards || [],
     provider: m.provider,
@@ -240,6 +248,7 @@ function startNewConversation() {
   currentScene.value = 'coach_chat'
   currentMistakeId.value = undefined
   messages.value = []
+  pendingAttachments.value = []
 }
 
 function stopStreaming() {
@@ -252,12 +261,19 @@ function stopStreaming() {
 
 async function runAgentStream(options: {
   prompt: string
+  attachments?: AgentAttachmentDTO[]
   scene?: AgentScene
   mistakeId?: number
   freshSession?: boolean
 }) {
-  const promptText = options.prompt.trim()
-  if (!promptText || streaming.value) return
+  const atts = options.attachments ? [...options.attachments] : []
+  let promptText = options.prompt.trim()
+  if ((!promptText && atts.length === 0) || streaming.value) return
+
+  if (!promptText && atts.length > 0) {
+    promptText =
+      '请帮我识别并深度分析上传的图片/文件内容；如果是题目或错题，请给出详细解析、错因诊断及巩固建议。'
+  }
 
   if (options.freshSession) {
     currentSessionId.value = undefined
@@ -274,6 +290,7 @@ async function runAgentStream(options: {
     id: `user-${Date.now()}`,
     role: 'user',
     content: promptText,
+    attachments: atts,
     tool_calls: [],
     action_cards: [],
   })
@@ -300,6 +317,7 @@ async function runAgentStream(options: {
         session_id: currentSessionId.value,
         scene: currentScene.value,
         prompt: promptText,
+        attachments: atts.length > 0 ? atts : undefined,
         mistake_id: currentMistakeId.value,
       },
       {
@@ -402,15 +420,81 @@ function handleMissionClick(m: (typeof smartMissions)[number]) {
 
 function handleSendInput() {
   const text = inputPrompt.value.trim()
-  if (!text || streaming.value) return
+  const atts = [...pendingAttachments.value]
+  if ((!text && atts.length === 0) || streaming.value) return
   inputPrompt.value = ''
-  runAgentStream({ prompt: text })
+  pendingAttachments.value = []
+  runAgentStream({ prompt: text, attachments: atts })
 }
 
-function handleComposerKeydown(e: KeyboardEvent) {
-  if ((e.key === 'Enter' && !e.shiftKey) || (e.key === 'Enter' && e.ctrlKey)) {
-    e.preventDefault()
-    handleSendInput()
+function handlePhotoMistakeChip() {
+  if (streaming.value) return
+  const photoPrompt =
+    '请识别我上传的错题图片/文档，详细拆解为什么错、给出核心公式避坑口诀，并调用工具将错题录入我的错题本，再推3道北京同类真题！'
+  if (pendingAttachments.value.length > 0) {
+    const atts = [...pendingAttachments.value]
+    inputPrompt.value = ''
+    pendingAttachments.value = []
+    runAgentStream({
+      scene: 'mistake_diagnosis',
+      prompt: photoPrompt,
+      attachments: atts,
+    })
+  } else {
+    inputPrompt.value = photoPrompt
+    ElMessage.info('现在直接按 Ctrl+V 粘贴截图或点击上传图片/试卷即可发送！')
+  }
+}
+
+async function copyMessageContent(text: string) {
+  if (!text) return
+  try {
+    await navigator.clipboard.writeText(text)
+    ElMessage.success('回复内容已复制')
+  } catch {
+    ElMessage.warning('复制失败，请手动选中文字复制')
+  }
+}
+
+function regenerateAssistantReply(assistantIndex: number) {
+  if (streaming.value) return
+  for (let i = assistantIndex - 1; i >= 0; i--) {
+    const prev = messages.value[i]
+    if (prev && prev.role === 'user') {
+      runAgentStream({
+        prompt: prev.content,
+        attachments: prev.attachments,
+      })
+      return
+    }
+  }
+}
+
+function handleStageDragOver(e: DragEvent) {
+  if (e.dataTransfer?.types?.includes('Files')) {
+    isStageDragOver.value = true
+  }
+}
+
+function handleStageDragLeave(e: DragEvent) {
+  const currentTarget = e.currentTarget as HTMLElement | null
+  const related = e.relatedTarget as Node | null
+  if (currentTarget && related && currentTarget.contains(related)) {
+    return
+  }
+  isStageDragOver.value = false
+}
+
+function handleStageDrop(e: DragEvent) {
+  isStageDragOver.value = false
+  const targetEl = e.target as HTMLElement | null
+  if (targetEl?.closest?.('.sf-rich-composer')) {
+    // RichChatComposer handles drops onto itself directly
+    return
+  }
+  const files = e.dataTransfer?.files ? Array.from(e.dataTransfer.files) : []
+  if (files.length > 0) {
+    void composerRef.value?.uploadExternalFiles(files)
   }
 }
 
@@ -472,10 +556,10 @@ onBeforeUnmount(() => {
         type="primary"
         size="large"
         class="new-session-btn"
+        :icon="Plus"
         @click="startNewConversation"
       >
-        <el-icon style="margin-right: 6px"><Plus /></el-icon>
-        + 新建 AI 诊断会话
+        新建 AI 诊断会话
       </el-button>
 
       <!-- Recent Sessions List -->
@@ -582,7 +666,23 @@ onBeforeUnmount(() => {
     </aside>
 
     <!-- ==================== MAIN CHAT & ANALYSIS STAGE ==================== -->
-    <section class="studio-stage sf-card">
+    <section
+      class="studio-stage sf-card"
+      @dragover.prevent="handleStageDragOver"
+      @dragleave="handleStageDragLeave"
+      @drop.prevent="handleStageDrop"
+    >
+      <!-- Full-Stage Translucent Drag & Drop Banner -->
+      <div v-if="isStageDragOver" class="stage-drop-banner">
+        <div class="stage-drop-banner__inner">
+          <div class="stage-drop-banner__icon">📥</div>
+          <div class="stage-drop-banner__title">松开鼠标，将错题截图或试卷文档投喂给 AI 伴学 Agent</div>
+          <div class="stage-drop-banner__sub">
+            支持 PNG / JPG / WebP 错题照片、Word 试卷 (.docx)、PDF、Excel (.xlsx) 与文本文件
+          </div>
+        </div>
+      </div>
+
       <!-- Top Stage Header -->
       <header class="stage-header">
         <div class="stage-header__left">
@@ -650,15 +750,33 @@ onBeforeUnmount(() => {
         <!-- Active Multi-Turn Streamed Messages -->
         <div v-else class="messages-stream">
           <div
-            v-for="msg in messages"
+            v-for="(msg, msgIdx) in messages"
             :key="msg.id"
             class="msg-row"
             :class="`msg-row--${msg.role}`"
           >
             <!-- User Message -->
             <template v-if="msg.role === 'user'">
-              <div class="msg-user-card">
-                <div class="msg-user-card__text">{{ msg.content }}</div>
+              <div class="msg-user-wrap">
+                <button
+                  v-if="msg.content"
+                  type="button"
+                  class="user-copy-btn"
+                  title="复制提问内容"
+                  @click="copyMessageContent(msg.content)"
+                >
+                  <el-icon><CopyDocument /></el-icon>
+                  <span>复制</span>
+                </button>
+                <div class="msg-user-card">
+                  <AttachmentGallery
+                    v-if="msg.attachments?.length"
+                    :attachments="msg.attachments"
+                    invert-theme
+                    style="margin-bottom: 8px"
+                  />
+                  <div v-if="msg.content" class="msg-user-card__text">{{ msg.content }}</div>
+                </div>
               </div>
             </template>
 
@@ -673,6 +791,12 @@ onBeforeUnmount(() => {
                   :model="msg.model"
                 />
 
+                <AttachmentGallery
+                  v-if="msg.attachments?.length"
+                  :attachments="msg.attachments"
+                  style="margin-bottom: 10px"
+                />
+
                 <!-- 2. Markdown + KaTeX Streamed Content -->
                 <div v-if="msg.content" class="msg-agent-md">
                   <AgentMarkdown :content="msg.content" />
@@ -682,14 +806,37 @@ onBeforeUnmount(() => {
                   <span>AI Agent 正在调用学情工具并推导专属提分方案...</span>
                 </div>
 
-                <!-- 3. Interactive Action Cards (Practice Mission / Mistake Enriched) -->
+                <!-- 3. Interactive Action Cards (Practice Mission / Mistake Enriched / Recorded) -->
                 <AgentActionCards :cards="msg.action_cards" />
 
-                <!-- Footer Metadata -->
-                <div v-if="!msg.streaming && (msg.provider || msg.latency_ms)" class="msg-meta-foot">
-                  <span v-if="msg.provider">驱动：{{ getProviderLabel(msg.provider) }}</span>
-                  <span v-if="msg.model">模型：{{ msg.model }}</span>
-                  <span v-if="msg.latency_ms">响应耗时：{{ msg.latency_ms }} ms</span>
+                <!-- Footer Metadata & Copy/Regenerate Toolbar -->
+                <div v-if="!msg.streaming" class="msg-meta-foot">
+                  <div class="msg-meta-foot__info">
+                    <span v-if="msg.provider">驱动：{{ getProviderLabel(msg.provider) }}</span>
+                    <span v-if="msg.model">模型：{{ msg.model }}</span>
+                    <span v-if="msg.latency_ms">响应耗时：{{ msg.latency_ms }} ms</span>
+                  </div>
+
+                  <div class="msg-meta-foot__actions">
+                    <button
+                      v-if="msg.content"
+                      type="button"
+                      class="reply-tool-btn"
+                      @click="copyMessageContent(msg.content)"
+                    >
+                      <el-icon><CopyDocument /></el-icon>
+                      <span>复制内容</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="reply-tool-btn"
+                      :disabled="streaming"
+                      @click="regenerateAssistantReply(msgIdx)"
+                    >
+                      <el-icon><RefreshRight /></el-icon>
+                      <span>重新生成</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </template>
@@ -697,10 +844,18 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <!-- Bottom Multi-Turn Composer -->
+      <!-- Bottom Multi-Turn Rich Composer -->
       <footer class="stage-composer">
         <div class="quick-prompts-bar">
           <span class="qp-lbl">快捷指令：</span>
+          <button
+            type="button"
+            class="qp-pill qp-pill--vision"
+            :disabled="streaming"
+            @click="handlePhotoMistakeChip"
+          >
+            📸 粘贴错题截图 → AI 识别拆解并收入错题本
+          </button>
           <button
             type="button"
             class="qp-pill"
@@ -742,39 +897,16 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
-        <div class="composer-box">
-          <el-input
-            v-model="inputPrompt"
-            type="textarea"
-            :rows="2"
-            resize="none"
-            :disabled="streaming"
-            placeholder="向 AI 伴学 Agent 提问，或要求按任意考点/错因定制北京真题包（Enter 发送，Shift+Enter 换行）..."
-            @keydown="handleComposerKeydown"
-          />
-
-          <el-button
-            v-if="streaming"
-            type="danger"
-            size="large"
-            class="send-btn"
-            :icon="VideoPause"
-            @click="stopStreaming"
-          >
-            停止生成
-          </el-button>
-          <el-button
-            v-else
-            type="primary"
-            size="large"
-            class="send-btn"
-            :icon="Promotion"
-            :disabled="!inputPrompt.trim()"
-            @click="handleSendInput"
-          >
-            发送指令
-          </el-button>
-        </div>
+        <RichChatComposer
+          ref="composerRef"
+          v-model="inputPrompt"
+          v-model:attachments="pendingAttachments"
+          :streaming="streaming"
+          send-label="发送指令"
+          placeholder="直接 Ctrl+V 粘贴错题截图/Word试卷/PDF/表格，或向 AI 伴学 Agent 提问 (Enter 发送，Shift+Enter 换行)..."
+          @send="handleSendInput"
+          @stop="stopStreaming"
+        />
       </footer>
     </section>
   </div>
@@ -1025,10 +1157,47 @@ onBeforeUnmount(() => {
 
 /* Main Stage */
 .studio-stage {
+  position: relative;
   display: flex;
   flex-direction: column;
   max-height: calc(100vh - 116px);
   overflow: hidden;
+}
+
+.stage-drop-banner {
+  position: absolute;
+  inset: 12px;
+  z-index: 40;
+  border-radius: 18px;
+  border: 2.5px dashed #4f46e5;
+  background: rgba(238, 242, 255, 0.92);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.stage-drop-banner__inner {
+  text-align: center;
+  padding: 24px;
+}
+
+.stage-drop-banner__icon {
+  font-size: 44px;
+  margin-bottom: 8px;
+}
+
+.stage-drop-banner__title {
+  font-size: 17px;
+  font-weight: 850;
+  color: #1e1b4b;
+  margin-bottom: 6px;
+}
+
+.stage-drop-banner__sub {
+  font-size: 13px;
+  color: #4338ca;
 }
 
 .stage-header {
@@ -1207,8 +1376,42 @@ onBeforeUnmount(() => {
   align-items: flex-start;
 }
 
+.msg-user-wrap {
+  max-width: 80%;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.user-copy-btn {
+  opacity: 0;
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  flex-shrink: 0;
+}
+
+.msg-user-wrap:hover .user-copy-btn {
+  opacity: 1;
+}
+
+.user-copy-btn:hover {
+  border-color: #6366f1;
+  color: #4f46e5;
+  background: #eef2ff;
+}
+
 .msg-user-card {
-  max-width: 78%;
   padding: 12px 18px;
   border-radius: 18px 18px 4px 18px;
   background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
@@ -1271,13 +1474,54 @@ onBeforeUnmount(() => {
 
 .msg-meta-foot {
   margin-top: 12px;
-  padding-top: 8px;
+  padding-top: 9px;
   border-top: 1px dashed #e2e8f0;
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   font-size: 11.5px;
   color: #94a3b8;
+}
+
+.msg-meta-foot__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.msg-meta-foot__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.reply-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.reply-tool-btn:hover:not(:disabled) {
+  border-color: #6366f1;
+  color: #4f46e5;
+  background: #eef2ff;
+}
+
+.reply-tool-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* Composer */
@@ -1314,6 +1558,13 @@ onBeforeUnmount(() => {
   transition: all 0.16s ease;
 }
 
+.qp-pill--vision {
+  background: linear-gradient(135deg, #eef2ff 0%, #ecfdf5 100%);
+  border-color: #818cf8;
+  color: #3730a3;
+  font-weight: 800;
+}
+
 .qp-pill:hover:not(:disabled) {
   border-color: #6366f1;
   color: #4f46e5;
@@ -1323,19 +1574,6 @@ onBeforeUnmount(() => {
 .qp-pill:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-.composer-box {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-}
-
-.send-btn {
-  height: 52px;
-  border-radius: 12px;
-  font-weight: 800;
-  padding: 0 22px;
 }
 
 @media (max-width: 1024px) {

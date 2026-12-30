@@ -463,8 +463,22 @@ export interface AgentToolCallStepDTO {
   result_preview?: string
 }
 
+export interface AgentAttachmentDTO {
+  id: string
+  name: string
+  kind: 'image' | 'document'
+  mime_type: string
+  ext: string
+  size_bytes: number
+  url: string
+  parse_status: string
+  parse_summary: string
+  extracted_text?: string
+  preview_images?: string[]
+}
+
 export interface AgentActionCardDTO {
-  type: 'practice_mission' | 'mistake_enriched' | 'encouragement_sent'
+  type: 'practice_mission' | 'mistake_enriched' | 'encouragement_sent' | 'mistake_recorded'
   title: string
   description?: string
   session_id?: string
@@ -494,6 +508,7 @@ export interface AgentMessageDTO {
   conversation_id: number
   role: 'user' | 'assistant'
   content: string
+  attachments?: AgentAttachmentDTO[]
   tool_calls: AgentToolCallStepDTO[]
   action_cards: AgentActionCardDTO[]
   provider: string
@@ -513,6 +528,7 @@ export interface AgentRunRequestDTO {
     | 'admin_student_insight'
     | 'admin_cohort_audit'
   prompt: string
+  attachments?: AgentAttachmentDTO[]
   mistake_id?: number
   target_user_id?: number
 }

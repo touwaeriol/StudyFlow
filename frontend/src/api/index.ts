@@ -2,6 +2,7 @@ import http, { unwrap } from '@/utils/request'
 import type {
   AdminDashboardDTO,
   AgentActionCardDTO,
+  AgentAttachmentDTO,
   AgentConversationDTO,
   AgentMessageDTO,
   AgentRunRequestDTO,
@@ -72,6 +73,7 @@ export const mistakeApi = {
     custom_stem?: string
     custom_type?: string
     custom_options?: string[]
+    custom_images?: string[]
     custom_answer?: string
     custom_explanation?: string
     my_wrong_answer: string
@@ -227,6 +229,18 @@ export interface AgentStreamCallbacks {
 
 export const agentApi = {
   getTools: () => unwrap<AgentToolsOverviewDTO>(http.get('/agent/tools')),
+  uploadFiles: (files: File[]) => {
+    const fd = new FormData()
+    for (const f of files) {
+      fd.append('files', f)
+    }
+    return unwrap<AgentAttachmentDTO[]>(
+      http.post('/agent/upload', fd, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+        timeout: 60000,
+      })
+    )
+  },
   listSessions: (params?: { scene?: string; mistake_id?: number; target_user_id?: number }) =>
     unwrap<AgentConversationDTO[]>(http.get('/agent/sessions', { params })),
   getSession: (id: number) =>

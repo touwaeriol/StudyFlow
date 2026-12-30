@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
-import { Promotion, VideoPause, RefreshRight } from '@element-plus/icons-vue'
+import { RefreshRight, CopyDocument } from '@element-plus/icons-vue'
 import { agentApi, mistakeApi } from '@/api'
 import { useAuthStore } from '@/stores/auth'
 import type {
   AgentActionCardDTO,
+  AgentAttachmentDTO,
   AgentMessageDTO,
   MistakeDTO,
 } from '@/types/api'
 import MathText from '@/components/common/MathText.vue'
 import AgentMarkdown from '@/components/common/AgentMarkdown.vue'
+import RichChatComposer from '@/components/common/RichChatComposer.vue'
+import AttachmentGallery from '@/components/common/AttachmentGallery.vue'
 import SubjectPill from './SubjectPill.vue'
 import MemoryBadge from './MemoryBadge.vue'
 import AgentTracePanel, { type TraceStepView } from './AgentTracePanel.vue'
@@ -20,6 +23,7 @@ interface ChatBubble {
   id: string | number
   role: 'user' | 'assistant'
   content: string
+  attachments?: AgentAttachmentDTO[]
   tool_calls: TraceStepView[]
   action_cards: AgentActionCardDTO[]
   provider?: string
@@ -57,6 +61,7 @@ const sessionId = ref<number | undefined>(undefined)
 const messages = ref<ChatBubble[]>([])
 const streaming = ref(false)
 const inputPrompt = ref('')
+const pendingAttachments = ref<AgentAttachmentDTO[]>([])
 const scrollContainerRef = ref<HTMLDivElement | null>(null)
 let abortCtrl: AbortController | null = null
 
@@ -94,6 +99,7 @@ function mapDtoToBubble(m: AgentMessageDTO): ChatBubble {
     id: m.id,
     role: m.role,
     content: m.content || '',
+    attachments: m.attachments || [],
     tool_calls: (m.tool_calls || []).map((tc) => ({ ...tc, running: false })),
     action_cards: m.action_cards || [],
     provider: m.provider,
@@ -105,6 +111,7 @@ function mapDtoToBubble(m: AgentMessageDTO): ChatBubble {
 async function initDrawerContext() {
   stopStreaming()
   messages.value = []
+  pendingAttachments.value = []
   sessionId.value = undefined
   activeMistake.value = props.mistake || null
 
@@ -137,6 +144,7 @@ function startFreshThread() {
   stopStreaming()
   sessionId.value = undefined
   messages.value = []
+  pendingAttachments.value = []
 }
 
 function stopStreaming() {
@@ -148,22 +156,31 @@ function stopStreaming() {
 }
 
 async function sendPrompt(promptText?: string) {
-  const text = (promptText ?? inputPrompt.value).trim()
-  if (!text || streaming.value) return
+  const isQuickChip = typeof promptText === 'string'
+  const atts = isQuickChip ? [] : [...pendingAttachments.value]
+  let text = (promptText ?? inputPrompt.value).trim()
+
+  if ((!text && atts.length === 0) || streaming.value) return
   const mId = resolvedMistakeId.value
   if (!mId) {
     ElMessage.warning('未找到关联的错题 ID')
     return
   }
 
-  if (!promptText) {
+  if (!text && atts.length > 0) {
+    text = '请帮我检查上传的手写草稿纸推导截图/资料，指出哪一步计算或思路有误，并给出规范修正步骤！'
+  }
+
+  if (!isQuickChip) {
     inputPrompt.value = ''
+    pendingAttachments.value = []
   }
 
   messages.value.push({
     id: `u-${Date.now()}`,
     role: 'user',
     content: text,
+    attachments: atts,
     tool_calls: [],
     action_cards: [],
   })
@@ -190,6 +207,7 @@ async function sendPrompt(promptText?: string) {
         scene: 'mistake_diagnosis',
         mistake_id: mId,
         prompt: text,
+        attachments: atts.length > 0 ? atts : undefined,
       },
       {
         onSession: (info) => {
@@ -224,7 +242,7 @@ async function sendPrompt(promptText?: string) {
         },
         onActionCard: (card) => {
           activeAssistant.action_cards.push(card)
-          if (card.type === 'mistake_enriched') {
+          if (card.type === 'mistake_enriched' || card.type === 'mistake_recorded') {
             authStore.refreshProfile()
             emit('enriched', card.mistake_id || mId)
           }
@@ -281,10 +299,13 @@ async function sendPrompt(promptText?: string) {
   }
 }
 
-function handleKeydown(e: KeyboardEvent) {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault()
-    sendPrompt()
+async function copyReplyText(content: string) {
+  if (!content) return
+  try {
+    await navigator.clipboard.writeText(content)
+    ElMessage.success('回复内容已复制')
+  } catch {
+    ElMessage.warning('复制失败，请手动选中文本复制')
   }
 }
 
@@ -370,7 +391,16 @@ onBeforeUnmount(() => {
 
         <div v-for="msg in messages" :key="msg.id" class="chat-row" :class="`chat-row--${msg.role}`">
           <template v-if="msg.role === 'user'">
-            <div class="user-bubble">{{ msg.content }}</div>
+            <div class="user-bubble">
+              <AttachmentGallery
+                v-if="msg.attachments?.length"
+                :attachments="msg.attachments"
+                compact
+                invert-theme
+                style="margin-bottom: 6px"
+              />
+              <div v-if="msg.content">{{ msg.content }}</div>
+            </div>
           </template>
 
           <template v-else>
@@ -379,6 +409,13 @@ onBeforeUnmount(() => {
                 :steps="msg.tool_calls"
                 :provider="msg.provider"
                 :model="msg.model"
+              />
+
+              <AttachmentGallery
+                v-if="msg.attachments?.length"
+                :attachments="msg.attachments"
+                compact
+                style="margin-bottom: 8px"
               />
 
               <div v-if="msg.content" class="agent-md-wrap">
@@ -392,42 +429,34 @@ onBeforeUnmount(() => {
                 :cards="msg.action_cards"
                 @navigate="visible = false"
               />
+
+              <div v-if="!msg.streaming && msg.content" class="drawer-reply-actions">
+                <button
+                  type="button"
+                  class="copy-reply-btn"
+                  @click="copyReplyText(msg.content)"
+                >
+                  <el-icon><CopyDocument /></el-icon>
+                  <span>复制回复</span>
+                </button>
+              </div>
             </div>
           </template>
         </div>
       </div>
 
-      <!-- Bottom Multi-Turn Follow-up Input -->
+      <!-- Bottom Multi-Turn Follow-up Rich Composer (supports Ctrl+V scratch paper photo!) -->
       <div class="diag-composer">
-        <el-input
+        <RichChatComposer
           v-model="inputPrompt"
-          type="textarea"
-          :rows="2"
-          resize="none"
-          :disabled="streaming"
-          placeholder="继续追问 AI 教练（如：为什么撤走凹透镜后像距会变小？Enter 发送，Shift+Enter 换行）"
-          @keydown="handleKeydown"
+          v-model:attachments="pendingAttachments"
+          compact
+          :streaming="streaming"
+          send-label="发送追问"
+          placeholder="直接 Ctrl+V 粘贴手写草稿纸截图（如：你看我这一步哪里算错了？），或输入追问..."
+          @send="sendPrompt()"
+          @stop="stopStreaming"
         />
-        <div class="diag-composer__btns">
-          <el-button
-            v-if="streaming"
-            type="danger"
-            plain
-            :icon="VideoPause"
-            @click="stopStreaming"
-          >
-            停止生成
-          </el-button>
-          <el-button
-            v-else
-            type="primary"
-            :icon="Promotion"
-            :disabled="!inputPrompt.trim()"
-            @click="sendPrompt()"
-          >
-            发送追问
-          </el-button>
-        </div>
       </div>
     </div>
   </el-drawer>
@@ -603,14 +632,36 @@ onBeforeUnmount(() => {
 
 .diag-composer {
   flex-shrink: 0;
-  padding-top: 10px;
+  padding-top: 8px;
   border-top: 1px solid #e2e8f0;
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
 }
 
-.diag-composer__btns {
-  flex-shrink: 0;
+.drawer-reply-actions {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.copy-reply-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.copy-reply-btn:hover {
+  border-color: #6366f1;
+  color: #4f46e5;
+  background: #eef2ff;
 }
 </style>

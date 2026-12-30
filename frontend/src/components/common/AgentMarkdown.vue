@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { ElMessage } from 'element-plus'
 import katex from 'katex'
 
 const props = withDefaults(
@@ -19,6 +20,10 @@ function escapeHtml(raw: string): string {
     .replace(/"/g, '&quot;')
 }
 
+function escapeAttr(raw: string): string {
+  return encodeURIComponent(raw)
+}
+
 function renderInlineFormatting(escapedText: string): string {
   return escapedText
     .replace(/`([^`]+)`/g, '<code class="sf-md-code">$1</code>')
@@ -29,7 +34,6 @@ function renderInlineFormatting(escapedText: string): string {
 function renderMarkdownWithMath(raw: string): string {
   if (!raw) return ''
 
-  // Step 1: Extract math expressions and fenced code blocks into placeholders
   const placeholders: string[] = []
   const stash = (html: string) => {
     const token = `@@SF_TOKEN_${placeholders.length}@@`
@@ -37,14 +41,27 @@ function renderMarkdownWithMath(raw: string): string {
     return token
   }
 
-  let working = raw.replace(/```(\w*)\n([\s\S]*?)```/g, (_m, _lang, code) => {
-    return stash(`<pre class="sf-md-pre"><code>${escapeHtml(code.trimEnd())}</code></pre>`)
+  // Fenced code blocks with 1-click Copy button
+  let working = raw.replace(/```([\w+-]*)\n([\s\S]*?)```/g, (_m, lang, code) => {
+    const cleanCode = String(code || '').trimEnd()
+    const langLabel = String(lang || 'code').toUpperCase()
+    return stash(
+      `<div class="sf-md-codeblock">` +
+        `<div class="sf-md-codebar">` +
+        `<span class="sf-md-codelang">${escapeHtml(langLabel)}</span>` +
+        `<button type="button" class="sf-md-copybtn" data-copy-code="${escapeAttr(cleanCode)}">📋 复制代码</button>` +
+        `</div>` +
+        `<pre class="sf-md-pre"><code>${escapeHtml(cleanCode)}</code></pre>` +
+        `</div>`
+    )
   })
 
-  working = working.replace(/\$\$([\s\S]+?)\$\$/g, (_m, expr) => {
+  // Display math: $$...$$ or \[...\]
+  working = working.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g, (_m, d1, d2) => {
+    const expr = String(d1 ?? d2 ?? '').trim()
     try {
       return stash(
-        `<div class="sf-md-math-block">${katex.renderToString(expr.trim(), {
+        `<div class="sf-md-math-block">${katex.renderToString(expr, {
           displayMode: true,
           throwOnError: false,
           strict: false,
@@ -55,10 +72,12 @@ function renderMarkdownWithMath(raw: string): string {
     }
   })
 
-  working = working.replace(/\$([^\n$]+?)\$/g, (_m, expr) => {
+  // Inline math: \(...\) or $...$
+  working = working.replace(/\\\(([\s\S]+?)\\\)|\$([^\n$]+?)\$/g, (_m, i1, i2) => {
+    const expr = String(i1 ?? i2 ?? '').trim()
     try {
       return stash(
-        katex.renderToString(expr.trim(), {
+        katex.renderToString(expr, {
           displayMode: false,
           throwOnError: false,
           strict: false,
@@ -69,7 +88,6 @@ function renderMarkdownWithMath(raw: string): string {
     }
   })
 
-  // Step 2: Line-by-line block markdown rendering
   const lines = working.split(/\r?\n/)
   const htmlBlocks: string[] = []
   let inList: 'ul' | 'ol' | null = null
@@ -103,7 +121,6 @@ function renderMarkdownWithMath(raw: string): string {
   for (const rawLine of lines) {
     const trimmed = rawLine.trim()
 
-    // Markdown table row
     if (trimmed.startsWith('|') && trimmed.endsWith('|') && trimmed.length > 2) {
       flushList()
       const cells = trimmed.slice(1, -1).split('|')
@@ -178,11 +195,25 @@ function renderMarkdownWithMath(raw: string): string {
   return finalHtml
 }
 
+async function handleContainerClick(e: MouseEvent) {
+  const target = e.target as HTMLElement | null
+  const btn = target?.closest?.('[data-copy-code]') as HTMLElement | null
+  if (!btn) return
+  const encoded = btn.getAttribute('data-copy-code') || ''
+  try {
+    const code = decodeURIComponent(encoded)
+    await navigator.clipboard.writeText(code)
+    ElMessage.success('代码已复制到剪贴板')
+  } catch {
+    ElMessage.warning('复制失败，请手动选中复制')
+  }
+}
+
 const rendered = computed(() => renderMarkdownWithMath(props.content || ''))
 </script>
 
 <template>
-  <div class="sf-agent-md" v-html="rendered" />
+  <div class="sf-agent-md" @click="handleContainerClick" v-html="rendered" />
 </template>
 
 <style scoped>
@@ -235,10 +266,38 @@ const rendered = computed(() => renderMarkdownWithMath(props.content || ''))
   font-family: 'Consolas', 'Monaco', monospace;
   font-size: 0.92em;
 }
-.sf-agent-md :deep(.sf-md-pre) {
+.sf-agent-md :deep(.sf-md-codeblock) {
   margin: 10px 0;
-  padding: 12px 14px;
   border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+  background: #0f172a;
+}
+.sf-agent-md :deep(.sf-md-codebar) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 12px;
+  background: #1e293b;
+  color: #94a3b8;
+  font-size: 11.5px;
+}
+.sf-agent-md :deep(.sf-md-copybtn) {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.sf-agent-md :deep(.sf-md-copybtn:hover) {
+  background: rgba(99, 102, 241, 0.45);
+}
+.sf-agent-md :deep(.sf-md-pre) {
+  margin: 0;
+  padding: 12px 14px;
   background: #0f172a;
   color: #e2e8f0;
   overflow-x: auto;

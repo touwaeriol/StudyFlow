@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { Lightning, CircleCheck, ChatLineRound } from '@element-plus/icons-vue'
+import { Lightning, CircleCheck, ChatLineRound, Notebook } from '@element-plus/icons-vue'
 import type { AgentActionCardDTO } from '@/types/api'
 import SubjectPill from './SubjectPill.vue'
 
@@ -87,6 +87,31 @@ function goMistakeBook() {
         </div>
         <el-button size="small" type="success" plain @click="goMistakeBook">
           查看错题本
+        </el-button>
+      </div>
+
+      <!-- 2.5 Mistake Recorded from Image/Chat Card -->
+      <div v-else-if="card.type === 'mistake_recorded'" class="recorded-card">
+        <div class="recorded-card__icon">
+          <el-icon :size="20"><Notebook /></el-icon>
+        </div>
+        <div class="recorded-card__body">
+          <div class="recorded-card__top">
+            <span class="recorded-card__title">
+              📒 AI 已将图片/对话错题结构化录入错题本 (#{{ card.mistake_id }})
+            </span>
+            <SubjectPill v-if="card.subject" :subject="card.subject" size="sm" />
+          </div>
+          <div v-if="card.title" class="recorded-card__subtitle">{{ card.title }}</div>
+          <div class="recorded-card__desc">
+            {{
+              card.description ||
+              '题目、错因标签与避坑提示已自动归档至错题整理本，并纳入智能优先练习清单！'
+            }}
+          </div>
+        </div>
+        <el-button size="small" type="primary" plain @click="goMistakeBook">
+          📖 前往错题本查看
         </el-button>
       </div>
 
@@ -213,6 +238,62 @@ function goMistakeBook() {
 .enriched-card__desc {
   font-size: 12.5px;
   color: #047857;
+  margin-top: 2px;
+  line-height: 1.5;
+}
+
+.recorded-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #eef2ff 100%);
+  border: 1px solid #818cf8;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.18);
+}
+
+.recorded-card__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #10b981 0%, #4f46e5 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recorded-card__body {
+  flex: 1;
+  min-width: 200px;
+}
+
+.recorded-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.recorded-card__title {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #1e1b4b;
+}
+
+.recorded-card__subtitle {
+  font-size: 12.8px;
+  font-weight: 700;
+  color: #3730a3;
+  margin-top: 2px;
+}
+
+.recorded-card__desc {
+  font-size: 12.5px;
+  color: #334155;
   margin-top: 2px;
   line-height: 1.5;
 }

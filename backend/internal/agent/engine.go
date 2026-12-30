@@ -131,9 +131,15 @@ func (e *AgentEngine) Run(
 	hooks StreamHooks,
 ) (dto.AgentRunResponseDTO, error) {
 	prompt := strings.TrimSpace(req.Prompt)
-	if prompt == "" {
-		return dto.AgentRunResponseDTO{}, fmt.Errorf("提问内容 (prompt) 不能为空")
+	if prompt == "" && len(req.Attachments) == 0 {
+		return dto.AgentRunResponseDTO{}, fmt.Errorf("提问内容 (prompt) 与上传附件不能同时为空")
 	}
+	if prompt == "" && len(req.Attachments) > 0 {
+		prompt = "请帮我识别并深度分析上传的图片/文件内容；如果是题目或错题，请给出详细解析、易错点提示及巩固建议。"
+	}
+
+	uploadRoot := ResolveUploadRootDir(e.Cognitive.Cfg.UploadDir)
+	hydratedAtts, docContext, visionImages, uploadedImgURLs := ResolveTurnAttachments(uploadRoot, req.Attachments)
 
 	scene := strings.TrimSpace(req.Scene)
 	if scene == "" {
@@ -223,11 +229,13 @@ func (e *AgentEngine) Run(
 		})
 	}
 
-	// Save current user message
+	// Save current user message (with serialized attachments metadata)
+	attsJSON, _ := json.Marshal(nonNilSlice(hydratedAtts))
 	userMsg := model.AgentMessage{
 		ConversationID:  conv.ID,
 		Role:            "user",
 		Content:         prompt,
+		AttachmentsJSON: string(attsJSON),
 		ToolCallsJSON:   "[]",
 		ActionCardsJSON: "[]",
 	}
@@ -241,6 +249,16 @@ func (e *AgentEngine) Run(
 		EffectiveTargetUserID: effectiveTargetID,
 		MistakeID:             firstPositiveUint(req.MistakeID, conv.MistakeID),
 		Scene:                 firstNonEmptyStr(req.Scene, conv.Scene),
+		UploadedImageURLs:     uploadedImgURLs,
+	}
+
+	augmentedPrompt := prompt
+	if len(uploadedImgURLs) > 0 {
+		augmentedPrompt += fmt.Sprintf("\n\n[系统提示：本轮用户附带的图片资源 URL 为 %s；若需调用 record_mistake_to_notebook 录入错题本，请传入 image_urls]",
+			strings.Join(uploadedImgURLs, ", "))
+	}
+	if docContext != "" {
+		augmentedPrompt += docContext
 	}
 
 	systemPrompt := e.buildSystemPrompt(callerRole, execCtx)
@@ -250,11 +268,11 @@ func (e *AgentEngine) Run(
 	var runErr error
 
 	if !liveConfigured {
-		runRes, runErr = runBuiltinPlanner(ctx, prompt, execCtx, e.Registry, hooks)
+		runRes, runErr = runBuiltinPlanner(ctx, prompt, hydratedAtts, docContext, execCtx, e.Registry, hooks)
 	} else if cfgProvider == "anthropic" {
-		runRes, runErr = runAnthropicProvider(ctx, st, systemPrompt, history, prompt, execCtx, e.Registry, hooks)
+		runRes, runErr = runAnthropicProvider(ctx, st, systemPrompt, history, augmentedPrompt, visionImages, execCtx, e.Registry, hooks)
 	} else {
-		runRes, runErr = runOpenAIProvider(ctx, st, systemPrompt, history, prompt, execCtx, e.Registry, hooks)
+		runRes, runErr = runOpenAIProvider(ctx, st, systemPrompt, history, augmentedPrompt, visionImages, execCtx, e.Registry, hooks)
 	}
 
 	if runErr != nil {
@@ -269,6 +287,7 @@ func (e *AgentEngine) Run(
 		ConversationID:  conv.ID,
 		Role:            "assistant",
 		Content:         runRes.Content,
+		AttachmentsJSON: "[]",
 		ToolCallsJSON:   string(stepsJSON),
 		ActionCardsJSON: string(cardsJSON),
 		Provider:        runRes.Provider,
@@ -338,13 +357,14 @@ func (e *AgentEngine) buildSystemPrompt(callerRole string, execCtx ExecContext) 
 	b.WriteString("辅导对象是北京初二（八年级上册）学生，主攻【物理】（透镜及其应用、物态变化、光现象、质量与密度、机械运动）、【数学】（分式与分式方程、因式分解、乘法公式、全等三角形、轴对称）与【语文】（古诗文情景默写、文言实词虚词与翻译、散文赏析）。\n\n")
 	b.WriteString("【核心工作准则】\n")
 	b.WriteString("1. **先查证再诊断（ReAct 工具驱动）**：绝不凭空猜测学生数据！回答学情、错题、记忆计划或定制训练前，必须主动调用注册工具（如 get_student_learning_profile、query_error_cause_clusters、inspect_mistake_deep_context、search_beijing_exam_questions 等）获取真实数据库证据。\n")
-	b.WriteString("2. **主动形成行动闭环**：\n")
-	b.WriteString("   - 当拆解具体错题（mistake_id > 0）时，先调用 `inspect_mistake_deep_context`，再用 `enrich_mistake_diagnosis_note` 写入精炼思维断层批注，并检索同考点真题调用 `create_agent_practice_mission` 生成变式训练包！\n")
+	b.WriteString("2. **主动形成行动闭环与多模态识题**：\n")
+	b.WriteString("   - 当用户上传了错题照片、几何/光路图、PDF/Word 试卷或表格时，仔细识别图像中的题干、公式、图形细节及学生手写痕迹，或精读已解析出的文档内容；若用户希望将图片/文档中的错题收入错题本（或发现明显错解），主动调用 `record_mistake_to_notebook` 结构化录入错题本（完整提取 `$LaTeX$` 题干、选项、标准答案、解析并附带 `image_urls`）！\n")
+	b.WriteString("   - 当拆解已有错题（mistake_id > 0）时，先调用 `inspect_mistake_deep_context`，再用 `enrich_mistake_diagnosis_note` 写入精炼思维断层批注，并检索同考点真题调用 `create_agent_practice_mission` 生成变式训练包！\n")
 	b.WriteString("   - 当学生请求推题/定制训练或存在高优未攻克错题时，先 `search_beijing_exam_questions` 拿到真实 `question_ids`，再调用 `create_agent_practice_mission` 生成可一键开练的训练卡片！\n")
 	b.WriteString("3. **排版与数学公式规范**：使用清晰美观的中文 Markdown 分点阐述，所有数学/物理公式使用标准 LaTeX 语法（行内 `$...$`，独立公式 `$$...$$`）。语气温暖正向、零羞辱感、直击考点本质。\n")
 
 	if callerRole == "admin" {
-		b.WriteString(fmt.Sprintf("4. **当前身份**：教研管理员/家长端（当前默认聚焦目标学生 user_id=%d，场景=%s）。你可调用全部 10 项工具（含 get_cohort_teaching_overview 与 send_companion_encouragement）。\n",
+		b.WriteString(fmt.Sprintf("4. **当前身份**：教研管理员/家长端（当前默认聚焦目标学生 user_id=%d，场景=%s）。你可调用全部 11 项工具（含 get_cohort_teaching_overview、send_companion_encouragement 与 record_mistake_to_notebook）。\n",
 			execCtx.EffectiveTargetUserID, execCtx.Scene))
 	} else {
 		b.WriteString(fmt.Sprintf("4. **当前身份**：学生端（user_id=%d，场景=%s", execCtx.CallerUserID, execCtx.Scene))
@@ -401,6 +421,13 @@ func toConversationDTO(c model.AgentConversation) dto.AgentConversationDTO {
 }
 
 func toMessageDTO(m model.AgentMessage) dto.AgentMessageDTO {
+	atts := []dto.AgentAttachmentDTO{}
+	if m.AttachmentsJSON != "" {
+		_ = json.Unmarshal([]byte(m.AttachmentsJSON), &atts)
+	}
+	if atts == nil {
+		atts = []dto.AgentAttachmentDTO{}
+	}
 	steps := []dto.AgentToolCallStepDTO{}
 	if m.ToolCallsJSON != "" {
 		_ = json.Unmarshal([]byte(m.ToolCallsJSON), &steps)
@@ -420,6 +447,7 @@ func toMessageDTO(m model.AgentMessage) dto.AgentMessageDTO {
 		ConversationID: m.ConversationID,
 		Role:           m.Role,
 		Content:        m.Content,
+		Attachments:    atts,
 		ToolCalls:      steps,
 		ActionCards:    cards,
 		Provider:       m.Provider,
